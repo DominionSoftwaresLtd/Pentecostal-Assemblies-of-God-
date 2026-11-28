@@ -70,57 +70,90 @@ const Home = () => {
             </section>
 
             
-            {/* Natural, Elegant Worship Schedule */}
+            {/* Natural, High-End Worship Schedule */}
             <section className="worship-schedule-section">
                 <div className="container">
                     <div className="worship-schedule-header">
-                        <span className="worship-schedule-eyebrow">Service Times</span>
+                        <span className="worship-schedule-eyebrow">
+                            <i className="fas fa-church"></i> Service Times
+                        </span>
                         <h2 className="worship-schedule-title">Weekly Worship Schedule</h2>
+                        <p className="worship-schedule-subtitle">
+                            "I was glad when they said unto me, Let us go into the house of the LORD." &mdash; Psalm 122:1
+                        </p>
                     </div>
 
                     <div className="worship-schedule-grid">
+                        {/* Sunday School */}
                         <div className="worship-card">
-                            <span className="worship-card-day">Sunday</span>
+                            <div className="worship-card-day-badge">Sunday Morning</div>
+                            <div className="worship-card-icon-wrap icon-amber">
+                                <i className="fas fa-book-bible"></i>
+                            </div>
                             <h3 className="worship-card-name">Sunday School</h3>
                             <div className="worship-card-time">
                                 <i className="far fa-clock"></i> 8:00 AM – 10:00 AM
                             </div>
+                            <p className="worship-card-desc">Grounded Bible classes &amp; age-graded lessons</p>
                             <span className="worship-card-pill">All Ages</span>
                         </div>
 
+                        {/* English Service */}
                         <div className="worship-card">
-                            <span className="worship-card-day">Sunday</span>
+                            <div className="worship-card-day-badge">Sunday Morning</div>
+                            <div className="worship-card-icon-wrap icon-blue">
+                                <i className="fas fa-hands-praying"></i>
+                            </div>
                             <h3 className="worship-card-name">English Service</h3>
                             <div className="worship-card-time">
                                 <i className="far fa-clock"></i> 8:00 AM – 10:00 AM
                             </div>
+                            <p className="worship-card-desc">Uplifting praise &amp; contemporary sermon</p>
                             <span className="worship-card-pill">Morning Worship</span>
                         </div>
 
+                        {/* Main Service - Featured Crown */}
                         <div className="worship-card worship-card-featured">
-                            <span className="worship-card-day">Sunday • Main</span>
+                            <div className="worship-featured-crown">
+                                <i className="fas fa-star"></i> Main Celebration
+                            </div>
+                            <div className="worship-card-day-badge featured-day">Sunday Morning</div>
+                            <div className="worship-card-icon-wrap icon-gold">
+                                <i className="fas fa-cross"></i>
+                            </div>
                             <h3 className="worship-card-name">Main Service</h3>
                             <div className="worship-card-time">
                                 <i className="far fa-clock"></i> 10:30 AM – 1:30 PM
                             </div>
-                            <span className="worship-card-pill">Bishop Clement Simba</span>
+                            <p className="worship-card-desc">Apostolic Word by Bishop Clement Simba &amp; Revival</p>
+                            <span className="worship-card-pill pill-featured">Headquarter Sanctuary</span>
                         </div>
 
+                        {/* Friday Fellowship */}
                         <div className="worship-card">
-                            <span className="worship-card-day">Friday</span>
+                            <div className="worship-card-day-badge">Friday Evening</div>
+                            <div className="worship-card-icon-wrap icon-flame">
+                                <i className="fas fa-fire"></i>
+                            </div>
                             <h3 className="worship-card-name">Friday Fellowship</h3>
                             <div className="worship-card-time">
                                 <i className="far fa-clock"></i> 7:00 PM – 9:00 PM
                             </div>
+                            <p className="worship-card-desc">Fervent prayer, deliverance &amp; spiritual revival</p>
                             <span className="worship-card-pill">Prayer &amp; Revival</span>
                         </div>
 
+                        {/* Youth Fellowship */}
                         <div className="worship-card">
-                            <span className="worship-card-day">Saturday</span>
+                            <div className="worship-card-day-badge">Saturday Afternoon</div>
+                            <div className="worship-card-icon-wrap icon-purple">
+                                <i className="fas fa-bolt"></i>
+                            </div>
                             <h3 className="worship-card-name">Youth Fellowship</h3>
                             <div className="worship-card-time">
                                 <i className="far fa-clock"></i> 4:00 PM – 6:00 PM
                             </div>
+                            <p className="worship-card-desc">Dynamic worship, talent building &amp; life mentorship</p>
                             <span className="worship-card-pill">Teens &amp; Young Adults</span>
                         </div>
                     </div>

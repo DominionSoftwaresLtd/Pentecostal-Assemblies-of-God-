@@ -9105,138 +9105,267 @@ p {
    Natural, Elegant Worship Schedule (Service Times)
    ======================================================== */
 .worship-schedule-section {
-    background: #fbfcfe;
-    padding: 38px 0 44px 0;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+    padding: 56px 0 60px 0;
     border-bottom: 1px solid #e2e8f0;
     position: relative;
 }
 
 .worship-schedule-header {
     text-align: center;
-    margin-bottom: 26px;
+    margin-bottom: 38px;
 }
 
 .worship-schedule-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(232, 125, 30, 0.08);
     color: #E87D1E;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    display: inline-block;
-    margin-bottom: 4px;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(232, 125, 30, 0.2);
+    margin-bottom: 10px;
 }
 
 .worship-schedule-title {
-    font-size: 1.85rem;
+    font-family: var(--font-secondary);
+    font-size: 2.2rem;
     font-weight: 800;
-    color: #000066;
-    margin: 0;
-    letter-spacing: -0.02em;
+    color: #000044;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.01em;
+}
+
+.worship-schedule-subtitle {
+    font-size: 0.94rem;
+    color: #64748b;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
 }
 
 .worship-schedule-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
+    gap: 16px;
     align-items: stretch;
-}
-
-@media (max-width: 1024px) {
-    .worship-schedule-grid {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 12px;
-    }
 }
 
 .worship-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 20px 16px;
+    border-radius: 18px;
+    padding: 24px 18px 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 102, 0.04);
-    position: relative;
+    align-items: center;
     text-align: center;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 50, 0.04);
+    position: relative;
 }
 
 .worship-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 102, 0.08);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 68, 0.09);
     border-color: #cbd5e1;
 }
 
-/* Featured: Main Service Card */
+/* Featured: Main Service Card — Warm Luminous Elegance */
 .worship-card-featured {
-    background: linear-gradient(145deg, #000044 0%, #000066 100%);
-    border: 1.5px solid #3b82f6;
-    box-shadow: 0 8px 26px rgba(0, 0, 102, 0.18);
-    color: #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #fffbf5 100%);
+    border: 2px solid #E87D1E;
+    box-shadow: 0 8px 28px rgba(232, 125, 30, 0.14);
 }
 
 .worship-card-featured:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 102, 0.28);
-    border-color: #60a5fa;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 42px rgba(232, 125, 30, 0.24);
+    border-color: #d97706;
 }
 
-.worship-card-day {
-    font-size: 0.72rem;
+.worship-featured-crown {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #000044 0%, #000066 100%);
+    color: #fbbf24;
+    font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #E87D1E;
-    margin-bottom: 6px;
+    padding: 3.5px 13px;
+    border-radius: 50px;
+    border: 1px solid #E87D1E;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
 }
 
-.worship-card-featured .worship-card-day {
-    color: #fbbf24;
+.worship-card-day-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.featured-day {
+    color: #E87D1E;
+    font-weight: 900;
+}
+
+.worship-card-icon-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.18rem;
+    margin-bottom: 14px;
+    transition: transform 0.3s ease;
+}
+
+.worship-card:hover .worship-card-icon-wrap {
+    transform: scale(1.12);
+}
+
+.icon-amber {
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #ffedd5;
+}
+
+.icon-blue {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+}
+
+.icon-gold {
+    background: linear-gradient(135deg, #000044 0%, #000066 100%);
+    color: #f59e0b;
+    border: 1.5px solid #E87D1E;
+    box-shadow: 0 4px 12px rgba(232, 125, 30, 0.25);
+}
+
+.icon-flame {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.icon-purple {
+    background: #faf5ff;
+    color: #7c3aed;
+    border: 1px solid #ede9fe;
 }
 
 .worship-card-name {
-    font-size: 1.12rem;
-    font-weight: 800;
+    font-family: var(--font-secondary);
+    font-size: 1.18rem;
+    font-weight: 700;
     color: #0f172a;
     margin: 0 0 10px 0;
     line-height: 1.25;
 }
 
 .worship-card-featured .worship-card-name {
-    color: #ffffff;
+    color: #000044;
+    font-weight: 800;
 }
 
 .worship-card-time {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    background: #f1f5f9;
-    color: #1e293b;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 20px;
-    margin-bottom: 8px;
+    gap: 7px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.worship-card-time i {
+    color: #E87D1E;
+    font-size: 0.84rem;
 }
 
 .worship-card-featured .worship-card-time {
-    background: rgba(255, 255, 255, 0.12);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #9a3412;
+}
+
+.worship-card-desc {
+    font-size: 0.77rem;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0 0 16px 0;
+    min-height: 34px;
+    flex-grow: 1;
 }
 
 .worship-card-pill {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    color: #64748b;
+    color: #475569;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
 }
 
-.worship-card-featured .worship-card-pill {
-    color: #93c5fd;
+.pill-featured {
+    background: rgba(0, 0, 68, 0.07);
+    color: #000044;
+    border-color: rgba(0, 0, 68, 0.15);
+    font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+    .worship-schedule-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .worship-schedule-section {
+        padding: 42px 0 46px 0;
+    }
+    .worship-schedule-title {
+        font-size: 1.7rem;
+    }
+    .worship-schedule-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+    .worship-card-desc {
+        min-height: auto;
+    }
 }
 
 /* Gallery Branches - Professional Separation */
