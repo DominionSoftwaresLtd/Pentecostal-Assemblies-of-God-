@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CreativeSlider from '../components/CreativeSlider';
 import logoImg from '../assets/logo ngungo.png';
@@ -20,49 +20,6 @@ const Home = () => {
         }, 6000);
         return () => clearInterval(interval);
     }, [testimonials.length]);
-
-    // Stats Counter logic (simplified for React)
-    const [stats, setStats] = useState({ souls: 0, missions: 0, counties: 0, schools: 0 });
-    const statsRef = useRef(null);
-    const [statsVisible, setStatsVisible] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                setStatsVisible(true);
-                observer.disconnect();
-            }
-        });
-        if (statsRef.current) observer.observe(statsRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    useEffect(() => {
-        if (statsVisible) {
-            // Animate stats
-            const duration = 2000;
-            const steps = 50;
-            const stepTime = duration / steps;
-
-            const targets = { souls: 445, missions: 5, counties: 7, schools: 8 };
-            let currentStep = 0;
-
-            const timer = setInterval(() => {
-                currentStep++;
-                const progress = currentStep / steps;
-
-                setStats({
-                    souls: Math.floor(targets.souls * progress),
-                    missions: Math.floor(targets.missions * progress),
-                    counties: Math.floor(targets.counties * progress),
-                    schools: Math.floor(targets.schools * progress)
-                });
-
-                if (currentStep >= steps) clearInterval(timer);
-            }, stepTime);
-        }
-    }, [statsVisible]);
-
 
     return (
         <main>
@@ -285,71 +242,6 @@ const Home = () => {
                     </div>
                 </div>
             </section>
-
-            {/* Impact / Kingdom Fruit Section — Dignified & Natural Church Presentation */}
-            <section className="stats-section" ref={statsRef}>
-                <div className="stats-glow-backdrop"></div>
-                <div className="container">
-                    <div className="stats-header-dignified">
-                        <span className="stats-eyebrow">God's Faithfulness &amp; Fruit</span>
-                        <h2 className="stats-heading">Lives Transformed &amp; Kingdom Harvest</h2>
-                        <p className="stats-scripture">
-                            "Neither he who plants nor he who waters is anything, but only God, who makes things grow." 
-                            <span> — 1 Corinthians 3:7</span>
-                        </p>
-                    </div>
-
-                    <div className="stats-grid">
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <i className="fas fa-heart"></i>
-                            </div>
-                            <div className="stat-content">
-                                <div className="stat-number">
-                                    {statsVisible ? stats.souls : 0}
-                                    <span className="stat-plus">{statsVisible && stats.souls >= 445 ? '+' : ''}</span>
-                                </div>
-                                <div className="stat-label">Souls Won to Christ</div>
-                                <div className="stat-hint">Gospel decisions &amp; additions to God's Kingdom</div>
-                            </div>
-                        </div>
-
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <i className="fas fa-globe-africa"></i>
-                            </div>
-                            <div className="stat-content">
-                                <div className="stat-number">{statsVisible ? stats.missions : 0}</div>
-                                <div className="stat-label">Missions &amp; Outreaches</div>
-                                <div className="stat-hint">Frontline rural and regional evangelism crusades</div>
-                            </div>
-                        </div>
-
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <i className="fas fa-map-marked-alt"></i>
-                            </div>
-                            <div className="stat-content">
-                                <div className="stat-number">{statsVisible ? stats.counties : 0}</div>
-                                <div className="stat-label">Counties Reached</div>
-                                <div className="stat-hint">Growing ministry footprint across Kenya</div>
-                            </div>
-                        </div>
-
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <i className="fas fa-graduation-cap"></i>
-                            </div>
-                            <div className="stat-content">
-                                <div className="stat-number">{statsVisible ? stats.schools : 0}</div>
-                                <div className="stat-label">Schools Ministered</div>
-                                <div className="stat-hint">Youth, high school, and student discipleship</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
 
             {/* Testimonials Section */}
             <section className="testimonials-section section">
