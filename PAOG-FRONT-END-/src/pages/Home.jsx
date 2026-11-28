@@ -288,13 +288,9 @@ const Home = () => {
                         <p style={{ fontSize: '1.2rem', margin: '10px 0 6px', fontWeight: 600 }}>
                             M-Pesa Paybill: <strong style={{ color: '#fff', textDecoration: 'underline' }}>4136387</strong> &bull; Account: <strong style={{ color: '#fff' }}>YOUR NAME</strong>
                         </p>
-                        <p style={{ fontSize: '0.95rem', opacity: 0.9, maxWidth: '680px', margin: '0 auto 20px' }}>
+                        <p style={{ fontSize: '0.95rem', opacity: 0.9, maxWidth: '680px', margin: '0 auto' }}>
                             Your faithful tithes, offerings, and building gifts empower the work of God at Ngungo Assembly and across all Mbeere District sister assemblies. Overseer: Bishop Rev Clement Simba &bull; P.O. Box 213-60113 Kiritiri, Mbeere &bull; Tel: 0720140213
                         </p>
-                        <div className="cta-buttons">
-                            <Link to="/donate" className="btn btn-primary"><i className="fas fa-mobile-screen-button"></i> Give via M-Pesa</Link>
-                            <Link to="/contact" className="btn btn-secondary">Contact Church Office</Link>
-                        </div>
                     </div>
                 </div>
             </section>
