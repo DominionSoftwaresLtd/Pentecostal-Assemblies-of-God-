@@ -240,12 +240,6 @@ const CreativeSlider = () => {
           <h1 className="hero-title">
             <span className="hero-title-main">
               PENTECOSTAL ASSEMBLIES OF GOD
-              <span 
-                className={`hero-title-wave ${isShifting ? 'active' : ''}`}
-                aria-hidden="true"
-              >
-                PENTECOSTAL ASSEMBLIES OF GOD
-              </span>
             </span>
             <span className="hero-title-sub">Ngungo Assembly — Mbeere Headquarters</span>
           </h1>
