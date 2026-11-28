@@ -266,9 +266,7 @@ const Home = () => {
             <section className="cta-section">
                 <div className="container">
                     <div className="cta-content">
-                        <span style={{ display: 'inline-block', background: 'rgba(255,255,255,0.18)', padding: '5px 14px', borderRadius: '30px', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                            <i className="fas fa-hand-holding-dollar"></i> Giving &amp; Stewardship
-                        </span>
+                        <span className="cta-badge">Giving &amp; Stewardship</span>
                         <h2>Support God's Work &amp; District Growth</h2>
                         <p style={{ fontSize: '1.2rem', margin: '10px 0 6px', fontWeight: 600 }}>
                             M-Pesa Paybill: <strong style={{ color: '#fff', textDecoration: 'underline' }}>4136387</strong> &bull; Account: <strong style={{ color: '#fff' }}>YOUR NAME</strong>
