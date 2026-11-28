@@ -181,13 +181,16 @@ const Contact = () => {
   return (
     <main className="contact-page">
       {/* Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #292524 100%)' }}>
-        <div className="banner-overlay"></div>
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
         <div className="container">
-          <div className="banner-content">
-            <span className="banner-tag">{currentDept ? currentDept.tag : 'Reach Out'}</span>
-            <h1>{currentDept ? currentDept.title : 'Contact Us'}</h1>
-            <p>{currentDept ? currentDept.subtitle : 'We would love to hear from you — whether you want to partner, volunteer, or connect.'}</p>
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+              {currentDept ? currentDept.title : 'Contact Church Office'}
+            </h1>
+            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
+              {currentDept ? currentDept.subtitle : 'We would love to hear from you — whether you have a prayer request, want to fellowship, or connect with our pastoral council.'}
+            </p>
           </div>
         </div>
       </section>
@@ -198,7 +201,7 @@ const Contact = () => {
           <div className="contact-grid">
             {/* Info Column */}
             <div className="contact-info-col">
-              <h2 className="section-title">
+              <h2 className="section-title" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, color: '#000055' }}>
                 {currentDept ? currentDept.title : 'Get in Touch'}
               </h2>
               <p className="lead">
@@ -209,7 +212,7 @@ const Contact = () => {
 
               <div className="contact-details">
                 <div className="contact-detail-item">
-                  <div className="contact-detail-icon">
+                  <div className="contact-detail-icon" style={{ borderRadius: '4px', background: '#e0e7ff', color: '#000055' }}>
                     <i className="fas fa-phone"></i>
                   </div>
                   <div>
@@ -218,7 +221,7 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="contact-detail-item">
-                  <div className="contact-detail-icon">
+                  <div className="contact-detail-icon" style={{ borderRadius: '4px', background: '#e0e7ff', color: '#000055' }}>
                     <i className="fas fa-envelope"></i>
                   </div>
                   <div>
@@ -230,18 +233,18 @@ const Contact = () => {
 
               {/* Department Shortcut Chips if on General Contact */}
               {!currentDept && (
-                <div style={{ marginTop: '28px', padding: '18px', background: '#fff9f0', borderRadius: '12px', border: '1px solid #fed7aa' }}>
-                  <h4 style={{ margin: '0 0 10px', color: '#1e293b', fontSize: '0.95rem', fontWeight: 700 }}>Looking for a specific department or ministry?</h4>
+                <div style={{ marginTop: '28px', padding: '20px', background: '#f8fafc', borderRadius: '4px', border: '1.5px solid #cbd5e1' }}>
+                  <h4 style={{ margin: '0 0 12px', color: '#000055', fontSize: '0.95rem', fontWeight: 800 }}>Connect Directly with a Ministry or Department:</h4>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                    <Link to="/contact?dept=women" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>👩 Women Dept</Link>
-                    <Link to="/contact?dept=men" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>👨 Men Dept</Link>
-                    <Link to="/contact?dept=youth" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>⚡ Youth Dept</Link>
-                    <Link to="/contact?dept=sundayschool" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>🧒 Sunday School</Link>
-                    <Link to="/contact?dept=worship" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>🎵 Praise &amp; Worship</Link>
-                    <Link to="/contact?dept=instrumentalists" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>🎸 Instrumentalists</Link>
-                    <Link to="/contact?dept=choir" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>👥 Choir</Link>
-                    <Link to="/contact?dept=ushering" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>🚪 Ushering</Link>
-                    <Link to="/contact?dept=prayer" style={{ fontSize: '0.8rem', padding: '4px 10px', background: 'white', borderRadius: '16px', border: '1px solid #fed7aa', color: '#E87D1E', fontWeight: 600 }}>🙏 Prayer Request</Link>
+                    <Link to="/contact?dept=women" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Women Department</Link>
+                    <Link to="/contact?dept=men" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Men Department</Link>
+                    <Link to="/contact?dept=youth" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Youth Department</Link>
+                    <Link to="/contact?dept=sundayschool" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Sunday School</Link>
+                    <Link to="/contact?dept=worship" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Praise &amp; Worship</Link>
+                    <Link to="/contact?dept=instrumentalists" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Instrumentalists</Link>
+                    <Link to="/contact?dept=choir" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Sanctuary Choir</Link>
+                    <Link to="/contact?dept=ushering" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', color: '#000055', fontWeight: 700, textDecoration: 'none' }}>Ushering &amp; Protocol</Link>
+                    <Link to="/contact?dept=prayer" style={{ fontSize: '0.82rem', padding: '6px 12px', background: '#000055', borderRadius: '4px', border: '1.5px solid #000055', color: '#ffffff', fontWeight: 700, textDecoration: 'none' }}>Submit Prayer Request</Link>
                   </div>
                 </div>
               )}
@@ -277,17 +280,17 @@ const Contact = () => {
 
             {/* Form Column */}
             <div className="contact-form-col">
-              <div className="contact-form-card" style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '32px' }}>
+              <div className="contact-form-card" style={{ background: '#ffffff', borderRadius: '4px', border: '1.5px solid #cbd5e1', padding: '32px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
-                  <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.3rem', fontWeight: 700 }}>
+                  <h3 style={{ margin: 0, color: '#000055', fontSize: '1.3rem', fontWeight: 800 }}>
                     {currentDept ? currentDept.title : 'Send Us a Message'}
                   </h3>
                   {currentDept && (
                     <span style={{
-                      padding: '3px 10px',
-                      borderRadius: '16px',
-                      backgroundColor: 'rgba(232, 125, 30, 0.12)',
-                      color: '#E87D1E',
+                      padding: '4px 10px',
+                      borderRadius: '4px',
+                      backgroundColor: '#e0e7ff',
+                      color: '#000055',
                       fontSize: '0.74rem',
                       fontWeight: 700,
                       textTransform: 'uppercase'

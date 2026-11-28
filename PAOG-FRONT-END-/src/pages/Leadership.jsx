@@ -222,14 +222,15 @@ const Leadership = () => {
     <main className="leadership-page">
 
       {/* Banner */}
-      <section className="page-banner leadership-banner">
-        <div className="banner-overlay"></div>
+      <section className="page-banner leadership-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
         <div className="container">
-          <div className="banner-content">
-            <span className="banner-tag">Servant Leaders</span>
-            <h1>Church &amp; District Leadership</h1>
-            <p>
-              Pentecostal Assemblies of God - Ngungo Assembly &amp; Mbeere District leadership team, 
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+              Church &amp; District Leadership
+            </h1>
+            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
+              Pentecostal Assemblies of God &mdash; Ngungo Assembly &amp; Mbeere District leadership team, 
               shepherding God's flock with integrity, spiritual wisdom, and faithful devotion.
             </p>
           </div>
@@ -237,14 +238,15 @@ const Leadership = () => {
       </section>
 
       {/* Category Tabs */}
-      <section style={{ background: '#f8fafc', padding: '28px 0 10px', borderBottom: '1px solid #e2e8f0' }}>
+      <section style={{ background: '#f8fafc', padding: '24px 0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <div style={{
             display: 'inline-flex',
             background: '#ffffff',
             padding: '6px',
-            borderRadius: '50px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+            borderRadius: '4px',
+            border: '1.5px solid #cbd5e1',
+            boxShadow: '0 2px 8px rgba(0, 0, 85, 0.05)',
             gap: '6px',
             flexWrap: 'wrap',
             justifyContent: 'center'
@@ -254,25 +256,30 @@ const Leadership = () => {
               { id: 'district', label: 'District Executive' },
               { id: 'assembly', label: 'Ngungo Assembly Council' },
               { id: 'pastors', label: 'District Pastors' },
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setCategoryFilter(tab.id)}
-                style={{
-                  border: 'none',
-                  padding: '9px 20px',
-                  borderRadius: '50px',
-                  fontWeight: 700,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  transition: 'all 0.25s ease',
-                  background: categoryFilter === tab.id ? '#e67e22' : 'transparent',
-                  color: categoryFilter === tab.id ? '#ffffff' : '#475569'
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
+            ].map(tab => {
+              const isActive = categoryFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setCategoryFilter(tab.id)}
+                  style={{
+                    border: isActive ? '1.5px solid #000055' : '1.5px solid transparent',
+                    padding: '9px 20px',
+                    borderRadius: '4px',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    letterSpacing: '0.02em',
+                    cursor: 'pointer',
+                    userSelect: 'none',
+                    transition: 'none',
+                    background: isActive ? '#000055' : '#ffffff',
+                    color: isActive ? '#ffffff' : '#000055'
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -362,10 +369,10 @@ const Leadership = () => {
             along with service times and resident pastoral ministers.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/assemblies" className="btn btn-primary">
+            <Link to="/assemblies" className="btn btn-primary" style={{ borderRadius: '4px', background: '#000055', borderColor: '#000055', padding: '11px 24px' }}>
               View Assemblies Directory
             </Link>
-            <Link to="/contact" className="btn btn-secondary">
+            <Link to="/contact" className="btn btn-secondary" style={{ borderRadius: '4px', borderColor: '#000055', color: '#000055', padding: '11px 24px' }}>
               Contact Leadership Office
             </Link>
           </div>

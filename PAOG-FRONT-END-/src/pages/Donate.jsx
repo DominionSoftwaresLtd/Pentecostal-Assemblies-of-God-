@@ -118,14 +118,15 @@ const Donate = () => {
     <main className="donate-page-v2">
 
       {/* ── Hero Section ── */}
-      <section className="give-hero">
-        <span className="give-hero-tag">Support God's Kingdom Work</span>
-        <h1 className="give-hero-title">Give to PAG Ngungo Assembly</h1>
-        <p className="give-hero-verse">
+      <section className="give-hero" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
+        <h1 className="give-hero-title" style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+          Give to PAG Ngungo Assembly
+        </h1>
+        <p className="give-hero-verse" style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
           "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion,
           for God loves a cheerful giver."
         </p>
-        <span className="give-hero-ref">— 2 Corinthians 9:7</span>
+        <span className="give-hero-ref" style={{ color: '#ffffff', fontWeight: 700 }}>&mdash; 2 Corinthians 9:7</span>
       </section>
 
       {/* ── Giving Categories ── */}
