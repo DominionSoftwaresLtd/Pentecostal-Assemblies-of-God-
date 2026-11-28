@@ -4,55 +4,22 @@ import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 
 const values = [
-  { icon: 'fas fa-bible', label: 'Biblical Authority', desc: 'Everything we do is rooted in and guided by the Word of God.' },
-  { icon: 'fas fa-hands-praying', label: 'Prayer', desc: 'We seek God in prayer before and throughout every mission.' },
-  { icon: 'fas fa-heart', label: 'Compassion', desc: 'We meet people at their point of need with the love of Christ.' },
-  { icon: 'fas fa-star', label: 'Excellence', desc: 'We give our best to God in everything we do.' },
-  { icon: 'fas fa-handshake', label: 'Integrity', desc: 'We uphold honesty and transparency in all our dealings.' },
-  { icon: 'fas fa-users', label: 'Unity', desc: 'We work together as one body, honouring and serving one another.' },
+  { label: 'Biblical Authority', desc: 'Everything we do is rooted in and guided by the uncompromised Word of God.' },
+  { label: 'Fervent Prayer', desc: 'We seek God earnestly in prayer before, during, and through every spiritual engagement.' },
+  { label: 'Christlike Compassion', desc: 'We meet people at their point of need with the transformative love and grace of Jesus Christ.' },
+  { label: 'Excellence in Service', desc: 'We offer our utmost best to God in ministry, worship, and church stewardship.' },
+  { label: 'Integrity & Honor', desc: 'We uphold absolute honesty, moral purity, and transparent accountability before God and community.' },
+  { label: 'Kingdom Unity', desc: 'We operate as one united body under Christ, honoring and uplifting one another across all assemblies.' },
 ];
 
 const faith = [
   'We believe in one God, eternally existing in three Persons: Father, Son and Holy Spirit.',
-  'We believe in the full inspiration and authority of the Holy Scriptures as the Word of God.',
-  'We believe in the deity and humanity of Jesus Christ, His virgin birth, sinless life, atoning death, bodily resurrection and imminent return.',
-  'We believe in salvation by grace through faith in Jesus Christ alone.',
-  'We believe in the present ministry of the Holy Spirit, by whose indwelling the Christian is enabled to live a godly life.',
-  'We believe in the resurrection of the dead and the eternal life of believers with God.',
-  'We believe in the Great Commission — the call to make disciples of all nations.',
-];
-
-const timeline = [
-  {
-    date: 'Foundational Years',
-    icon: 'fas fa-landmark',
-    title: 'Establishment of Pentecostal Assemblies of God in Mbeere',
-    text: 'Evangelistic pioneers and missionary pastors planted the Pentecostal faith across Mbeere, establishing local assemblies rooted in prayer, Holy Spirit empowerment, and biblical sound doctrine.',
-  },
-  {
-    date: 'Designation of District HQ',
-    icon: 'fas fa-church',
-    title: 'Ngungo Assembly Appointed District Headquarters',
-    text: 'Due to its central position, fervent spiritual life, and mature congregation, Pentecostal Assemblies of God - Ngungo Assembly was ordained as the official Headquarter Church for Mbeere District.',
-  },
-  {
-    date: 'District Expansion',
-    icon: 'fas fa-map-marked-alt',
-    title: 'Growth of the 8 Mbeere Assemblies',
-    text: 'Under the oversight of the District Leadership Council and Bishop Rev. Clement Simba, assemblies flourished in Kiamachang\'a, Rwika, Kathera, Ngangari, Mugaari, Muumoni, and Gikuru, each guided by resident reverends.',
-  },
-  {
-    date: 'Missionary Extension',
-    icon: 'fas fa-globe-africa',
-    title: 'Outreach to Kyuso Circuit, Kitui County',
-    text: 'Extending beyond Mbeere district borders, missionary teams launched circuit assemblies in Kyuso, Kitui County, establishing Marisi Assembly, Matooni Assembly, and ongoing church plants.',
-  },
-  {
-    date: 'Present & Future',
-    icon: 'fas fa-fire',
-    title: 'Vibrant Worship & Generation Next',
-    text: 'Today, Ngungo Assembly hosts thriving Sunday English & Main services, Friday night revivals, Saturday Youth fellowships, and four active church departments (Women, Men, Youth, and Sunday School).',
-  },
+  'We believe in the full inspiration and supreme authority of the Holy Scriptures as the infallible Word of God.',
+  'We believe in the deity and humanity of Jesus Christ, His virgin birth, sinless life, atoning death, bodily resurrection, and imminent return.',
+  'We believe in salvation by grace through faith in the Lord Jesus Christ alone.',
+  'We believe in the present ministry of the Holy Spirit, by whose baptism and continuous filling believers are empowered for godly living and witness.',
+  'We believe in the resurrection of the dead — eternal life and joy for the saved, and eternal judgment for the lost.',
+  'We believe in the Great Commission — the sacred calling to proclaim the Gospel and make disciples of all nations.',
 ];
 
 const About = () => {
@@ -73,141 +40,177 @@ const About = () => {
   return (
     <main className="about-page">
 
-      {/* Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #292524 100%)' }}>
-        <div className="banner-overlay"></div>
+      {/* Page Banner — Bold Church Navy */}
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px' }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
         <div className="container">
           <div className="banner-content">
-            <span className="banner-tag">Who We Are</span>
-            <h1>Pentecostal Assemblies of God</h1>
-            <p>Ngungo Assembly — Proudly serving as the Headquarter Church for Mbeere District.</p>
+            <span className="banner-tag" style={{ borderRadius: '4px', border: '1.5px solid rgba(255, 255, 255, 0.35)', background: 'rgba(255, 255, 255, 0.12)', letterSpacing: '0.12em', padding: '6px 18px', fontSize: '0.78rem' }}>
+              WHO WE ARE
+            </span>
+            <h1 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: '14px 0 10px' }}>
+              Pentecostal Assemblies of God
+            </h1>
+            <p style={{ fontSize: '1.05rem', color: 'rgba(255, 255, 255, 0.9)', maxWidth: '680px', margin: '0 auto' }}>
+              Ngungo Assembly &mdash; Headquarter Church for Mbeere District &amp; Kyuso Circuit
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Who We Are */}
-      <section id="who-we-are" className="section about-intro-section">
+      {/* Mother Church Overview */}
+      <section id="who-we-are" className="section about-intro-section" style={{ padding: '64px 0 54px' }}>
         <div className="container">
-          <div className="dept-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
-              <div className="dept-content">
-                <span className="section-subtitle">Mother Church</span>
-                <h2 className="section-title">Pentecostal Assemblies of God - Ngungo Assembly</h2>
-                <p className="lead">
-                  Pentecostal Assemblies of God - Ngungo Assembly is a thriving, Spirit-filled church family
-                  and the designated <strong>Headquarter Church for Mbeere District</strong>.
-                </p>
-                <p>
-                  As the district headquarters, Ngungo Assembly serves as the central pillar of administrative governance,
-                  pastoral fellowship, spiritual mentorship, and united missionary revivals across Mbeere District and
-                  our expanding circuit in Kyuso, Kitui County.
-                </p>
-                <p>
-                  Led by <strong>Bishop Rev. Clement Simba</strong> and the Ministerial Council, our mission is to glorify God
-                  by preaching the uncompromised Word, nurturing believers through dedicated departments, and winning souls
-                  into God's eternal Kingdom.
-                </p>
-                <div className="about-quick-stats">
-                  <div className="aq-stat"><strong>8</strong><span>Mbeere Assemblies</span></div>
-                  <div className="aq-stat"><strong>3</strong><span>Kyuso Assemblies</span></div>
-                  <div className="aq-stat"><strong>4</strong><span>Church Depts</span></div>
-                  <div className="aq-stat"><strong>4</strong><span>Sanctuary Ministries</span></div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '48px', alignItems: 'center' }}>
+            <div className="dept-content">
+              <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.78rem', letterSpacing: '0.12em', display: 'inline-block', marginBottom: '8px' }}>
+                MOTHER CHURCH
+              </span>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: '#000044', fontWeight: 800, margin: '0 0 18px', lineHeight: 1.25 }}>
+                Pentecostal Assemblies of God &mdash; Ngungo Assembly
+              </h2>
+              <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
+                Pentecostal Assemblies of God - Ngungo Assembly is a thriving, Spirit-filled church family and the designated <strong>Headquarter Church for Mbeere District</strong>.
+              </p>
+              <p style={{ fontSize: '0.96rem', color: '#475569', lineHeight: 1.75, marginBottom: '16px' }}>
+                As the district headquarters, Ngungo Assembly serves as the central pillar of administrative governance, pastoral fellowship, spiritual mentorship, and united missionary revivals across Mbeere District and our expanding circuit in Kyuso, Kitui County.
+              </p>
+              <p style={{ fontSize: '0.96rem', color: '#475569', lineHeight: 1.75, marginBottom: '24px' }}>
+                Led by <strong>Bishop Rev. Clement Simba</strong> and the Ministerial Council, our mission is to glorify God by preaching the uncompromised Word, nurturing believers through dedicated departments, and winning souls into God's eternal Kingdom.
+              </p>
+
+              {/* Clean Squared Quick Stats */}
+              <div className="about-quick-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '14px', margin: '24px 0 0' }}>
+                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>8</strong>
+                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Mbeere Assemblies</span>
+                </div>
+                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>3</strong>
+                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Kyuso Assemblies</span>
+                </div>
+                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>4</strong>
+                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Church Depts</span>
+                </div>
+                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>4</strong>
+                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Ministries</span>
                 </div>
               </div>
+            </div>
 
-              <div style={{ textAlign: 'center', padding: '16px' }}>
-                <div style={{
-                  display: 'inline-block',
-                  background: 'linear-gradient(145deg, #0f172a 0%, #1e293b 100%)',
-                  padding: '28px 24px',
-                  borderRadius: '24px',
-                  boxShadow: '0 20px 40px rgba(0,0,0,0.14)',
-                  border: '2px solid rgba(232,125,30,0.35)'
-                }}>
-                  <img
-                    src={logoImg}
-                    alt="Pentecostal Assemblies of God - Ngungo Assembly Official Seal"
-                    style={{
-                      width: 'min(65vw, 200px)',
-                      height: 'min(65vw, 200px)',
-                      objectFit: 'contain',
-                      borderRadius: '50%',
-                      background: '#ffffff',
-                      padding: '8px',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.2)'
-                    }}
-                  />
-                  <div style={{ marginTop: '16px', color: '#f8fafc', fontWeight: 800, fontSize: '0.98rem', letterSpacing: '0.05em' }}>
-                    OFFICIAL DISTRICT SEAL
-                  </div>
-                  <div style={{ color: '#E87D1E', fontSize: '0.82rem', fontWeight: 700, marginTop: '2px' }}>
-                    Mbeere District Headquarters
-                  </div>
+            {/* Clean Squared Official Seal Box */}
+            <div style={{ textAlign: 'center' }}>
+              <div style={{
+                background: '#ffffff',
+                border: '1.5px solid #e2e8f0',
+                borderTop: '4px solid #E87D1E',
+                borderRadius: '4px',
+                padding: '36px 28px',
+                boxShadow: '0 4px 20px rgba(0, 0, 68, 0.06)',
+                maxWidth: '380px',
+                margin: '0 auto',
+                userSelect: 'none',
+                cursor: 'default'
+              }}>
+                <img
+                  src={logoImg}
+                  alt="Pentecostal Assemblies of God - Ngungo Assembly Official Seal"
+                  style={{
+                    width: '180px',
+                    height: '180px',
+                    objectFit: 'contain',
+                    borderRadius: '50%',
+                    background: '#ffffff',
+                    padding: '8px',
+                    border: '1.5px solid #edf2f7',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.08)',
+                    margin: '0 auto'
+                  }}
+                />
+                <div style={{ marginTop: '20px', color: '#000044', fontWeight: 900, fontSize: '1.05rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  Official District Seal
+                </div>
+                <div style={{ color: '#E87D1E', fontSize: '0.85rem', fontWeight: 800, marginTop: '4px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                  Mbeere District Headquarters
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '10px', lineHeight: 1.5 }}>
+                  Pentecostal Assemblies of God &bull; Embu County, Kenya
                 </div>
               </div>
             </div>
           </div>
+        </div>
       </section>
 
       {/* District Headquarters & Assemblies Circuit */}
-      <section id="district-hq" className="section" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+      <section id="district-hq" className="section" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '60px 0' }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <span className="section-subtitle">District Jurisdiction</span>
-            <h2 className="section-title">Mbeere District &amp; Kyuso Circuit Assemblies</h2>
-            <p className="section-description" style={{ maxWidth: '720px', margin: '0 auto' }}>
-              Ngungo Assembly provides episcopal oversight, spiritual fellowship, and administrative coordination to all constituent assemblies.
+            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.12em', display: 'inline-block', marginBottom: '6px' }}>
+              DISTRICT JURISDICTION
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+              Mbeere District &amp; Kyuso Circuit Assemblies
+            </h2>
+            <p style={{ maxWidth: '720px', margin: '8px auto 0', color: '#64748b', fontSize: '0.95rem' }}>
+              Ngungo Assembly provides spiritual fellowship, episcopal covering, and administrative leadership to all constituent assemblies.
             </p>
           </div>
 
-          {/* District Overseer Spotlight */}
+          {/* District Overseer Spotlight — Squared & Dignified */}
           <div style={{
-            background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-            borderRadius: '14px',
-            padding: '20px 26px',
-            marginBottom: '28px',
+            background: '#ffffff',
+            borderRadius: '4px',
+            border: '1px solid #e2e8f0',
+            borderLeft: '4px solid #E87D1E',
+            padding: '22px 28px',
+            marginBottom: '32px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '16px',
-            border: '1px solid rgba(255,255,255,0.1)',
-            boxShadow: '0 8px 20px rgba(0,0,0,0.12)'
+            gap: '18px',
+            boxShadow: '0 2px 10px rgba(0, 0, 50, 0.04)',
+            userSelect: 'none',
+            cursor: 'default'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <img
                 src={bishopPhoto}
                 alt="Bishop Rev. Clement Simba"
                 style={{
-                  width: '60px',
-                  height: '60px',
-                  borderRadius: '50%',
+                  width: '64px',
+                  height: '64px',
+                  borderRadius: '4px',
                   objectFit: 'cover',
                   objectPosition: 'top',
-                  border: '3px solid #e67e22',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.4)',
+                  border: '2px solid #e2e8f0',
                   flexShrink: 0
                 }}
               />
               <div>
-                <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '1px', color: '#e67e22', fontWeight: 800 }}>Episcopal Leadership</span>
-                <h3 style={{ margin: '2px 0', fontSize: '1.2rem', color: '#ffffff', fontWeight: 800 }}>Bishop Rev. Clement Simba</h3>
-                <p style={{ margin: 0, fontSize: '0.86rem', color: '#cbd5e1' }}>Presiding Bishop &amp; District Overseer | Mbeere District &amp; Kyuso Circuit</p>
+                <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#E87D1E', fontWeight: 800 }}>Episcopal Leadership</span>
+                <h3 style={{ margin: '2px 0 3px', fontSize: '1.25rem', color: '#000044', fontWeight: 800 }}>Bishop Rev. Clement Simba</h3>
+                <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748b', fontWeight: 600 }}>Presiding Bishop &amp; District Overseer &bull; Mbeere District &amp; Kyuso Circuit</p>
               </div>
             </div>
-            <Link to="/leadership" className="btn btn-primary" style={{ padding: '8px 20px', fontSize: '0.86rem' }}>
+            <Link to="/leadership" className="btn btn-primary" style={{ padding: '9px 22px', fontSize: '0.84rem', borderRadius: '4px', fontWeight: 700 }}>
               Leadership Directory &rarr;
             </Link>
           </div>
 
+          {/* Assemblies Grid — Squared Architectural Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
             {/* Mbeere District Card */}
-            <div style={{ background: '#ffffff', borderRadius: '14px', border: '2px solid #e67e22', padding: '28px', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#e67e22', marginBottom: '12px' }}>
-                <i className="fas fa-church" style={{ fontSize: '1.3rem' }}></i>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#1e293b' }}>Mbeere District Assemblies</h3>
+            <div style={{ background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', borderTop: '4px solid #E87D1E', padding: '26px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', userSelect: 'none', cursor: 'default' }}>
+              <div style={{ marginBottom: '14px' }}>
+                <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Headquarter Jurisdiction</span>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '2px 0 0', color: '#000044' }}>Mbeere District Assemblies</h3>
               </div>
-              <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '16px' }}>
-                Headquartered at <strong>Ngungo Assembly</strong> under Bishop Rev. Clement Simba:
+              <p style={{ fontSize: '0.88rem', color: '#64748b', marginBottom: '16px' }}>
+                Presided over from <strong>Ngungo Assembly</strong> under Bishop Rev. Clement Simba:
               </p>
               <ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
                 {[
@@ -218,13 +221,13 @@ const About = () => {
                   { name: 'Mugaari Assembly', pastor: 'Rev. Paul Nyaga' },
                   { name: 'Muumoni Assembly', pastor: 'Rev. Clement Simba' },
                   { name: 'Gikuru Assembly', pastor: 'Rev. David Kimanthi' },
-                  { name: 'Ngungo Assembly', pastor: 'Bishop Rev. Clement Simba & Ministerial Council (District HQ)' },
+                  { name: 'Ngungo Assembly', pastor: 'Bishop Rev. Clement Simba & Council (HQ)' },
                 ].map((item, idx) => (
                   <li key={idx} style={{ padding: '8px 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
-                    <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.92rem' }}>
+                    <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.9rem' }}>
                       {idx + 1}. {item.name}
                     </span>
-                    <span style={{ color: '#e67e22', fontSize: '0.84rem', fontWeight: 600, background: '#fff7ed', padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ color: '#000055', fontSize: '0.82rem', fontWeight: 700, background: '#f8fafc', border: '1px solid #e2e8f0', padding: '2px 8px', borderRadius: '4px' }}>
                       {item.pastor}
                     </span>
                   </li>
@@ -232,42 +235,41 @@ const About = () => {
               </ul>
             </div>
 
-            {/* Kyuso Kitui County Card */}
-            <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #cbd5e1', padding: '28px', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#2563eb', marginBottom: '12px' }}>
-                <i className="fas fa-map-marker-alt" style={{ fontSize: '1.3rem' }}></i>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#1e293b' }}>Kyuso Circuit Assemblies (Kitui County)</h3>
+            {/* Kyuso Circuit Card */}
+            <div style={{ background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', borderTop: '4px solid #000055', padding: '26px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', userSelect: 'none', cursor: 'default' }}>
+              <div style={{ marginBottom: '14px' }}>
+                <span style={{ color: '#000055', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Outreach Jurisdiction</span>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '2px 0 0', color: '#000044' }}>Kyuso Circuit Assemblies (Kitui County)</h3>
               </div>
-              <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '16px' }}>
-                Missionary and church plants extending to Kyuso in Kitui County:
+              <p style={{ fontSize: '0.88rem', color: '#64748b', marginBottom: '16px' }}>
+                Missionary extension and church planting branches in Kitui County:
               </p>
               <ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
                 {[
-                  { name: 'Marisi Assembly', status: 'Active Assembly' },
-                  { name: 'Matooni Assembly', status: 'Active Assembly' },
-                  { name: 'Kyuso Assembly (Placeholder)', status: 'Circuit Plant (Name To Be Updated)' },
+                  { name: 'Marisi Assembly', status: 'Active Circuit Assembly' },
+                  { name: 'Matooni Assembly', status: 'Active Circuit Assembly' },
+                  { name: 'Kyuso Assembly', status: 'Circuit Plant Center' },
                 ].map((item, idx) => (
                   <li key={idx} style={{ padding: '12px 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.95rem' }}>
+                    <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.92rem' }}>
                       {idx + 1}. {item.name}
                     </span>
-                    <span style={{ color: '#2563eb', fontSize: '0.82rem', fontWeight: 600, background: '#eff6ff', padding: '3px 8px', borderRadius: '4px' }}>
+                    <span style={{ color: '#000044', fontSize: '0.78rem', fontWeight: 700, background: '#f1f5f9', border: '1px solid #e2e8f0', padding: '3px 9px', borderRadius: '4px' }}>
                       {item.status}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div style={{ marginTop: '24px', background: '#f8fafc', padding: '14px', borderRadius: '8px', borderLeft: '4px solid #2563eb' }}>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: 1.5 }}>
-                  <i className="fas fa-info-circle" style={{ color: '#2563eb', marginRight: '6px' }}></i>
-                  All assemblies participate in combined district general conferences, annual youth rallies, and departmental leadership training hosted at Ngungo HQ.
+              <div style={{ marginTop: '20px', background: '#f8fafc', padding: '14px', borderRadius: '4px', borderLeft: '3px solid #000044' }}>
+                <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569', lineHeight: 1.55 }}>
+                  All assemblies participate in united general conferences, annual youth conventions, and leadership summits hosted at Ngungo District Headquarters.
                 </p>
               </div>
 
               <div style={{ marginTop: '20px' }}>
-                <Link to="/assemblies" className="btn btn-secondary" style={{ width: '100%', textAlign: 'center', display: 'block' }}>
-                  Explore Full Assemblies Directory &rarr;
+                <Link to="/assemblies" className="btn btn-secondary" style={{ width: '100%', textAlign: 'center', display: 'block', borderRadius: '4px', padding: '10px 16px', fontSize: '0.85rem' }}>
+                  Explore Assemblies Directory &rarr;
                 </Link>
               </div>
             </div>
@@ -275,269 +277,152 @@ const About = () => {
         </div>
       </section>
 
-      {/* Order of Services */}
-      <section id="order-of-services" className="section" style={{ padding: '60px 0' }}>
+      {/* Official Order of Services — Unified & Professionally Squared */}
+      <section id="order-of-services" className="section" style={{ padding: '60px 0', background: '#ffffff' }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <span className="section-subtitle">Sanctuary Timetable</span>
-            <h2 className="section-title">Official Order of Services</h2>
-            <p className="section-description" style={{ maxWidth: '680px', margin: '0 auto' }}>
-              We welcome all believers and visitors to our regular weekly fellowships at Pentecostal Assemblies of God - Ngungo Assembly Sanctuary.
+            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
+              SERVICE TIMES
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+              Official Order of Services
+            </h2>
+            <p style={{ maxWidth: '640px', margin: '8px auto 0', color: '#64748b', fontSize: '0.94rem' }}>
+              We welcome all believers and visitors to our regular weekly fellowships at Ngungo Assembly Sanctuary.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
-            <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '12px', padding: '22px 18px', textAlign: 'center' }}>
-              <div style={{ color: '#b45309', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>Sunday 8:00 AM – 10:00 AM</div>
-              <h3 style={{ fontSize: '1.2rem', color: '#1e293b', margin: '8px 0 4px', fontWeight: 800 }}>Sunday School</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Dedicated children &amp; youth Bible classes taught by trained teachers.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday</span>
+              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Sunday School</h3>
+              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>8:00 AM – 10:00 AM</div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>All Ages</span>
             </div>
 
-            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '22px 18px', textAlign: 'center' }}>
-              <div style={{ color: '#1d4ed8', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>Sunday 8:00 AM – 10:00 AM</div>
-              <h3 style={{ fontSize: '1.2rem', color: '#1e293b', margin: '8px 0 4px', fontWeight: 800 }}>English Service</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Early morning worship, scripture reading, and practical life application.</p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday</span>
+              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>English Service</h3>
+              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>8:00 AM – 10:00 AM</div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Morning Worship</span>
             </div>
 
-            <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '22px 18px', textAlign: 'center' }}>
-              <div style={{ color: '#15803d', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>Sunday 10:30 AM – 1:30 PM</div>
-              <h3 style={{ fontSize: '1.2rem', color: '#1e293b', margin: '8px 0 4px', fontWeight: 800 }}>Main Service</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Flagship worship celebration with Praise &amp; Worship, Choir, and the Word of God.</p>
+            <div style={{ background: '#ffffff', border: '1.5px solid #E87D1E', borderTop: '4px solid #E87D1E', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default', boxShadow: '0 2px 8px rgba(232, 125, 30, 0.08)' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 900, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday &bull; Main</span>
+              <h3 style={{ fontSize: '1.15rem', color: '#000044', margin: '0 0 10px', fontWeight: 800 }}>Main Service</h3>
+              <div style={{ background: '#fff7ed', color: '#9a3412', border: '1px solid #fed7aa', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', marginBottom: '12px' }}>10:30 AM – 1:30 PM</div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#000044', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: 'rgba(0, 0, 68, 0.06)', border: '1px solid rgba(0, 0, 68, 0.12)' }}>Bishop Clement Simba</span>
             </div>
 
-            <div style={{ background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: '12px', padding: '22px 18px', textAlign: 'center' }}>
-              <div style={{ color: '#7e22ce', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>Friday 7:00 PM – 9:00 PM</div>
-              <h3 style={{ fontSize: '1.2rem', color: '#1e293b', margin: '8px 0 4px', fontWeight: 800 }}>Friday Fellowship</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Midweek prayer, intercession, deliverance, and divine breakthroughs.</p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Friday</span>
+              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Friday Fellowship</h3>
+              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>7:00 PM – 9:00 PM</div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Prayer &amp; Revival</span>
             </div>
 
-            <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '12px', padding: '22px 18px', textAlign: 'center' }}>
-              <div style={{ color: '#be123c', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>Saturday 4:00 PM – 6:00 PM</div>
-              <h3 style={{ fontSize: '1.2rem', color: '#1e293b', margin: '8px 0 4px', fontWeight: 800 }}>Youth Fellowship</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Empowering youth through worship, musical instruments, seminars &amp; fellowship.</p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Saturday</span>
+              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Youth Fellowship</h3>
+              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>4:00 PM – 6:00 PM</div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Teens &amp; Young Adults</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Order of Services */}
-      <section id="order-of-services" className="section" style={{ background: '#f8fafc' }}>
+      {/* Vision, Mission & Mandate — Squared Architectural Cards */}
+      <section id="vision-mission" className="vision-mission-section" style={{ background: '#f8fafc', padding: '60px 0', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">Weekly Schedule</span>
-            <h2 className="section-title">Order of Services</h2>
-          </div>
-          <p style={{ maxWidth: '700px', color: '#64748b', fontSize: '1rem', lineHeight: '1.7', marginBottom: '30px' }}>
-            We welcome everyone to worship with us at Ngungo Assembly Sanctuary. Here is our regular weekly schedule:
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
-            <div style={{ background: '#fff', borderRadius: '12px', padding: '24px 20px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.04)' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.5px' }}>Sunday Service</span>
-              <h3 style={{ fontSize: '1.2rem', margin: '8px 0 6px', color: '#1e293b' }}>English Service</h3>
-              <div style={{ color: '#E87D1E', fontWeight: 700, fontSize: '0.95rem' }}><i className="fas fa-clock"></i> 8:00 AM – 10:00 AM</div>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>Praise, worship, and biblical teaching in English.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Future &amp; Purpose</span>
+              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Vision</h3>
+              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+                To see every person in Kenya and beyond encounter the transforming love of Jesus Christ and become a committed disciple who impacts their world for God's Kingdom.
+              </p>
             </div>
-
-            <div style={{ background: '#fff', borderRadius: '12px', padding: '24px 20px', border: '2px solid #E87D1E', boxShadow: '0 8px 16px rgba(232,125,30,0.1)' }}>
-              <span style={{ background: '#E87D1E', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase' }}>Main Service</span>
-              <h3 style={{ fontSize: '1.25rem', margin: '8px 0 6px', color: '#1e293b' }}>Main Worship Service</h3>
-              <div style={{ color: '#1e293b', fontWeight: 700, fontSize: '0.95rem' }}><i className="fas fa-clock" style={{ color: '#E87D1E' }}></i> 10:30 AM – 1:30 PM</div>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>Celebration, choir, and powerful word by Bishop Clement Simba.</p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #E87D1E', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Calling &amp; Ministry</span>
+              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Mission</h3>
+              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+                To glorify God by evangelizing the lost, discipling believers, equipping leaders and establishing communities of faith that reproduce and multiply across nations.
+              </p>
             </div>
-
-            <div style={{ background: '#fff', borderRadius: '12px', padding: '24px 20px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.04)' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#10B981', letterSpacing: '0.5px' }}>Children Ministry</span>
-              <h3 style={{ fontSize: '1.2rem', margin: '8px 0 6px', color: '#1e293b' }}>Sunday School</h3>
-              <div style={{ color: '#10B981', fontWeight: 700, fontSize: '0.95rem' }}><i className="fas fa-clock"></i> 8:00 AM – 10:00 AM</div>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>Dedicated teachers nurturing children in scripture.</p>
-            </div>
-
-            <div style={{ background: '#fff', borderRadius: '12px', padding: '24px 20px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.04)' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#6366f1', letterSpacing: '0.5px' }}>Weekly Fellowship</span>
-              <h3 style={{ fontSize: '1.2rem', margin: '8px 0 6px', color: '#1e293b' }}>Friday Fellowship</h3>
-              <div style={{ color: '#6366f1', fontWeight: 700, fontSize: '0.95rem' }}><i className="fas fa-clock"></i> 7:00 PM – 9:00 PM</div>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>Evening intercessory prayers and fellowship.</p>
-            </div>
-
-            <div style={{ background: '#fff', borderRadius: '12px', padding: '24px 20px', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.04)' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#ec4899', letterSpacing: '0.5px' }}>Youth Ministry</span>
-              <h3 style={{ fontSize: '1.2rem', margin: '8px 0 6px', color: '#1e293b' }}>Youth Fellowship</h3>
-              <div style={{ color: '#ec4899', fontWeight: 700, fontSize: '0.95rem' }}><i className="fas fa-clock"></i> Saturday 4:00 PM – 6:00 PM</div>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>Empowering youth through discussions, praise, and prayer.</p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+              <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Biblical Commission</span>
+              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Mandate</h3>
+              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+                The Great Commission &mdash; &ldquo;Therefore go and make disciples of all nations, baptizing them in the name of the Father, Son and Holy Spirit.&rdquo; &mdash; Matthew 28:19
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* District Assemblies Network */}
-      <section id="assemblies" className="section" style={{ background: '#ffffff' }}>
+      {/* Our Core Values — Clean, Squared, No Icons */}
+      <section className="section values-section" style={{ padding: '60px 0', background: '#ffffff' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">Fellowship Network</span>
-            <h2 className="section-title">Mbeere District Assemblies</h2>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
+            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
+              WHAT DRIVES US
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+              Our Core Values
+            </h2>
           </div>
-          <p style={{ maxWidth: '750px', color: '#64748b', fontSize: '1rem', lineHeight: '1.7', marginBottom: '30px' }}>
-            Mbeere District is comprised of eight active assemblies united under District Overseer Bishop Clement Simba, working in harmony to proclaim the gospel of Jesus Christ:
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '35px' }}>
-            <div style={{ background: '#fff9f0', border: '2px solid #E87D1E', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ background: '#E87D1E', color: '#fff', fontSize: '0.7rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>District Headquarters</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.2rem', color: '#1e293b' }}>Ngungo Assembly</h4>
-              <p style={{ color: '#E87D1E', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Bishop Rev Clement Simba (Overseer)</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>P.O. Box 213-60113 Kiritiri Mbeere &bull; Tel: 0720140213 &bull; Paybill 4136387</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #1</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Kiamachang'a Assembly</h4>
-              <p style={{ color: '#10B981', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev Rose Nyamwaro</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Active Sunday worship, women, men and youth fellowships.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #2</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Rwika Assembly</h4>
-              <p style={{ color: '#2563eb', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev Samuel Nderitu</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Shepherding the Rwika congregation with sound biblical preaching.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #3</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Kathera Assembly</h4>
-              <p style={{ color: '#7c3aed', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev John Ngochi (District Secretary)</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Vibrant praise and discipleship center.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #4</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Ngangari Assembly</h4>
-              <p style={{ color: '#E87D1E', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev Clement Simba</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Serving the Ngangari congregation with fervent prayer and word.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #5</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Mugaari Assembly</h4>
-              <p style={{ color: '#059669', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev Paul Nyaga</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Active community outreach and Christian education.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #6</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Muumoni Assembly</h4>
-              <p style={{ color: '#E87D1E', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev Clement Simba</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Nurturing believers and youth discipleship.</p>
-            </div>
-
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
-              <span style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Assembly #7</span>
-              <h4 style={{ margin: '8px 0 4px', fontSize: '1.15rem', color: '#1e293b' }}>Gikuru Assembly</h4>
-              <p style={{ color: '#9333ea', fontWeight: 700, margin: '0 0 6px', fontSize: '0.95rem' }}>Rev David Kimanthi</p>
-              <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b' }}>Worshiping God in spirit and truth in Gikuru.</p>
-            </div>
-            <p>
-              From the early pioneering of Pentecostal Assemblies of God across Mbeere to the vibrant ministry
-              of Ngungo Assembly as the District Headquarters, this is the story of God's faithfulness across generations.
-            </p>
-          </div>
-
-          {/* Kyuso Kitui County Section */}
-          <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '14px', padding: '28px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <i className="fas fa-map-location-dot" style={{ color: '#16a34a', fontSize: '1.4rem' }}></i>
-              <div>
-                <h3 style={{ margin: 0, color: '#166534', fontSize: '1.25rem' }}>Assemblies in Kyuso, Kitui County</h3>
-                <p style={{ margin: 0, color: '#15803d', fontSize: '0.88rem' }}>Fellowship branches and missionary assemblies extending the kingdom</p>
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
-              <div style={{ background: '#fff', borderRadius: '10px', padding: '18px', border: '1px solid #bbf7d0' }}>
-                <span style={{ color: '#16a34a', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase' }}>Kitui County Branch #1</span>
-                <h4 style={{ margin: '6px 0 4px', fontSize: '1.1rem', color: '#166534' }}>Marisi Assembly</h4>
-                <p style={{ margin: 0, fontSize: '0.83rem', color: '#4b5563' }}>Kyuso, Kitui County</p>
-              </div>
-              <div style={{ background: '#fff', borderRadius: '10px', padding: '18px', border: '1px solid #bbf7d0' }}>
-                <span style={{ color: '#16a34a', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase' }}>Kitui County Branch #2</span>
-                <h4 style={{ margin: '6px 0 4px', fontSize: '1.1rem', color: '#166534' }}>Matooni Assembly</h4>
-                <p style={{ margin: 0, fontSize: '0.83rem', color: '#4b5563' }}>Kyuso, Kitui County</p>
-              </div>
-              <div style={{ background: '#fff', borderRadius: '10px', padding: '18px', border: '1px dashed #86efac' }}>
-                <span style={{ color: '#16a34a', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase' }}>Kitui County Branch #3</span>
-                <h4 style={{ margin: '6px 0 4px', fontSize: '1.1rem', color: '#166534' }}>Kyuso Assembly</h4>
-                <p style={{ margin: 0, fontSize: '0.83rem', color: '#6b7280' }}>Kyuso, Kitui County [Assembly Details to be confirmed]</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Vision Mission Values */}
-      <section id="vision-mission" className="vision-mission-section">
-        <div className="container">
-          <div className="vm-compact-list">
-            <div className="vm-compact-item">
-              <h3>Our Vision</h3>
-              <p>To see every person in Kenya and beyond encounter the transforming love of Jesus Christ and become a committed disciple who impacts their world for God's Kingdom.</p>
-            </div>
-            <div className="vm-compact-item">
-              <h3>Our Mission</h3>
-              <p>To glorify God by evangelizing the lost, discipling believers, equipping leaders and establishing communities of faith that reproduce and multiply across nations.</p>
-            </div>
-            <div className="vm-compact-item">
-              <h3>Our Mandate</h3>
-              <p>The Great Commission — "Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you." — Matthew 28:19-20 (NIV)</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Values */}
-      <section className="section values-section">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">What Drives Us</span>
-            <h2 className="section-title">Our Core Values</h2>
-          </div>
-          <div className="values-compact-list">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
             {values.map((v, i) => (
-              <div className="value-compact-item" key={i}>
-                <h4><i className={v.icon}></i> {v.label}</h4>
-                <p>{v.desc}</p>
+              <div key={i} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 20px', userSelect: 'none', cursor: 'default' }}>
+                <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Pillar {i + 1}</span>
+                <h3 style={{ fontSize: '1.12rem', color: '#000044', fontWeight: 800, margin: '4px 0 8px' }}>{v.label}</h3>
+                <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Statement of Faith */}
-      <section id="statement-of-faith" className="section faith-section">
+      {/* Statement of Faith — Clean Squared Numbers */}
+      <section id="statement-of-faith" className="section faith-section" style={{ padding: '60px 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">What We Believe</span>
-            <h2 className="section-title">Statement of Faith</h2>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
+            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
+              WHAT WE BELIEVE
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+              Statement of Faith
+            </h2>
           </div>
-          <div className="faith-list">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '860px', margin: '0 auto' }}>
             {faith.map((point, i) => (
-              <div className="faith-item" key={i}>
-                <div className="faith-num">{String(i + 1).padStart(2, '0')}</div>
-                <p>{point}</p>
+              <div key={i} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', padding: '16px 20px', background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeft: '4px solid #000044', userSelect: 'none', cursor: 'default' }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#E87D1E', background: '#fff7ed', border: '1px solid #ffedd5', padding: '3px 8px', borderRadius: '4px', flexShrink: 0 }}>
+                  {String(i + 1).padStart(2, '0')}
+                </div>
+                <p style={{ fontSize: '0.94rem', color: '#334155', lineHeight: 1.7, margin: 0 }}>{point}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Clean Call To Action Section */}
       <section className="cta-section">
         <div className="container">
           <div className="cta-content">
+            <span className="cta-badge">FELLOWSHIP WITH US</span>
             <h2>Join Our Church Family</h2>
-            <p>Whether through Sunday worship, prayer fellowship, or serving in our departments — there is a blessed place for you at Pentecostal Assemblies of God - Ngungo Assembly.</p>
+            <p style={{ maxWidth: '640px', margin: '0 auto 24px' }}>
+              Whether through Sunday worship, weekly prayer fellowship, or serving in our departments &mdash; there is a blessed place for you at Pentecostal Assemblies of God - Ngungo Assembly.
+            </p>
             <div className="cta-buttons">
-              <Link to="/contact" className="btn btn-primary">Connect With Pastors</Link>
-              <Link to="/assemblies" className="btn btn-secondary">Find An Assembly</Link>
+              <Link to="/contact" className="btn btn-primary" style={{ borderRadius: '4px', fontWeight: 700, padding: '12px 24px' }}>
+                Connect With Pastors
+              </Link>
+              <Link to="/assemblies" className="btn btn-secondary" style={{ borderRadius: '4px', fontWeight: 700, padding: '12px 24px' }}>
+                Find An Assembly
+              </Link>
             </div>
           </div>
         </div>
