@@ -45,10 +45,7 @@ const About = () => {
         <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
         <div className="container">
           <div className="banner-content">
-            <span className="banner-tag" style={{ borderRadius: '4px', border: '1.5px solid rgba(255, 255, 255, 0.35)', background: 'rgba(255, 255, 255, 0.12)', letterSpacing: '0.12em', padding: '6px 18px', fontSize: '0.78rem' }}>
-              WHO WE ARE
-            </span>
-            <h1 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: '14px 0 10px' }}>
+            <h1 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: '0 0 10px' }}>
               Pentecostal Assemblies of God
             </h1>
             <p style={{ fontSize: '1.05rem', color: 'rgba(255, 255, 255, 0.9)', maxWidth: '680px', margin: '0 auto' }}>
