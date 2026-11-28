@@ -140,30 +140,21 @@ const Home = () => {
 
                             <div className="about-v2-pillars-grid">
                                 <div className="about-v2-pillar-item">
-                                    <div className="about-v2-pillar-title">
-                                        <i className="fas fa-bible"></i> Biblical Truth
-                                    </div>
-                                    <p className="about-v2-pillar-sub">Sound biblical exposition and grounded doctrine for all ages.</p>
+                                    <span className="about-v2-pillar-title">Biblical Truth</span>
                                 </div>
                                 <div className="about-v2-pillar-item">
-                                    <div className="about-v2-pillar-title">
-                                        <i className="fas fa-fire"></i> Spirit-Filled
-                                    </div>
-                                    <p className="about-v2-pillar-sub">Passionate praise, fervent prayer, and Holy Spirit revival.</p>
+                                    <span className="about-v2-pillar-title">Spirit-Filled</span>
                                 </div>
                                 <div className="about-v2-pillar-item">
-                                    <div className="about-v2-pillar-title">
-                                        <i className="fas fa-users"></i> United Family
-                                    </div>
-                                    <p className="about-v2-pillar-sub">Nurturing families, youth, and vibrant district fellowship.</p>
+                                    <span className="about-v2-pillar-title">United Family</span>
                                 </div>
                             </div>
 
                             <div className="about-v2-actions">
-                                <Link to="/about" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '10px', fontWeight: 700 }}>
+                                <Link to="/about" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '4px', fontWeight: 700 }}>
                                     Learn More About Us <i className="fas fa-arrow-right"></i>
                                 </Link>
-                                <Link to="/assemblies" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 22px', borderRadius: '10px', fontWeight: 700 }}>
+                                <Link to="/assemblies" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 22px', borderRadius: '4px', fontWeight: 700 }}>
                                     District Assemblies
                                 </Link>
                             </div>
@@ -192,7 +183,6 @@ const Home = () => {
 
                                 <div className="about-pastoral-footer">
                                     <div className="about-pastoral-role">
-                                        <i className="fas fa-church"></i>
                                         <span>Seat of District Administration</span>
                                     </div>
                                     <Link to="/leadership" className="about-pastoral-link">
