@@ -25,29 +25,23 @@ const Home = () => {
         <main>
             <CreativeSlider />
 
-            {/* Calm, Spacious Service & District Summary Strip */}
-            <section className="hero-service-strip" aria-label="Service Times and Location Summary">
-                <div className="container">
-                    <div className="hero-service-grid">
-                        <div className="hero-service-item">
-                            <span className="hero-service-label">Sunday Morning</span>
-                            <strong className="hero-service-value">Sunday School &amp; English &bull; 8:00 AM</strong>
-                        </div>
-                        <div className="hero-service-item">
-                            <span className="hero-service-label">Sunday Main Worship</span>
-                            <strong className="hero-service-value">Main Celebration &bull; 10:30 AM &ndash; 1:30 PM</strong>
-                        </div>
-                        <div className="hero-service-item">
-                            <span className="hero-service-label">Midweek &amp; Youth</span>
-                            <strong className="hero-service-value">Fri 7:00 PM Revival &bull; Sat 4:00 PM Youth</strong>
-                        </div>
-                        <div className="hero-service-item">
-                            <span className="hero-service-label">District Coverage</span>
-                            <strong className="hero-service-value">Ngungo HQ &bull; Mbeere &amp; Kyuso Circuit</strong>
-                        </div>
+            {/* Impact Ticker */}
+            <div className="impact-ticker">
+                <div className="ticker-wrap">
+                    <div className="ticker-label">PAG NGUNGO</div>
+                    <div className="ticker-track">
+                        {[0, 1, 2].map(i => (
+                            <React.Fragment key={i}>
+                                <div className="ticker-item">Mbeere District Headquarters</div>
+                                <div className="ticker-item">Sunday School &amp; English: 8:00 AM – 10:00 AM</div>
+                                <div className="ticker-item">Main Service: 10:30 AM – 1:30 PM</div>
+                                <div className="ticker-item">Friday Revival Fellowship: 7:00 PM – 9:00 PM</div>
+                                <div className="ticker-item">Youth Fellowship: Saturday 4:00 PM – 6:00 PM</div>
+                            </React.Fragment>
+                        ))}
                     </div>
                 </div>
-            </section>
+            </div>
 
             {/* Ministry Structure - Tree Diagram */}
             <section className="ministry-structure-tree">
