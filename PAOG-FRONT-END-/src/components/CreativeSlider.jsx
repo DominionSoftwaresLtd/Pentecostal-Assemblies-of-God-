@@ -191,13 +191,6 @@ const CreativeSlider = () => {
       {/* RIGHT: Flagship Headquarters Identity, Welcome, Prominent CTAs & Rolling Cards */}
       <div className="hero-wording-showcase">
         <div className="hero-text-card active">
-          <div className="hero-eyebrow">
-            <span className="hero-eyebrow-line" aria-hidden="true" />
-            <span className="hero-eyebrow-text">
-              Mbeere District Headquarters &bull; Ngungo
-            </span>
-          </div>
-
           <h1 className="hero-title">
             <span className="hero-title-main">
               PENTECOSTAL ASSEMBLIES OF GOD
