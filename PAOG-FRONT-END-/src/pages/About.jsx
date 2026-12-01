@@ -57,43 +57,43 @@ const About = () => {
       </section>
 
       {/* Mother Church Overview */}
-      <section id="who-we-are" className="section about-intro-section" style={{ padding: '64px 0 54px' }}>
+      <section id="who-we-are" className="section about-intro-section" style={{ padding: '42px 0 38px' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '48px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px', alignItems: 'center' }}>
             <div className="dept-content">
-              <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.78rem', letterSpacing: '0.12em', display: 'inline-block', marginBottom: '8px' }}>
+              <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.78rem', letterSpacing: '0.12em', display: 'inline-block', marginBottom: '6px' }}>
                 MOTHER CHURCH
               </span>
-              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: '#000044', fontWeight: 800, margin: '0 0 18px', lineHeight: 1.25 }}>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.25rem)', color: '#000044', fontWeight: 800, margin: '0 0 14px', lineHeight: 1.25 }}>
                 Pentecostal Assemblies of God &mdash; Ngungo Assembly
               </h2>
-              <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
+              <p style={{ fontSize: '1.02rem', color: '#334155', lineHeight: 1.65, marginBottom: '12px' }}>
                 Pentecostal Assemblies of God - Ngungo Assembly is a thriving, Spirit-filled church family and the designated <strong>Headquarter Church for Mbeere District</strong>.
               </p>
-              <p style={{ fontSize: '0.96rem', color: '#475569', lineHeight: 1.75, marginBottom: '16px' }}>
+              <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.7, marginBottom: '12px' }}>
                 As the district headquarters, Ngungo Assembly serves as the central pillar of administrative governance, pastoral fellowship, spiritual mentorship, and united missionary revivals across Mbeere District and our expanding circuit in Kyuso, Kitui County.
               </p>
-              <p style={{ fontSize: '0.96rem', color: '#475569', lineHeight: 1.75, marginBottom: '24px' }}>
+              <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.7, marginBottom: '18px' }}>
                 Led by <strong>Bishop Rev. Clement Simba</strong> and the Ministerial Council, our mission is to glorify God by preaching the uncompromised Word, nurturing believers through dedicated departments, and winning souls into God's eternal Kingdom.
               </p>
 
               {/* Clean Squared Quick Stats */}
-              <div className="about-quick-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '14px', margin: '24px 0 0' }}>
-                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>8</strong>
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Mbeere Assemblies</span>
+              <div className="about-quick-stats">
+                <div className="aq-stat">
+                  <strong>8</strong>
+                  <span>Mbeere Assemblies</span>
                 </div>
-                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>3</strong>
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Kyuso Assemblies</span>
+                <div className="aq-stat">
+                  <strong>3</strong>
+                  <span>Kyuso Assemblies</span>
                 </div>
-                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>4</strong>
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Church Depts</span>
+                <div className="aq-stat">
+                  <strong>4</strong>
+                  <span>Church Depts</span>
                 </div>
-                <div className="aq-stat" style={{ borderRadius: '4px', border: '1px solid #e2e8f0', background: '#f8fafc', padding: '16px 14px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-                  <strong style={{ fontSize: '1.9rem', color: '#000055', fontWeight: 900, display: 'block' }}>4</strong>
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Ministries</span>
+                <div className="aq-stat">
+                  <strong>4</strong>
+                  <span>Ministries</span>
                 </div>
               </div>
             </div>
@@ -158,9 +158,9 @@ const About = () => {
       </section>
 
       {/* District Headquarters & Assemblies Circuit */}
-      <section id="district-hq" className="section" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '60px 0' }}>
+      <section id="district-hq" className="section" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '40px 0' }}>
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '24px' }}>
             <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.12em', display: 'inline-block', marginBottom: '6px' }}>
               DISTRICT JURISDICTION
             </span>
@@ -291,81 +291,81 @@ const About = () => {
       </section>
 
       {/* Official Order of Services — Unified & Professionally Squared */}
-      <section id="order-of-services" className="section" style={{ padding: '60px 0', background: '#ffffff' }}>
+      <section id="order-of-services" className="section" style={{ padding: '40px 0', background: '#ffffff' }}>
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '24px' }}>
             <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
               SERVICE TIMES
             </span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
               Official Order of Services
             </h2>
-            <p style={{ maxWidth: '640px', margin: '8px auto 0', color: '#64748b', fontSize: '0.94rem' }}>
+            <p style={{ maxWidth: '640px', margin: '6px auto 0', color: '#64748b', fontSize: '0.94rem' }}>
               We welcome all believers and visitors to our regular weekly fellowships at Ngungo Assembly Sanctuary.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday</span>
-              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Sunday School</h3>
-              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>8:00 AM – 10:00 AM</div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>All Ages</span>
+          <div className="worship-schedule-grid">
+            <div className="worship-card">
+              <span className="worship-card-day">Sunday</span>
+              <h3 className="worship-card-name">Sunday School</h3>
+              <div className="worship-card-time">8:00 AM – 10:00 AM</div>
+              <span className="worship-card-pill">All Ages</span>
             </div>
 
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday</span>
-              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>English Service</h3>
-              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>8:00 AM – 10:00 AM</div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Morning Worship</span>
+            <div className="worship-card">
+              <span className="worship-card-day">Sunday</span>
+              <h3 className="worship-card-name">English Service</h3>
+              <div className="worship-card-time">8:00 AM – 10:00 AM</div>
+              <span className="worship-card-pill">Morning Worship</span>
             </div>
 
-            <div style={{ background: '#ffffff', border: '1.5px solid #E87D1E', borderTop: '4px solid #E87D1E', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default', boxShadow: '0 2px 8px rgba(232, 125, 30, 0.08)' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 900, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Sunday &bull; Main</span>
-              <h3 style={{ fontSize: '1.15rem', color: '#000044', margin: '0 0 10px', fontWeight: 800 }}>Main Service</h3>
-              <div style={{ background: '#fff7ed', color: '#9a3412', border: '1px solid #fed7aa', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', marginBottom: '12px' }}>10:30 AM – 1:30 PM</div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#000044', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: 'rgba(0, 0, 68, 0.06)', border: '1px solid rgba(0, 0, 68, 0.12)' }}>Bishop Clement Simba</span>
+            <div className="worship-card worship-card-featured">
+              <span className="worship-card-day">Sunday &bull; Main</span>
+              <h3 className="worship-card-name">Main Service</h3>
+              <div className="worship-card-time">10:30 AM – 1:30 PM</div>
+              <span className="worship-card-pill">Bishop Clement Simba</span>
             </div>
 
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Friday</span>
-              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Friday Fellowship</h3>
-              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>7:00 PM – 9:00 PM</div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Prayer &amp; Revival</span>
+            <div className="worship-card">
+              <span className="worship-card-day">Friday</span>
+              <h3 className="worship-card-name">Friday Fellowship</h3>
+              <div className="worship-card-time">7:00 PM – 9:00 PM</div>
+              <span className="worship-card-pill">Prayer &amp; Revival</span>
             </div>
 
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 16px', textAlign: 'center', userSelect: 'none', cursor: 'default' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#E87D1E', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>Saturday</span>
-              <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px', fontWeight: 700 }}>Youth Fellowship</h3>
-              <div style={{ background: '#f1f5f9', color: '#1e293b', fontSize: '0.82rem', fontWeight: 700, padding: '7px 12px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '12px' }}>4:00 PM – 6:00 PM</div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '4px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>Teens &amp; Young Adults</span>
+            <div className="worship-card">
+              <span className="worship-card-day">Saturday</span>
+              <h3 className="worship-card-name">Youth Fellowship</h3>
+              <div className="worship-card-time">4:00 PM – 6:00 PM</div>
+              <span className="worship-card-pill">Teens &amp; Young Adults</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Vision, Mission & Mandate — Squared Architectural Cards */}
-      <section id="vision-mission" className="vision-mission-section" style={{ background: '#f8fafc', padding: '60px 0', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+      <section id="vision-mission" className="vision-mission-section" style={{ background: '#f8fafc', padding: '40px 0', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '22px 20px', userSelect: 'none', cursor: 'default' }}>
               <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Future &amp; Purpose</span>
-              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Vision</h3>
-              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+              <h3 style={{ fontSize: '1.2rem', color: '#000044', fontWeight: 800, margin: '4px 0 8px' }}>Our Vision</h3>
+              <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                 To see every person in Kenya and beyond encounter the transforming love of Jesus Christ and become a committed disciple who impacts their world for God's Kingdom.
               </p>
             </div>
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #E87D1E', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #E87D1E', borderRadius: '4px', padding: '22px 20px', userSelect: 'none', cursor: 'default' }}>
               <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Calling &amp; Ministry</span>
-              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Mission</h3>
-              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+              <h3 style={{ fontSize: '1.2rem', color: '#000044', fontWeight: 800, margin: '4px 0 8px' }}>Our Mission</h3>
+              <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                 To glorify God by evangelizing the lost, discipling believers, equipping leaders and establishing communities of faith that reproduce and multiply across nations.
               </p>
             </div>
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '28px 24px', userSelect: 'none', cursor: 'default' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '3px solid #000044', borderRadius: '4px', padding: '22px 20px', userSelect: 'none', cursor: 'default' }}>
               <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Biblical Commission</span>
-              <h3 style={{ fontSize: '1.25rem', color: '#000044', fontWeight: 800, margin: '4px 0 10px' }}>Our Mandate</h3>
-              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+              <h3 style={{ fontSize: '1.2rem', color: '#000044', fontWeight: 800, margin: '4px 0 8px' }}>Our Mandate</h3>
+              <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                 The Great Commission &mdash; &ldquo;Therefore go and make disciples of all nations, baptizing them in the name of the Father, Son and Holy Spirit.&rdquo; &mdash; Matthew 28:19
               </p>
             </div>
@@ -374,22 +374,22 @@ const About = () => {
       </section>
 
       {/* Our Core Values — Clean, Squared, No Icons */}
-      <section className="section values-section" style={{ padding: '60px 0', background: '#ffffff' }}>
+      <section className="section values-section" style={{ padding: '40px 0', background: '#ffffff' }}>
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '24px' }}>
             <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
               WHAT DRIVES US
             </span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
               Our Core Values
             </h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+          <div className="about-values-grid">
             {values.map((v, i) => (
-              <div key={i} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '22px 20px', userSelect: 'none', cursor: 'default' }}>
-                <span style={{ color: '#E87D1E', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Pillar {i + 1}</span>
-                <h3 style={{ fontSize: '1.12rem', color: '#000044', fontWeight: 800, margin: '4px 0 8px' }}>{v.label}</h3>
-                <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>{v.desc}</p>
+              <div key={i} className="about-value-card">
+                <span className="about-value-pillar">Pillar {i + 1}</span>
+                <h3 className="about-value-title">{v.label}</h3>
+                <p className="about-value-desc">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -397,23 +397,23 @@ const About = () => {
       </section>
 
       {/* Statement of Faith — Clean Squared Numbers */}
-      <section id="statement-of-faith" className="section faith-section" style={{ padding: '60px 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <section id="statement-of-faith" className="section faith-section" style={{ padding: '40px 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <div className="section-header" style={{ textAlign: 'center', marginBottom: '24px' }}>
             <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.74rem', letterSpacing: '0.12em', display: 'inline-block', padding: '4px 12px', borderRadius: '4px', background: 'rgba(232, 125, 30, 0.08)', border: '1px solid rgba(232, 125, 30, 0.2)', marginBottom: '8px' }}>
               WHAT WE BELIEVE
             </span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', color: '#000044', fontWeight: 800, margin: 0 }}>
               Statement of Faith
             </h2>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '860px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '860px', margin: '0 auto' }}>
             {faith.map((point, i) => (
-              <div key={i} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', padding: '16px 20px', background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeft: '4px solid #000044', userSelect: 'none', cursor: 'default' }}>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#E87D1E', background: '#fff7ed', border: '1px solid #ffedd5', padding: '3px 8px', borderRadius: '4px', flexShrink: 0 }}>
+              <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', padding: '13px 16px', background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeft: '4px solid #000044', userSelect: 'none', cursor: 'default' }}>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#E87D1E', background: '#fff7ed', border: '1px solid #ffedd5', padding: '3px 8px', borderRadius: '4px', flexShrink: 0 }}>
                   {String(i + 1).padStart(2, '0')}
                 </div>
-                <p style={{ fontSize: '0.94rem', color: '#334155', lineHeight: 1.7, margin: 0 }}>{point}</p>
+                <p style={{ fontSize: '0.92rem', color: '#334155', lineHeight: 1.62, margin: 0 }}>{point}</p>
               </div>
             ))}
           </div>

@@ -9989,6 +9989,133 @@ p {
     }
 }
 
+/* =====================================================
+   ABOUT US — Compact Responsive Grids
+   ===================================================== */
+.about-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 0;
+}
+
+.aq-stat {
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 14px 10px;
+    text-align: center;
+    user-select: none;
+    cursor: default;
+}
+
+.aq-stat strong {
+    font-size: 1.75rem;
+    color: #000055;
+    font-weight: 900;
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.aq-stat span {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1.25;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.about-value-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 20px 18px;
+    user-select: none;
+    cursor: default;
+}
+
+.about-value-pillar {
+    color: #E87D1E;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+}
+
+.about-value-title {
+    font-size: 1.1rem;
+    color: #000044;
+    font-weight: 800;
+    margin: 4px 0 8px;
+    line-height: 1.25;
+}
+
+.about-value-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-quick-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .aq-stat {
+        padding: 12px 8px;
+    }
+
+    .aq-stat strong {
+        font-size: 1.45rem;
+    }
+
+    .aq-stat span {
+        font-size: 0.66rem;
+    }
+
+    .about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .about-value-card {
+        padding: 14px 12px;
+    }
+
+    .about-value-pillar {
+        font-size: 0.65rem;
+    }
+
+    .about-value-title {
+        font-size: 0.94rem;
+        margin: 3px 0 5px;
+    }
+
+    .about-value-desc {
+        font-size: 0.78rem;
+        line-height: 1.45;
+    }
+}
+
 /* Gallery Branches - Professional Separation */
 .gallery-branches-container {
     display: flex;
