@@ -282,252 +282,258 @@ const Gallery = () => {
   return (
     <main className="gallery-page">
       {/* Page Banner */}
-      <section className="page-banner gallery-page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
-        <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
-              Photo Gallery
-            </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              Explore moments of worship, community transformation, spiritual revivals, and servant leadership across our assemblies.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section className="page-banner gallery-page-banner">
+        <div className="banner-overlay"></div>
+        <section className="page-banner gallery-page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
+          <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+          <div className="container">
+            <div className="banner-content">
+              <h1>Photo Gallery</h1>
+              <p>
+                Explore moments of grace, community transformation, school mentorships, and servant leadership across our mission fields.
+                <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
+                  <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+                    Photo Gallery
+                  </h1>
+                  <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
+                    Explore moments of worship, community transformation, spiritual revivals, and servant leadership across our assemblies.
+                  </p>
+                </div>
+            </div>
+        </section>
 
-      {/* Gallery Section */}
-      <section className="gallery-grid-section">
-        <div className="container">
-          {!selectedAlbum ? (
-            <>
-              {/* Compact Header: Search & Branch Shortcuts */}
-              <div className="gallery-results-header-compact">
-                <div className="gallery-header-controls">
-                  <div className="gallery-search-bar">
-                    <i className="fas fa-search gallery-search-icon"></i>
-                    <input
-                      type="text"
-                      placeholder="Search by name or date..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="gallery-search-input"
-                    />
-                    {searchQuery && (
-                      <button className="gallery-search-clear" onClick={() => setSearchQuery('')}>
-                        <i className="fas fa-times"></i>
-                      </button>
+        {/* Gallery Section */}
+        <section className="gallery-grid-section">
+          <div className="container">
+            {!selectedAlbum ? (
+              <>
+                {/* Compact Header: Search & Branch Shortcuts */}
+                <div className="gallery-results-header-compact">
+                  <div className="gallery-header-controls">
+                    <div className="gallery-search-bar">
+                      <i className="fas fa-search gallery-search-icon"></i>
+                      <input
+                        type="text"
+                        placeholder="Search by name or date..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="gallery-search-input"
+                      />
+                      {searchQuery && (
+                        <button className="gallery-search-clear" onClick={() => setSearchQuery('')}>
+                          <i className="fas fa-times"></i>
+                        </button>
+                      )}
+                    </div>
+
+                    {!searchQuery && (
+                      <div className="gallery-branch-shortcuts-compact">
+                        <button
+                          onClick={() => scrollToSection('kemt-section')}
+                          className={`branch-shortcut-btn-compact ${activeShortcut === 'kemt-section' ? 'active-shortcut' : ''}`}
+                        >
+                          <i className="fas fa-church"></i> Ngungo Assembly
+                        </button>
+                        <button
+                          onClick={() => scrollToSection('kesip-section')}
+                          className={`branch-shortcut-btn-compact ${activeShortcut === 'kesip-section' ? 'active-shortcut' : ''}`}
+                        >
+                          <i className="fas fa-network-wired"></i> District Assemblies
+                        </button>
+                      </div>
                     )}
                   </div>
-
-                  {!searchQuery && (
-                    <div className="gallery-branch-shortcuts-compact">
-                      <button
-                        onClick={() => scrollToSection('kemt-section')}
-                        className={`branch-shortcut-btn-compact ${activeShortcut === 'kemt-section' ? 'active-shortcut' : ''}`}
-                      >
-                        <i className="fas fa-church"></i> Ngungo Assembly
-                      </button>
-                      <button
-                        onClick={() => scrollToSection('kesip-section')}
-                        className={`branch-shortcut-btn-compact ${activeShortcut === 'kesip-section' ? 'active-shortcut' : ''}`}
-                      >
-                        <i className="fas fa-network-wired"></i> District Assemblies
-                      </button>
-                    </div>
-                  )}
                 </div>
-              </div>
 
-              {/* Responsive Uniform Image Grid with Ngungo HQ vs District Circuit Branching */}
-              {!searchQuery ? (
-                <div className="gallery-branches-container">
-                  <div className="gallery-branch-section" id="kemt-section">
-                    <h3 className="gallery-branch-title">Pentecostal Assemblies of God - Ngungo Assembly (HQ)</h3>
-                    <div className="gallery-grid-uniform">
-                      {filteredAlbums.filter(a => a.branch ? a.branch !== 'KESIP' : a.category !== 'Youth & Schools').map(renderAlbumCard)}
+                {/* Responsive Uniform Image Grid with Ngungo HQ vs District Circuit Branching */}
+                {!searchQuery ? (
+                  <div className="gallery-branches-container">
+                    <div className="gallery-branch-section" id="kemt-section">
+                      <h3 className="gallery-branch-title">Pentecostal Assemblies of God - Ngungo Assembly (HQ)</h3>
+                      <div className="gallery-grid-uniform">
+                        {filteredAlbums.filter(a => a.branch ? a.branch !== 'KESIP' : a.category !== 'Youth & Schools').map(renderAlbumCard)}
+                      </div>
+                    </div>
+
+                    <div className="gallery-branch-section" id="kesip-section">
+                      <h3 className="gallery-branch-title">Mbeere District &amp; Kyuso Circuit Assemblies</h3>
+                      <div className="gallery-grid-uniform">
+                        {filteredAlbums.filter(a => a.branch ? a.branch === 'KESIP' : a.category === 'Youth & Schools').map(renderAlbumCard)}
+                      </div>
                     </div>
                   </div>
+                ) : (
+                  <div className="gallery-grid-uniform">
+                    {filteredAlbums.map(renderAlbumCard)}
+                  </div>
+                )}
 
-                  <div className="gallery-branch-section" id="kesip-section">
-                    <h3 className="gallery-branch-title">Mbeere District &amp; Kyuso Circuit Assemblies</h3>
-                    <div className="gallery-grid-uniform">
-                      {filteredAlbums.filter(a => a.branch ? a.branch === 'KESIP' : a.category === 'Youth & Schools').map(renderAlbumCard)}
+                {filteredAlbums.length === 0 && (
+                  <div className="gallery-empty-state" style={{ padding: '60px 20px', textAlign: 'center' }}>
+                    <div style={{
+                      width: '80px',
+                      height: '80px',
+                      borderRadius: '50%',
+                      background: '#fff7ed',
+                      color: '#E87D1E',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '2.2rem',
+                      margin: '0 auto 20px',
+                      border: '2px solid #fed7aa'
+                    }}>
+                      <i className="fas fa-camera"></i>
+                    </div>
+                    <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', marginBottom: '10px' }}>
+                      Media Gallery Under Curation
+                    </h3>
+                    <p style={{ maxWidth: '520px', margin: '0 auto 24px', color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6 }}>
+                      Official high-resolution photography and service highlights from Pentecostal Assemblies of God - Ngungo Assembly and Mbeere District gatherings are currently being compiled by the Media Team. Albums will be published here directly from church administration.
+                    </p>
+                    <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                      <Link to="/programs" className="btn btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
+                        View Weekly Services
+                      </Link>
+                      <Link to="/assemblies" className="btn btn-secondary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
+                        Explore District Assemblies
+                      </Link>
                     </div>
                   </div>
-                </div>
-              ) : (
-                <div className="gallery-grid-uniform">
-                  {filteredAlbums.map(renderAlbumCard)}
-                </div>
-              )}
-
-              {filteredAlbums.length === 0 && (
-                <div className="gallery-empty-state" style={{ padding: '60px 20px', textAlign: 'center' }}>
-                  <div style={{
-                    width: '80px',
-                    height: '80px',
-                    borderRadius: '50%',
-                    background: '#fff7ed',
-                    color: '#E87D1E',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '2.2rem',
-                    margin: '0 auto 20px',
-                    border: '2px solid #fed7aa'
-                  }}>
-                    <i className="fas fa-camera"></i>
-                  </div>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', marginBottom: '10px' }}>
-                    Media Gallery Under Curation
-                  </h3>
-                  <p style={{ maxWidth: '520px', margin: '0 auto 24px', color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                    Official high-resolution photography and service highlights from Pentecostal Assemblies of God - Ngungo Assembly and Mbeere District gatherings are currently being compiled by the Media Team. Albums will be published here directly from church administration.
-                  </p>
-                  <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <Link to="/programs" className="btn btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
-                      View Weekly Services
-                    </Link>
-                    <Link to="/assemblies" className="btn btn-secondary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
-                      Explore District Assemblies
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="album-detail-view">
-              <button
-                className="album-back-btn"
-                onClick={closeAlbum}
-                aria-label="Back to Albums"
-              >
-                <i className="fas fa-arrow-left"></i> Back to Albums
-              </button>
-
-              <div className="album-detail-header">
-                <h2>{selectedAlbum.title}</h2>
-                <div className="album-meta">
-                  <span className="album-date"><i className="far fa-calendar-alt"></i> {selectedAlbum.date}</span>
-                  <span className="album-count"><i className="fas fa-camera"></i> {selectedAlbum.photos.length} Photos</span>
-                </div>
-                <p>{selectedAlbum.shortCaption}</p>
-              </div>
-
-              <div className="album-photos-grid">
-                {selectedAlbum.photos.map((photo, index) => (
-                  <div
-                    key={index}
-                    className="album-photo-item"
-                    onClick={() => openLightbox(selectedAlbum, index)}
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openLightbox(selectedAlbum, index);
-                      }
-                    }}
-                  >
-                    <img
-                      src={photo}
-                      alt={`${selectedAlbum.title} - photo ${index + 1}`}
-                      loading="lazy"
-                    />
-                    <div className="photo-item-overlay">
-                      <i className="fas fa-expand-alt"></i>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Enhanced Lightbox Modal */}
-      {lightboxItem && (
-        <div
-          className="gallery-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.item.title}
-          onClick={closeLightbox}
-        >
-          <div className="gallery-lightbox__backdrop"></div>
-
-          {/* Close Button */}
-          <button
-            className="gallery-lightbox__close"
-            onClick={closeLightbox}
-            aria-label="Close modal"
-          >
-            <i className="fas fa-times" aria-hidden="true"></i>
-          </button>
-
-          {/* Navigation - Prev */}
-          <button
-            className="gallery-lightbox__nav gallery-lightbox__nav--prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              prevPhoto();
-            }}
-            aria-label="Previous photo"
-          >
-            <i className="fas fa-chevron-left" aria-hidden="true"></i>
-          </button>
-
-          {/* Modal Container */}
-          <div
-            className="gallery-lightbox__container"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="gallery-lightbox__image-wrapper">
-              <img
-                src={lightboxItem.item.src}
-                alt={lightboxItem.item.title}
-                className="gallery-lightbox__img"
-              />
-            </div>
-
-            {/* Lightbox Information Details Pane */}
-            <div className="gallery-lightbox__details">
-              <div className="gallery-lightbox__header">
-                <span className="gallery-lightbox__badge">
-                  {lightboxItem.item.category}
-                </span>
-                <span className="gallery-lightbox__counter">
-                  {lightboxItem.index + 1} of {lightboxItem.set.length}
-                </span>
-                <a
-                  href={lightboxItem.item.src}
-                  download={`kemt-photo-${lightboxItem.index + 1}.jpg`}
-                  className="gallery-lightbox__download"
-                  onClick={(e) => e.stopPropagation()}
+                )}
+              </>
+            ) : (
+              <div className="album-detail-view">
+                <button
+                  className="album-back-btn"
+                  onClick={closeAlbum}
+                  aria-label="Back to Albums"
                 >
-                  <i className="fas fa-download"></i> Download
-                </a>
-              </div>
-              <h3 className="gallery-lightbox__title">{lightboxItem.item.title}</h3>
-              <p className="gallery-lightbox__description">
-                {lightboxItem.item.fullDescription}
-              </p>
-            </div>
-          </div>
+                  <i className="fas fa-arrow-left"></i> Back to Albums
+                </button>
 
-          {/* Navigation - Next */}
-          <button
-            className="gallery-lightbox__nav gallery-lightbox__nav--next"
-            onClick={(e) => {
-              e.stopPropagation();
-              nextPhoto();
-            }}
-            aria-label="Next photo"
+                <div className="album-detail-header">
+                  <h2>{selectedAlbum.title}</h2>
+                  <div className="album-meta">
+                    <span className="album-date"><i className="far fa-calendar-alt"></i> {selectedAlbum.date}</span>
+                    <span className="album-count"><i className="fas fa-camera"></i> {selectedAlbum.photos.length} Photos</span>
+                  </div>
+                  <p>{selectedAlbum.shortCaption}</p>
+                </div>
+
+                <div className="album-photos-grid">
+                  {selectedAlbum.photos.map((photo, index) => (
+                    <div
+                      key={index}
+                      className="album-photo-item"
+                      onClick={() => openLightbox(selectedAlbum, index)}
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openLightbox(selectedAlbum, index);
+                        }
+                      }}
+                    >
+                      <img
+                        src={photo}
+                        alt={`${selectedAlbum.title} - photo ${index + 1}`}
+                        loading="lazy"
+                      />
+                      <div className="photo-item-overlay">
+                        <i className="fas fa-expand-alt"></i>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Enhanced Lightbox Modal */}
+        {lightboxItem && (
+          <div
+            className="gallery-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem.item.title}
+            onClick={closeLightbox}
           >
-            <i className="fas fa-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      )}
+            <div className="gallery-lightbox__backdrop"></div>
+
+            {/* Close Button */}
+            <button
+              className="gallery-lightbox__close"
+              onClick={closeLightbox}
+              aria-label="Close modal"
+            >
+              <i className="fas fa-times" aria-hidden="true"></i>
+            </button>
+
+            {/* Navigation - Prev */}
+            <button
+              className="gallery-lightbox__nav gallery-lightbox__nav--prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                prevPhoto();
+              }}
+              aria-label="Previous photo"
+            >
+              <i className="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            {/* Modal Container */}
+            <div
+              className="gallery-lightbox__container"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="gallery-lightbox__image-wrapper">
+                <img
+                  src={lightboxItem.item.src}
+                  alt={lightboxItem.item.title}
+                  className="gallery-lightbox__img"
+                />
+              </div>
+
+              {/* Lightbox Information Details Pane */}
+              <div className="gallery-lightbox__details">
+                <div className="gallery-lightbox__header">
+                  <span className="gallery-lightbox__badge">
+                    {lightboxItem.item.category}
+                  </span>
+                  <span className="gallery-lightbox__counter">
+                    {lightboxItem.index + 1} of {lightboxItem.set.length}
+                  </span>
+                  <a
+                    href={lightboxItem.item.src}
+                    download={`kemt-photo-${lightboxItem.index + 1}.jpg`}
+                    className="gallery-lightbox__download"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <i className="fas fa-download"></i> Download
+                  </a>
+                </div>
+                <h3 className="gallery-lightbox__title">{lightboxItem.item.title}</h3>
+                <p className="gallery-lightbox__description">
+                  {lightboxItem.item.fullDescription}
+                </p>
+              </div>
+            </div>
+
+            {/* Navigation - Next */}
+            <button
+              className="gallery-lightbox__nav gallery-lightbox__nav--next"
+              onClick={(e) => {
+                e.stopPropagation();
+                nextPhoto();
+              }}
+              aria-label="Next photo"
+            >
+              <i className="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        )}
     </main>
   );
 };
