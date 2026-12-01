@@ -41,15 +41,15 @@ const About = () => {
     <main className="about-page">
 
       {/* Page Banner — Bold Church Navy */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px' }}>
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
         <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
         <div className="container">
-          <div className="banner-content">
-            <h1 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: '0 0 10px' }}>
-              Pentecostal Assemblies of God
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', margin: '0 0 12px', lineHeight: 1.2 }}>
+              About Us
             </h1>
-            <p style={{ fontSize: '1.05rem', color: 'rgba(255, 255, 255, 0.9)', maxWidth: '680px', margin: '0 auto' }}>
-              Ngungo Assembly &mdash; Headquarter Church for Mbeere District &amp; Kyuso Circuit
+            <p style={{ fontSize: '1.05rem', color: 'rgba(255, 255, 255, 0.9)', maxWidth: '720px', margin: '0 auto', lineHeight: 1.7 }}>
+              Pentecostal Assemblies of God &mdash; Ngungo Assembly, Headquarter Church for Mbeere District &amp; Kyuso Circuit.
             </p>
           </div>
         </div>
