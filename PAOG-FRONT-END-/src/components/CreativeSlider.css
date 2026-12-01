@@ -299,9 +299,11 @@
 .hero-cta-wrapper {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 740px;
   overflow: hidden;
-  padding: 4px 0;
+  padding: 6px 4px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%);
 }
 
 .hero-cta-track {
@@ -312,7 +314,7 @@
 
 .hero-cta-track.shifting {
   transform: translateX(-25%);
-  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-cta-track:not(.shifting) {
@@ -324,7 +326,7 @@
   width: 25%;
   flex: 0 0 25%;
   box-sizing: border-box;
-  padding: 0 5px;
+  padding: 0 6px;
 }
 
 .hero-creative-card {
@@ -335,7 +337,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 10px 10px;
+  padding: 10px 12px;
   background: linear-gradient(135deg, #000055 0%, #001c72 100%);
   color: #ffffff;
   border: 1.5px solid rgba(0, 0, 85, 0.45);
@@ -379,7 +381,7 @@
 
 .hero-cta-track.shifting .hero-creative-card::after {
   opacity: 1;
-  animation: cardPadSheenSweep 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cardPadSheenSweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cardPadSheenSweep {
@@ -396,9 +398,9 @@
 
 .hero-card-title {
   display: block;
-  font-size: clamp(0.76rem, 0.85vw, 0.86rem);
+  font-size: clamp(0.73rem, 0.82vw, 0.84rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #ffffff;
   line-height: 1.25;

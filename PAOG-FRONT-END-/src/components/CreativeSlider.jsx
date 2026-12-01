@@ -89,13 +89,13 @@ const CreativeSlider = () => {
         if (!isCtaHoveredRef.current) {
           setIsShifting(true);
         }
-      }, 5100);
+      }, 4800);
     };
 
     startCycle();
     cycleInterval = setInterval(() => {
       startCycle();
-    }, 5850);
+    }, 7300);
 
     return () => {
       clearInterval(cycleInterval);
@@ -104,7 +104,7 @@ const CreativeSlider = () => {
   }, []);
 
   const handleShiftEnd = (e) => {
-    if (e.propertyName === 'transform') {
+    if (e.target === e.currentTarget && e.propertyName === 'transform') {
       setCardOrder((prev) => [prev[1], prev[2], prev[0]]);
       setIsShifting(false);
       setIsRolling(false);
