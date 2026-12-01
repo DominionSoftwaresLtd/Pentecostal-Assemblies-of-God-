@@ -1,224 +1,121 @@
 /* ============================================================
-   PAG NGUNGO ASSEMBLY — EPISCOPAL HERO SLIDER
-   Bishop Clement Simba on Left (Untouched, Sharp & Clear)
-   Seamless Fade to Pure White on Right with Elegant Wording
+   PAG NGUNGO ASSEMBLY — EDITORIAL HERO SECTION
+   Grounded two-column composition: framed Bishop portrait on left,
+   clear identity, welcome copy, generous actions & pathways on right.
    ============================================================ */
-
-:root {
-  --ticker-height: 50px;
-}
 
 .creative-hero {
   position: relative;
   width: 100%;
-  margin-top: calc(-1 * var(--header-total, 116px));
-  height: calc(100vh - var(--ticker-height, 50px));
-  min-height: calc(100vh - var(--ticker-height, 50px));
-  height: calc(100svh - var(--ticker-height, 50px));
-  min-height: calc(100svh - var(--ticker-height, 50px));
+  background: linear-gradient(135deg, #f4f6fb 0%, #eef2f8 55%, #f8fafc 100%);
+  border-bottom: 1px solid #dce3ee;
+  padding: 36px 0 44px;
   overflow: hidden;
-  background: #ffffff;
 }
 
-/* ── Background Ken Burns Slides ── */
-.hero-bg-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-  z-index: 0;
-}
-.hero-bg-slide.active {
-  opacity: 1;
-  z-index: 1;
-}
-
-.hero-bg-img {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  transform: scale(1);
-}
-.hero-bg-slide.active .hero-bg-img {
-  animation: heroKenBurns 10s linear forwards;
-}
-@keyframes heroKenBurns {
-  from { transform: scale(1); }
-  to   { transform: scale(1.06); }
-}
-
-.hero-watermark-icon {
-  position: absolute;
-  right: 6%;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.04;
-  font-size: min(44vw, 420px);
-  color: #000066;
-  pointer-events: none;
-}
-
-/* Soft Left Atmospheric Tint */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(0, 0, 45, 0.2) 0%,
-    transparent 20%,
-    rgba(255, 255, 255, 0.45) 42%,
-    #ffffff 58%,
-    #ffffff 100%
-  );
+.hero-container {
+  position: relative;
   z-index: 2;
 }
 
-.hero-bottom-fade {
-  display: none;
+.hero-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
 }
 
-/* ── Bishop Full Image (Ultra-smooth, continuous borderless fade into white) ── */
-.hero-bishop-full-presence {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: clamp(520px, 58vw, 980px);
-  height: 100%;
-  z-index: 4;
+/* ── LEFT COLUMN: Framed Portrait (No harsh fade, full head clearance) ── */
+.hero-portrait-col {
+  width: 100%;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  margin: 0;
+  border-radius: 6px;
   overflow: hidden;
-  animation: bishopFadeIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 26%,
-    rgba(0, 0, 0, 0.98) 33%,
-    rgba(0, 0, 0, 0.93) 40%,
-    rgba(0, 0, 0, 0.84) 48%,
-    rgba(0, 0, 0, 0.70) 56%,
-    rgba(0, 0, 0, 0.52) 64%,
-    rgba(0, 0, 0, 0.34) 72%,
-    rgba(0, 0, 0, 0.18) 80%,
-    rgba(0, 0, 0, 0.07) 88%,
-    rgba(0, 0, 0, 0.015) 95%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 26%,
-    rgba(0, 0, 0, 0.98) 33%,
-    rgba(0, 0, 0, 0.93) 40%,
-    rgba(0, 0, 0, 0.84) 48%,
-    rgba(0, 0, 0, 0.70) 56%,
-    rgba(0, 0, 0, 0.52) 64%,
-    rgba(0, 0, 0, 0.34) 72%,
-    rgba(0, 0, 0, 0.18) 80%,
-    rgba(0, 0, 0, 0.07) 88%,
-    rgba(0, 0, 0, 0.015) 95%,
-    transparent 100%
-  );
+  background: #000044;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 18px 42px rgba(0, 0, 85, 0.12);
+  aspect-ratio: 4 / 4.4;
+  max-height: 520px;
+  width: 100%;
 }
 
-@keyframes bishopFadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.hero-bishop-full-img {
+.hero-portrait-frame::before {
+  content: '';
   position: absolute;
-  left: 0;
   top: 0;
-  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #000055;
+  z-index: 3;
+}
+
+.hero-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
+  object-position: center 10%;
   display: block;
 }
 
-/* ── RIGHT HALF: Headquarters Showcase (Occupies the other 50%) ── */
-.hero-wording-showcase {
+.hero-portrait-caption {
   position: absolute;
-  left: 50%;
+  left: 0;
   right: 0;
-  top: calc(50% + var(--header-total, 116px) / 2);
-  transform: translateY(-50%);
-  width: 50%;
-  padding: 0 clamp(24px, 4.5vw, 80px);
-  z-index: 10;
+  bottom: 0;
+  padding: 36px 20px 16px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 50, 0.94) 0%,
+    rgba(0, 0, 50, 0.72) 60%,
+    transparent 100%
+  );
+  color: #ffffff;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  pointer-events: none;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* Each slide card / permanent showcase */
-.hero-text-card {
-  position: relative;
-  width: 100%;
-  max-width: 700px;
-  z-index: 5;
-  text-align: left;
-  pointer-events: auto;
-}
-
-.hero-text-card.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Headquarters Logo Badge on First Slide */
-.hero-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  border: 1.5px solid rgba(0, 0, 102, 0.16);
-  padding: 5px 16px 5px 6px;
-  border-radius: 50px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(0, 0, 102, 0.08);
-}
-
-.hero-logo-badge-img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border-radius: 50%;
-  background: #ffffff;
-  padding: 3px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  border: 1.5px solid #000066;
-}
-
-.hero-logo-badge-label {
-  color: #000066;
-  font-size: 0.78rem;
-  font-weight: 800;
+.hero-portrait-role {
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  color: #fbbf24;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* Eyebrow badge */
+.hero-portrait-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.3;
+}
+
+/* ── RIGHT COLUMN: Identity, Welcome & Clear Actions ── */
+.hero-content-col {
+  width: 100%;
+  text-align: left;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .hero-eyebrow-line {
   display: block;
   width: 28px;
   height: 3px;
+  background: #b45309;
   border-radius: 2px;
   flex-shrink: 0;
 }
@@ -226,792 +123,259 @@
 .hero-eyebrow-text {
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #b45309;
   font-family: 'Poppins', sans-serif;
 }
 
-/* Grand Hero Headline in Deep Church Navy (Steady, Crisp Typography) */
 .hero-title {
-  margin-bottom: 18px;
-  text-shadow: none;
+  margin: 0 0 14px;
 }
 
 .hero-title-main {
-  position: relative;
-  display: inline-block;
-  font-size: clamp(2.35rem, 3.8vw, 3.8rem);
+  display: block;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
   font-weight: 900;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.08;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #000055; /* Solid, permanent, prestigious deep church navy */
-  animation: none !important;
+  color: #000055;
   user-select: none;
 }
 
 .hero-title-sub {
   display: block;
-  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  font-size: clamp(1.08rem, 1.65vw, 1.45rem);
   color: #b45309;
-  font-weight: 750;
-  margin-top: 10px;
+  font-weight: 700;
+  margin-top: 8px;
   font-family: 'Poppins', sans-serif;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  animation: subEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  line-height: 1.3;
 }
 
-@keyframes subEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Description in Rich Readable Charcoal with subtle left accent line */
 .hero-desc {
   font-size: 0.98rem;
-  color: #475569;
-  line-height: 1.72;
+  color: #334155;
+  line-height: 1.68;
+  margin: 0 0 24px;
+  font-weight: 450;
+  max-width: 640px;
+  font-family: 'Poppins', sans-serif;
+  border-left: 3px solid #000055;
+  padding-left: 16px;
+}
+
+/* Primary & Secondary Action Buttons */
+.hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 24px;
-  font-weight: 500;
-  max-width: 600px;
-  font-family: 'Poppins', sans-serif;
-  text-shadow: none;
-  border-left: 3px solid rgba(180, 83, 9, 0.45);
-  padding-left: 14px;
 }
 
-/* Rotating Action Cards Carousel with Synchronized Slow-Motion Roll */
-.hero-cta-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  overflow: hidden;
-  padding: 6px 0;
-}
-
-.hero-cta-track {
-  display: flex;
-  width: calc(4 / 3 * 100%);
-  will-change: transform;
-}
-
-.hero-cta-track.shifting {
-  transform: translateX(-25%);
-  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.hero-cta-track:not(.shifting) {
-  transform: translateX(0);
-  transition: none;
-}
-
-.hero-cta-item {
-  width: 25%;
-  flex: 0 0 25%;
-  box-sizing: border-box;
-  padding: 0 5px;
-}
-
-.hero-creative-card {
-  width: 100%;
-  height: 58px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.hero-btn-primary {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-  padding: 7px 8px;
-  background: linear-gradient(135deg, #000066 0%, #001f7a 100%);
+  justify-content: center;
+  padding: 13px 28px;
+  background: #000055;
   color: #ffffff;
-  border: 1.5px solid rgba(0, 0, 102, 0.4);
-  border-radius: 9px;
+  border: 1.5px solid #000055;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 102, 0.2);
-  transition: all 0.28s ease;
-  box-sizing: border-box;
-  overflow: hidden;
-  position: relative;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-creative-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
-  opacity: 0.6;
-}
-
-/* Synchronized Light Sheen on Cards Pad during Sideways Shift */
-.hero-creative-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.15) 35%,
-    rgba(254, 240, 138, 0.40) 50%,
-    rgba(255, 255, 255, 0.15) 65%,
-    transparent 85%
-  );
-  transform: translateX(-120%);
-  pointer-events: none;
-  opacity: 0;
-  border-radius: inherit;
-}
-
-.hero-cta-track.shifting .hero-creative-card::after {
-  opacity: 1;
-  animation: cardPadSheenSweep 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-@keyframes cardPadSheenSweep {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(120%);
-  }
-}
-
-.hero-creative-card:hover {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
-  border-color: #b45309;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.35);
-}
-
-.hero-card-title {
-  display: block;
-  font-size: clamp(0.71rem, 0.75vw, 0.77rem);
-  font-weight: 850;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.hero-btn-primary:hover {
+  background: #000077;
+  border-color: #000077;
   color: #ffffff;
-  line-height: 1.2;
-  white-space: nowrap;
 }
 
-.hero-card-roller {
-  height: 18px;
-  line-height: 18px;
-  overflow: hidden;
-  margin-top: 3px;
-  width: 100%;
-  position: relative;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-}
-
-.hero-card-roll-track {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(0);
-}
-
-.hero-card-roll-track.rolling {
-  animation: clockSlowRoll 4.6s cubic-bezier(0.35, 0, 0.25, 1) forwards;
-}
-
-@keyframes clockSlowRoll {
-  /* Item 1 visible at start */
-  0%, 12% {
-    transform: translateY(0);
-  }
-  /* Continuous slow-motion clock reel glide through all items to Item 1 clone */
-  88%, 100% {
-    transform: translateY(-80%);
-  }
-}
-
-.hero-card-roll-item {
-  height: 18px;
-  line-height: 18px;
-  font-size: clamp(0.63rem, 0.67vw, 0.69rem);
-  font-weight: 600;
-  color: #fde68a;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: center;
-}
-
-/* ── Bottom Navigation Controls ── */
-.hero-nav-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(24px, 5vw, 90px) 28px;
-}
-
-.hero-dots {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.hero-dot {
-  width: 36px;
-  height: 4px;
-  background: #cbd5e1;
-  border-radius: 2px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: background 0.3s;
-}
-
-.hero-dot-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 0;
-  background: #000066;
-  border-radius: 2px;
-}
-
-.hero-dot.active .hero-dot-fill {
-  animation: heroDotFill 8s linear forwards;
-}
-
-@keyframes heroDotFill {
-  from { width: 0%; }
-  to   { width: 100%; }
-}
-
-.hero-slide-counter {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.12em;
-  font-family: 'Poppins', sans-serif;
-}
-
-.hero-slide-counter strong {
-  color: #000066;
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-
-.hero-arrows {
-  display: flex;
-  gap: 10px;
-}
-
-.hero-arrow-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #000066;
-  display: flex;
+.hero-btn-secondary {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: all 0.28s ease;
-  font-size: 0.85rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 13px 24px;
+  background: #ffffff;
+  color: #000055;
+  border: 1.5px solid #000055;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hero-arrow-btn:hover {
-  background: #000066;
-  border-color: #000066;
+.hero-btn-secondary:hover {
+  background: #000055;
   color: #ffffff;
-  transform: scale(1.08);
-  box-shadow: 0 4px 14px rgba(0, 0, 102, 0.25);
+}
+
+.hero-btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  color: #000055;
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-btn-link:hover {
+  color: #b45309;
+  border-bottom-color: #b45309;
+}
+
+/* Ministry & District Quick Directory Grid (Generous, Unclipped) */
+.hero-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-directory-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 4px solid #000055;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-directory-card:hover {
+  background: #ffffff;
+  border-color: #000055;
+  border-left-color: #b45309;
+}
+
+.hero-dir-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #000055;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.3;
+}
+
+.hero-dir-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #475569;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.4;
 }
 
 /* ── Responsive Adaptations ── */
+@media (max-width: 1080px) {
+  .hero-editorial-grid {
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    gap: 28px;
+  }
 
-/* 1. Small Laptops & Tablets Landscape (901px – 1200px) */
-@media (min-width: 901px) and (max-width: 1200px) {
-  .hero-bishop-full-presence {
-    width: 46vw;
-    min-width: 380px;
-  }
-  .hero-wording-showcase {
-    left: 46vw;
-    right: 0;
-    width: 54vw;
-    padding: 0 clamp(20px, 3.5vw, 48px);
-  }
-  .hero-title-main {
-    font-size: clamp(2.1rem, 3.4vw, 2.9rem);
-    font-weight: 900;
-    line-height: 1.1;
-  }
-  .hero-title-sub {
-    font-size: clamp(1.02rem, 1.5vw, 1.35rem);
-    margin-top: 8px;
-  }
-  .hero-desc {
-    font-size: clamp(0.85rem, 1.2vw, 0.94rem);
-    line-height: 1.62;
-    margin-bottom: 18px;
-    max-width: 500px;
-  }
-  .hero-creative-card {
-    height: 56px;
-    padding: 6px 6px;
-  }
-  .hero-card-title {
-    font-size: clamp(0.66rem, 0.85vw, 0.74rem);
-  }
-  .hero-card-roll-item {
-    font-size: clamp(0.58rem, 0.75vw, 0.65rem);
+  .hero-directory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* 2. Tablets Portrait & Foldables (601px – 900px) */
-@media (min-width: 601px) and (max-width: 900px) {
+@media (max-width: 900px) {
   .creative-hero {
-    position: relative;
-    width: 100%;
-    margin-top: 0;
-    height: auto;
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: visible;
-    background: #ffffff;
-    padding-bottom: 8px;
+    padding: 24px 0 36px;
   }
 
-  .hero-bishop-full-presence {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    max-width: 100%;
-    height: clamp(300px, 42vh, 420px);
-    flex-shrink: 0;
-    opacity: 1;
-    z-index: 2;
-    pointer-events: none;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 68%,
-      rgba(0, 0, 0, 0.88) 80%,
-      rgba(0, 0, 0, 0.3) 92%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 68%,
-      rgba(0, 0, 0, 0.88) 80%,
-      rgba(0, 0, 0, 0.3) 92%,
-      transparent 100%
-    );
+  .hero-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
-  .hero-bishop-full-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 10%;
-    display: block;
-  }
-
-  .hero-wording-showcase {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    max-width: 100%;
-    transform: none;
-    padding: 0 24px 14px;
-    margin-top: -24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    z-index: 10;
-    flex: 0 0 auto;
-    background: linear-gradient(to bottom, transparent 0%, #ffffff 28px, #ffffff 100%);
-  }
-
-  .hero-text-card {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    transform: none !important;
-    text-align: center;
-    width: 100%;
-    max-width: 600px;
+  .hero-portrait-frame {
+    max-width: 440px;
     margin: 0 auto;
-    padding: 0;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    box-shadow: none !important;
+    aspect-ratio: 4 / 3.8;
+    max-height: 400px;
   }
 
-  .hero-text-card.active {
-    transform: none !important;
-  }
-
-  .hero-title {
-    margin-bottom: 8px;
-    text-shadow: none;
-  }
-
-  .hero-title-main {
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: 0.02em;
-    color: #000055;
-    display: inline-block;
-  }
-
-  .hero-title-sub {
-    font-size: clamp(1rem, 2.4vw, 1.25rem);
-    color: #b45309;
-    font-weight: 700;
-    margin-top: 6px;
-    line-height: 1.25;
-  }
-
-  .hero-desc {
-    font-size: clamp(0.84rem, 1.9vw, 0.94rem);
-    line-height: 1.58;
-    color: #475569;
-    border: none;
-    padding: 0;
-    margin: 4px auto 14px;
-    max-width: 540px;
-  }
-
-  .hero-cta-wrapper {
-    width: 100%;
-    max-width: 560px;
-    margin: 0 auto 6px;
-    padding: 2px 0;
-  }
-
-  .hero-cta-item {
-    padding: 0 4px;
-  }
-
-  .hero-creative-card {
-    height: 62px;
-    padding: 6px 4px;
-    border-radius: 9px;
-  }
-
-  .hero-card-title {
-    font-size: clamp(0.62rem, 1.5vw, 0.72rem);
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    white-space: normal;
-    line-height: 1.15;
-    word-break: break-word;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-card-roller {
-    height: 16px;
-    line-height: 16px;
-    margin-top: 3px;
-  }
-
-  .hero-card-roll-item {
-    height: 16px;
-    line-height: 16px;
-    font-size: clamp(0.56rem, 1.4vw, 0.64rem);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 0 2px;
-  }
-}
-
-/* 3. Mobile Phones & Compact Screens (<= 600px) */
-@media (max-width: 600px) {
-  .creative-hero {
-    position: relative;
-    width: 100%;
-    margin-top: 0; /* Starts cleanly below the header line — Bishop head never tucked behind oval header */
-    height: auto;
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: visible;
-    background: #ffffff;
-    padding-bottom: 2px;
-  }
-
-  /* Top Portion: Bishop Clement Simba starting cleanly below the oval header line */
-  .hero-bishop-full-presence {
-    position: relative;
-    inset: auto;
-    left: auto;
-    top: auto;
-    bottom: auto;
-    width: 100%;
-    max-width: 100%;
-    height: clamp(240px, 36vh, 320px);
-    flex-shrink: 0;
-    opacity: 1; /* Fully visible, sharp, clear photo of the Bishop */
-    z-index: 2;
-    pointer-events: none;
-    overflow: hidden;
-    /* Soft continuous fade at jacket bottom seamlessly transitioning to content */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 65%,
-      rgba(0, 0, 0, 0.88) 78%,
-      rgba(0, 0, 0, 0.3) 90%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 65%,
-      rgba(0, 0, 0, 0.88) 78%,
-      rgba(0, 0, 0, 0.3) 90%,
-      transparent 100%
-    );
-  }
-
-  .hero-bishop-full-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 8%; /* Centers hair, forehead, glasses, eyes & smile below header */
-    display: block;
-  }
-
-  /* Lower Portion: Church Name, Description & Action Cards sitting cleanly right above ticker */
-  .hero-wording-showcase {
-    position: relative;
-    inset: auto;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    width: 100%;
-    max-width: 100%;
-    transform: none;
-    padding: 0 16px 6px;
-    margin-top: -20px; /* Smooth seamless blend right below Bishop's faded photo */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    z-index: 10;
-    flex: 0 0 auto;
-    background: linear-gradient(to bottom, transparent 0%, #ffffff 24px, #ffffff 100%);
-  }
-
-  /* White box completely removed: pure, crisp typography directly on the clean page */
-  .hero-text-card {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    transform: none !important;
+  .hero-content-col {
     text-align: center;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 0;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-
-  .hero-text-card.active {
-    transform: none !important;
-  }
-
-  .hero-title {
-    margin-bottom: 8px;
-    text-shadow: none;
-  }
-
-  .hero-title-main {
-    font-size: clamp(1.6rem, 5.8vw, 2.2rem);
-    font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: 0.02em;
-    color: #000055;
-    display: inline-block;
-  }
-
-  .hero-title-sub {
-    font-size: clamp(0.88rem, 3.2vw, 1.05rem);
-    color: #b45309;
-    font-weight: 700;
-    margin-top: 5px;
-    line-height: 1.25;
-  }
-
-  .hero-desc {
-    font-size: clamp(0.78rem, 2.7vw, 0.88rem);
-    line-height: 1.52;
-    color: #475569;
-    border: none;
-    padding: 0;
-    margin: 4px auto 12px;
-    max-width: 95%;
-  }
-
-  /* Action Cards Conveyor on Mobile — snugly positioned right above scrolling ticker */
-  .hero-cta-wrapper {
-    width: 100%;
-    max-width: 460px;
-    margin: 0 auto 4px;
-    padding: 2px 0;
-  }
-
-  .hero-cta-item {
-    padding: 0 3px;
-  }
-
-  .hero-creative-card {
-    height: 60px;
-    padding: 6px 3px;
-    border-radius: 8px;
-  }
-
-  .hero-card-title {
-    font-size: clamp(0.56rem, 2.1vw, 0.65rem);
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    white-space: normal;
-    line-height: 1.15;
-    word-break: break-word;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-card-roller {
-    height: 15px;
-    line-height: 15px;
-    margin-top: 2px;
-  }
-
-  .hero-card-roll-item {
-    height: 15px;
-    line-height: 15px;
-    font-size: clamp(0.52rem, 1.9vw, 0.59rem);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 0 2px;
-  }
-
-  .hero-logo-badge {
-    margin: 0 auto 12px;
   }
 
   .hero-eyebrow {
     justify-content: center;
   }
 
-  .hero-nav-bar {
-    padding: 0 20px 16px;
+  .hero-desc {
+    margin: 0 auto 22px;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .hero-actions-row {
+    justify-content: center;
+  }
+
+  .hero-directory-grid {
+    text-align: left;
   }
 }
 
-@media (max-width: 480px) {
-  .hero-bishop-full-presence {
-    height: clamp(220px, 34vh, 290px);
+@media (max-width: 680px) {
+  .creative-hero {
+    padding: 18px 0 28px;
   }
 
-  .hero-bishop-full-img {
-    object-position: center 8%;
-  }
-
-  .hero-wording-showcase {
-    padding: 0 12px 4px;
-    margin-top: -18px;
+  .hero-portrait-frame {
+    max-width: 100%;
+    aspect-ratio: 4 / 3.6;
+    max-height: 320px;
   }
 
   .hero-title-main {
-    font-size: clamp(1.4rem, 6.2vw, 1.85rem);
-    font-weight: 900;
+    font-size: clamp(1.55rem, 6vw, 2.1rem);
   }
 
   .hero-title-sub {
-    font-size: 0.85rem;
-    margin-top: 4px;
+    font-size: 1rem;
   }
 
   .hero-desc {
-    font-size: 0.76rem;
-    line-height: 1.45;
-    margin-bottom: 10px;
-    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 
-  .hero-cta-wrapper {
-    margin: 0 auto 2px;
+  .hero-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
   }
 
-  .hero-creative-card {
-    height: 58px;
-    padding: 5px 2px;
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
   }
 
-  .hero-card-title {
-    font-size: 0.56rem;
+  .hero-btn-link {
+    justify-content: center;
   }
 
-  .hero-card-roll-item {
-    font-size: 0.52rem;
-  }
-
-  .hero-bishop-badge-pill {
-    display: none;
-  }
-
-  .hero-slide-counter {
-    display: none;
-  }
-
-  .hero-dot {
-    width: 20px;
+  .hero-directory-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }

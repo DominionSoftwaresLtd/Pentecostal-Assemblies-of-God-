@@ -373,11 +373,11 @@ p {
     width: 58px;
 }
 
-/* ── Hero-mode: pill is always dark, so just subtle top-bar tweak ── */
+/* ── Hero-mode: solid deep church navy top-bar for crisp contrast ── */
 .site-header-wrapper.hero-mode .top-bar {
-    background: rgba(5, 5, 20, 0.5);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 50, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 /* ── Spacer: all pages pushed below the fixed header ── */
@@ -7805,7 +7805,88 @@ p {
 }
 
 /* =====================================================
-   HOME REDESIGN â€” Impact Ticker
+   HOME REDESIGN — Calm Service & Location Summary Strip
+   ===================================================== */
+.hero-service-strip {
+    background: #000044;
+    border-bottom: 3px solid #b45309;
+    padding: 18px 0;
+}
+
+.hero-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-service-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-service-item:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.hero-service-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #fbbf24;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero-service-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+    .hero-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 20px;
+    }
+
+    .hero-service-item:nth-child(2n) {
+        border-right: none;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-service-strip {
+        padding: 14px 0;
+    }
+
+    .hero-service-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .hero-service-item {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-service-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+/* =====================================================
+   HOME REDESIGN — Impact Ticker
    ===================================================== */
 .impact-ticker {
     background: #0d1b2a;
