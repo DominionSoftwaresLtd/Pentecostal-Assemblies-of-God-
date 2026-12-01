@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
+import aboutUsPhoto from '../assets/about us.jpg';
 
 const values = [
   { label: 'Biblical Authority', desc: 'Everything we do is rooted in and guided by the uncompromised Word of God.' },
@@ -97,43 +98,58 @@ const About = () => {
               </div>
             </div>
 
-            {/* Clean Squared Official Seal Box */}
-            <div style={{ textAlign: 'center' }}>
+            {/* Sanctuary Congregation Photo & Official District Seal */}
+            <div>
               <div style={{
                 background: '#ffffff',
-                border: '1.5px solid #e2e8f0',
-                borderTop: '4px solid #E87D1E',
+                border: '1.5px solid #cbd5e1',
+                borderTop: '4px solid #000055',
                 borderRadius: '4px',
-                padding: '36px 28px',
-                boxShadow: '0 4px 20px rgba(0, 0, 68, 0.06)',
-                maxWidth: '380px',
-                margin: '0 auto',
-                userSelect: 'none',
-                cursor: 'default'
+                overflow: 'hidden',
+                boxShadow: '0 8px 24px rgba(0, 0, 68, 0.08)',
+                userSelect: 'none'
               }}>
                 <img
-                  src={logoImg}
-                  alt="Pentecostal Assemblies of God - Ngungo Assembly Official Seal"
+                  src={aboutUsPhoto}
+                  alt="Congregation worship service inside PAG Ngungo Assembly Sanctuary"
                   style={{
-                    width: '180px',
-                    height: '180px',
-                    objectFit: 'contain',
-                    borderRadius: '50%',
-                    background: '#ffffff',
-                    padding: '8px',
-                    border: '1.5px solid #edf2f7',
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.08)',
-                    margin: '0 auto'
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    objectFit: 'cover',
+                    aspectRatio: '16 / 10'
                   }}
                 />
-                <div style={{ marginTop: '20px', color: '#000044', fontWeight: 900, fontSize: '1.05rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                  Official District Seal
-                </div>
-                <div style={{ color: '#E87D1E', fontSize: '0.85rem', fontWeight: 800, marginTop: '4px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                  Mbeere District Headquarters
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '10px', lineHeight: 1.5 }}>
-                  Pentecostal Assemblies of God &bull; Embu County, Kenya
+                <div style={{
+                  padding: '16px 20px',
+                  background: '#ffffff',
+                  borderTop: '1px solid #e2e8f0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '14px'
+                }}>
+                  <img
+                    src={logoImg}
+                    alt="Pentecostal Assemblies of God - Ngungo Assembly Official Seal"
+                    style={{
+                      width: '54px',
+                      height: '54px',
+                      objectFit: 'contain',
+                      borderRadius: '50%',
+                      background: '#ffffff',
+                      padding: '3px',
+                      border: '1.5px solid #cbd5e1',
+                      flexShrink: 0
+                    }}
+                  />
+                  <div>
+                    <div style={{ color: '#000055', fontWeight: 800, fontSize: '0.94rem', letterSpacing: '0.03em', textTransform: 'uppercase' }}>
+                      PAG Ngungo Assembly Sanctuary
+                    </div>
+                    <div style={{ color: '#b45309', fontSize: '0.8rem', fontWeight: 700, marginTop: '2px' }}>
+                      Mbeere District Headquarters &bull; Embu County
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
