@@ -1880,6 +1880,50 @@ p {
     color: var(--secondary-color);
 }
 
+.footer-powered-by {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    margin-top: 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-powered-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.25s ease;
+}
+
+.footer-powered-link:hover {
+    color: #93c5fd;
+}
+
+.footer-powered-link strong {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.footer-powered-link:hover strong {
+    color: #ffffff;
+}
+
+.footer-powered-logo {
+    height: 15px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.85;
+    vertical-align: middle;
+}
+
 /* ===================================
    Back to Top Button (Refined & Modern)
    =================================== */
@@ -2325,7 +2369,8 @@ p {
         flex-wrap: wrap;
     }
 
-    .footer-links a {
+    .footer-links a,
+    .footer-powered-link {
         font-size: 0.78rem;
     }
 
@@ -8329,7 +8374,8 @@ p {
 
     /* Footer fine-tuning on very small phones */
     .footer-bottom p,
-    .footer-links a {
+    .footer-links a,
+    .footer-powered-link {
         font-size: 0.72rem;
     }
     .footer-links { gap: 8px; }

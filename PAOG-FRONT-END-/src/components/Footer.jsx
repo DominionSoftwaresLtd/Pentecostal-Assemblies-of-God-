@@ -99,18 +99,18 @@ const Footer = () => {
                         <div className="footer-links">
                             <a href="#">Privacy Policy</a>
                             <a href="#">Terms of Service</a>
+                        </div>
+                        <div className="footer-powered-by">
                             <a 
                                 href="https://dominionsoftwares.org" 
                                 target="_blank" 
                                 rel="noopener noreferrer"
-                                style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px', transition: 'color 0.3s ease' }}
-                                onMouseEnter={e => e.currentTarget.style.color = '#3B82F6'}
-                                onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
+                                className="footer-powered-link"
                                 title="Dominion Softwares Ltd - Custom Software & Web Engineering"
                             >
-                                Powered By
-                                <img src={dominionLogo} alt="Dominion Softwares Ltd" style={{ height: '14px', width: 'auto', objectFit: 'contain', opacity: 0.75, verticalAlign: 'middle' }} />
-                                <strong style={{ color: 'rgba(255,255,255,0.75)', fontWeight: 600 }}>Dominion Softwares Ltd</strong>
+                                <span>Powered by</span>
+                                <img src={dominionLogo} alt="Dominion Softwares Ltd" className="footer-powered-logo" />
+                                <strong>Dominion Softwares Ltd</strong>
                             </a>
                         </div>
                     </div>
