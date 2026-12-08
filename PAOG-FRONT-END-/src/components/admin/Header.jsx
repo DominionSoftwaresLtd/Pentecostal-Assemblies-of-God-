@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, Bell, MessageSquare, Sun, Moon, ChevronDown, User, Settings, LogOut, CheckCircle, Heart, Mail } from 'lucide-react';
+import { Search, Bell, MessageSquare, Sun, Moon, ChevronDown, User, LogOut, CheckCircle, Heart, Mail } from 'lucide-react';
 import logoImg from '../../assets/logo ngungo.png';
 
 const Header = () => {
@@ -8,7 +8,7 @@ const Header = () => {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const dropdownRef = useRef(null);
-  
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -31,7 +31,7 @@ const Header = () => {
           const data = await res.json();
           setUnreadCount(data.unreadMessages || 0);
         }
-      } catch {}
+      } catch { }
     };
     fetchStats();
     const interval = setInterval(fetchStats, 15000);
@@ -64,29 +64,29 @@ const Header = () => {
           <input type="text" placeholder="Search events, messages, members..." />
         </div>
       </div>
-      
+
       <div className="admin-header-actions" ref={dropdownRef}>
         {/* Messages Quick Access */}
-        <Link 
-          to="/admin/messages" 
-          className="admin-icon-btn" 
+        <Link
+          to="/admin/messages"
+          className="admin-icon-btn"
           title="Contact Inquiries"
           style={{ textDecoration: 'none' }}
         >
           <Mail size={20} color="#475569" />
           {unreadCount > 0 && <span className="admin-notification-dot"></span>}
         </Link>
-        
+
         {/* Notifications */}
         <div style={{ position: 'relative' }}>
-          <button 
-            className="admin-icon-btn" 
-            onClick={() => toggleDropdown('notifications')} 
+          <button
+            className="admin-icon-btn"
+            onClick={() => toggleDropdown('notifications')}
             style={{ borderColor: activeDropdown === 'notifications' ? '#E87D1E' : '#e2e8f0' }}
           >
             <Bell size={20} color={activeDropdown === 'notifications' ? '#E87D1E' : '#475569'} />
           </button>
-          
+
           {activeDropdown === 'notifications' && (
             <div className="admin-dropdown-menu">
               <div className="admin-dropdown-header">Notifications</div>
@@ -107,14 +107,14 @@ const Header = () => {
             </div>
           )}
         </div>
-        
+
         {/* Profile / Emblem */}
         <div style={{ position: 'relative' }}>
           <div className="admin-profile" onClick={() => toggleDropdown('profile')}>
             <div className="admin-avatar-container">
-              <img 
-                src={logoImg} 
-                alt="PAG Ngungo Logo" 
+              <img
+                src={logoImg}
+                alt="PAG Ngungo Logo"
                 className="admin-avatar"
                 style={{ objectFit: 'contain', padding: '2px' }}
               />
@@ -135,12 +135,8 @@ const Header = () => {
                 <User size={15} />
                 <span>View Main Website</span>
               </Link>
-              <Link to="/admin/events" className="admin-dropdown-item" style={{ textDecoration: 'none' }}>
-                <Settings size={15} />
-                <span>Manage Events</span>
-              </Link>
-              <button 
-                className="admin-dropdown-item" 
+              <button
+                className="admin-dropdown-item"
                 onClick={handleSignOut}
                 style={{ color: '#EF4444', borderTop: '1px solid #f1f5f9', marginTop: '4px', paddingTop: '10px' }}
               >

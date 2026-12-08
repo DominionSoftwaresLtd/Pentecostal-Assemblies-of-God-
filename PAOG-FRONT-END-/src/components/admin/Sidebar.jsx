@@ -4,7 +4,6 @@ import {
   LayoutDashboard,
   Users,
   UserCheck,
-  Calendar,
   Images,
   Heart,
   DollarSign,
@@ -70,13 +69,6 @@ const Sidebar = () => {
           <div className="admin-nav-item-left">
             <Newspaper size={19} />
             News &amp; Updates
-          </div>
-        </Link>
-
-        <Link to="/admin/events" className={`admin-nav-item ${isCurrentPath('/admin/events') ? 'active' : ''}`}>
-          <div className="admin-nav-item-left">
-            <Calendar size={19} />
-            Events &amp; Missions
           </div>
         </Link>
 

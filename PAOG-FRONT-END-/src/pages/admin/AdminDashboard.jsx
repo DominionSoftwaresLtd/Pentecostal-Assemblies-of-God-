@@ -4,7 +4,6 @@ import {
   Users, 
   UserPlus,
   UserCheck,
-  Calendar, 
   DollarSign, 
   Mail, 
   ArrowUp, 
@@ -13,7 +12,6 @@ import {
   Clock, 
   CheckCircle2, 
   AlertCircle,
-  PlusCircle,
   Newspaper,
   MapPin,
   ExternalLink
@@ -176,26 +174,6 @@ const AdminDashboard = () => {
             <Newspaper size={16} color="#E87D1E" />
             <span>Upload News</span>
           </Link>
-
-          <Link
-            to="/admin/events"
-            style={{
-              backgroundColor: '#E87D1E',
-              color: 'white',
-              textDecoration: 'none',
-              padding: '9px 16px',
-              borderRadius: '8px',
-              fontWeight: 600,
-              fontSize: '0.88rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 2px 8px rgba(232, 125, 30, 0.25)'
-            }}
-          >
-            <PlusCircle size={16} />
-            <span>Post New Event</span>
-          </Link>
         </div>
       </div>
 
@@ -212,12 +190,6 @@ const AdminDashboard = () => {
           value={`${stats.totalNews || 4} Articles`} 
           title="Published News & Updates" 
           linkTo="/admin/news"
-        />
-        <StatCard 
-          icon={Calendar} 
-          value={stats.totalEvents || "1"} 
-          title="Scheduled Missions & Events" 
-          linkTo="/admin/events"
         />
         <StatCard 
           icon={Mail} 

@@ -27,7 +27,6 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminMembers from './pages/admin/AdminMembers';
 import AdminNews from './pages/admin/AdminNews';
 import AdminUsers from './pages/admin/AdminUsers';
-import AdminEvents from './pages/admin/AdminEvents';
 import AdminMessages from './pages/admin/AdminMessages';
 import AdminGallery from './pages/admin/AdminGallery';
 import AdminBibleGroups from './pages/admin/AdminBibleGroups';
@@ -54,7 +53,6 @@ function App() {
           <Route path="members" element={<AdminMembers />} />
           <Route path="news" element={<AdminNews />} />
           <Route path="users" element={<AdminUsers />} />
-          <Route path="events" element={<AdminEvents />} />
           <Route path="gallery" element={<AdminGallery />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="bible-groups" element={<AdminBibleGroups />} />
