@@ -5,8 +5,7 @@ import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 import {
   Church,
   User,
-  Clock,
-  Award
+  ArrowRight
 } from 'lucide-react';
 
 const STATIC_ASSEMBLIES = [
@@ -235,246 +234,162 @@ const Assemblies = () => {
 
   return (
     <main className="assemblies-page">
-      {/* Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+      {/* Compact Banner */}
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '190px', padding: '50px 0 42px' }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
         <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
-              District Assemblies &amp; Circuits
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.9rem, 4.2vw, 3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 10px', lineHeight: 1.2 }}>
+              Mbeere District &amp; Assemblies
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              Pentecostal Assemblies of God &mdash; Ngungo Assembly serves as the Headquarter Church
-              for Mbeere District, uniting vibrant assemblies across Mbeere and Kyuso, Kitui County.
+            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1rem', lineHeight: 1.65, margin: '0 auto', maxWidth: '660px' }}>
+              Ngungo Assembly serves as District Headquarters, uniting 8 Mbeere District assemblies and the Kyuso extension circuit in Kitui County.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Headquarter Spotlight Section */}
-      <section className="section" style={{ background: '#f8fafc', padding: '50px 0 40px' }}>
+      {/* Open District Overview Strip (No Heavy Squared Container) */}
+      <section style={{ background: '#f8fafc', padding: '32px 0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
           <div style={{
-            background: '#ffffff',
-            border: '2px solid #000055',
-            borderRadius: '4px',
-            padding: '36px 32px',
-            boxShadow: '0 4px 16px rgba(0, 0, 85, 0.08)',
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
             gap: '24px'
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+            {/* District HQ Identity */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flex: '1 1 420px' }}>
+              <img
+                src={logoImg}
+                alt="PAG Ngungo Assembly"
+                style={{
+                  width: '64px',
+                  height: '64px',
+                  objectFit: 'contain',
+                  borderRadius: '50%',
+                  background: '#ffffff',
+                  padding: '6px',
+                  boxShadow: '0 4px 12px rgba(0, 0, 68, 0.08)',
+                  flexShrink: 0
+                }}
+              />
+              <div>
+                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#E87D1E', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+                  Mbeere District Headquarters
+                </div>
+                <h2 style={{ fontSize: 'clamp(1.25rem, 2.4vw, 1.55rem)', color: '#0f172a', margin: '0 0 6px', fontWeight: 800, fontFamily: 'Poppins, sans-serif', lineHeight: 1.25 }}>
+                  PAG Ngungo Assembly
+                </h2>
+                <p style={{ color: '#475569', fontSize: '0.92rem', margin: 0, lineHeight: 1.55, maxWidth: '580px' }}>
+                  Administrative seat and spiritual hub led by <strong>Bishop Rev. Clement Simba</strong> and the District Executive.
+                </p>
+              </div>
+            </div>
+
+            {/* Presiding Bishop Pill & Quick Links */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                background: '#ffffff',
+                padding: '8px 16px 8px 8px',
+                borderRadius: '999px',
+                boxShadow: '0 2px 10px rgba(15, 23, 42, 0.06)'
+              }}>
                 <img
-                  src={logoImg}
-                  alt="PAG Ngungo Assembly"
+                  src={bishopPhoto}
+                  alt="Bishop Rev. Clement Simba"
                   style={{
-                    width: '84px',
-                    height: '84px',
-                    objectFit: 'contain',
-                    borderRadius: '4px',
-                    background: '#ffffff',
-                    padding: '6px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-                    border: '1.5px solid #000055',
-                    flexShrink: 0
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    objectPosition: 'top'
                   }}
                 />
                 <div>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: '#000055',
-                    color: '#ffffff',
-                    fontWeight: 800,
-                    fontSize: '0.78rem',
-                    textTransform: 'uppercase',
-                    padding: '5px 14px',
-                    borderRadius: '3px',
-                    letterSpacing: '0.05em'
-                  }}>
-                    <Award size={16} /> District Headquarter Church
-                  </span>
-                  <h2 style={{ fontSize: '1.9rem', color: '#000055', margin: '14px 0 6px', fontWeight: 900, fontFamily: 'Poppins, sans-serif' }}>
-                    Pentecostal Assemblies of God &mdash; Ngungo Assembly
-                  </h2>
-                  <p style={{ color: '#475569', fontSize: '1.02rem', margin: '0 0 16px', maxWidth: '800px', lineHeight: 1.6 }}>
-                    As the headquarter church for Mbeere District, Ngungo Assembly serves as the mother church, administrative seat,
-                    and spiritual hub. Under the leadership of <strong>Bishop Rev. Clement Simba</strong> and the Ministerial Council,
-                    we nurture leaders, host district convocations, and advance the Gospel across all regional assemblies.
-                  </p>
-                  
-                  <div style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    background: '#f8fafc',
-                    padding: '8px 16px',
-                    borderRadius: '4px',
-                    border: '1.5px solid #e2e8f0',
-                    marginBottom: '8px'
-                  }}>
-                    <img
-                      src={bishopPhoto}
-                      alt="Bishop Rev. Clement Simba"
-                      style={{
-                        width: '46px',
-                        height: '46px',
-                        borderRadius: '4px',
-                        objectFit: 'cover',
-                        objectPosition: 'top',
-                        border: '1.5px solid #000055'
-                      }}
-                    />
-                    <div>
-                      <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000055', fontWeight: 800 }}>Presiding Bishop &amp; District Overseer</div>
-                      <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#1e293b' }}>Rev. Clement Simba</div>
-                    </div>
+                  <div style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#E87D1E', fontWeight: 800 }}>
+                    Presiding Bishop
+                  </div>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+                    Rev. Clement Simba
                   </div>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <Link to="/contact" className="btn btn-primary" style={{ padding: '10px 22px', borderRadius: '4px', background: '#000055', borderColor: '#000055' }}>
-                  Visit HQ Sanctuary
-                </Link>
-                <Link to="/leadership" className="btn btn-secondary" style={{ padding: '10px 22px', borderRadius: '4px', borderColor: '#000055', color: '#000055' }}>
-                  District Leadership
-                </Link>
-              </div>
-            </div>
-
-            {/* Service Times Grid for HQ */}
-            <div style={{
-              background: '#f8fafc',
-              borderRadius: '4px',
-              border: '1px solid #e2e8f0',
-              padding: '20px 24px'
-            }}>
-              <div style={{ fontWeight: 800, color: '#000055', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Clock size={18} style={{ color: '#000055' }} />
-                <span>Ngungo Assembly &mdash; Official Order of Services:</span>
-              </div>
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: '14px'
-              }}>
-                <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeftWidth: '4px', borderLeftColor: '#000055' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#000055', fontWeight: 700 }}>Sunday Morning</div>
-                  <div style={{ fontWeight: 800, color: '#1e293b' }}>Sunday School</div>
-                  <div style={{ fontSize: '0.9rem', color: '#475569' }}>8:00 AM &ndash; 10:00 AM</div>
-                </div>
-
-                <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeftWidth: '4px', borderLeftColor: '#000055' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#000055', fontWeight: 700 }}>Sunday Morning</div>
-                  <div style={{ fontWeight: 800, color: '#1e293b' }}>English Service</div>
-                  <div style={{ fontSize: '0.9rem', color: '#475569' }}>8:00 AM &ndash; 10:00 AM</div>
-                </div>
-
-                <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeftWidth: '4px', borderLeftColor: '#000055' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#000055', fontWeight: 700 }}>Sunday Celebration</div>
-                  <div style={{ fontWeight: 800, color: '#1e293b' }}>Main Service</div>
-                  <div style={{ fontSize: '0.9rem', color: '#475569' }}>10:30 AM &ndash; 1:30 PM</div>
-                </div>
-
-                <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeftWidth: '4px', borderLeftColor: '#000055' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#000055', fontWeight: 700 }}>Midweek Encounter</div>
-                  <div style={{ fontWeight: 800, color: '#1e293b' }}>Friday Fellowship</div>
-                  <div style={{ fontSize: '0.9rem', color: '#475569' }}>7:00 PM &ndash; 9:00 PM</div>
-                </div>
-
-                <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '4px', border: '1px solid #e2e8f0', borderLeftWidth: '4px', borderLeftColor: '#000055' }}>
-                  <div style={{ fontSize: '0.85rem', color: '#000055', fontWeight: 700 }}>Youth Fellowship</div>
-                  <div style={{ fontWeight: 800, color: '#1e293b' }}>Youth Fellowship</div>
-                  <div style={{ fontSize: '0.9rem', color: '#475569' }}>Saturday 4:00 PM &ndash; 6:00 PM</div>
-                </div>
-              </div>
+              <Link
+                to="/leadership"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '10px 18px',
+                  borderRadius: '999px',
+                  background: '#000055',
+                  color: '#ffffff',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  textDecoration: 'none'
+                }}
+              >
+                District Leadership <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Assemblies Filter & Directory */}
-      <section className="section" style={{ padding: '40px 0 80px' }}>
+      <section className="section" style={{ padding: '44px 0 64px', background: '#ffffff' }}>
         <div className="container">
-          <div className="section-header" style={{ marginBottom: '36px', textAlign: 'center' }}>
-            <h2 className="section-title" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', color: '#000055' }}>Our Assemblies &amp; Circuits</h2>
-            <p className="section-description" style={{ maxWidth: '720px', margin: '0 auto' }}>
-              Explore the assemblies comprising Mbeere District along with our extension circuit assemblies in Kyuso, Kitui County.
-            </p>
+          <div className="section-header" style={{ marginBottom: '28px', textAlign: 'center' }}>
+            <h2 className="section-title" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
+              Constituent Assemblies &amp; Circuits
+            </h2>
 
-            {/* Filter Tabs */}
+            {/* Soft Rounded Filter Pills */}
             <div style={{
               display: 'inline-flex',
-              background: '#f8fafc',
-              padding: '6px',
-              borderRadius: '4px',
-              border: '1.5px solid #cbd5e1',
-              marginTop: '24px',
-              gap: '6px',
+              padding: '4px',
+              borderRadius: '999px',
+              background: '#f1f5f9',
+              marginTop: '14px',
+              gap: '4px',
               flexWrap: 'wrap',
               justifyContent: 'center'
             }}>
-              <button
-                onClick={() => setActiveTab('all')}
-                style={{
-                  border: activeTab === 'all' ? '1.5px solid #000055' : '1.5px solid transparent',
-                  padding: '9px 22px',
-                  borderRadius: '4px',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  letterSpacing: '0.02em',
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                  background: activeTab === 'all' ? '#000055' : '#ffffff',
-                  color: activeTab === 'all' ? '#ffffff' : '#000055'
-                }}
-              >
-                All Assemblies ({assemblies.length})
-              </button>
-
-              <button
-                onClick={() => setActiveTab('mbeere')}
-                style={{
-                  border: activeTab === 'mbeere' ? '1.5px solid #000055' : '1.5px solid transparent',
-                  padding: '9px 22px',
-                  borderRadius: '4px',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  letterSpacing: '0.02em',
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                  background: activeTab === 'mbeere' ? '#000055' : '#ffffff',
-                  color: activeTab === 'mbeere' ? '#ffffff' : '#000055'
-                }}
-              >
-                Mbeere District (8)
-              </button>
-
-              <button
-                onClick={() => setActiveTab('kyuso')}
-                style={{
-                  border: activeTab === 'kyuso' ? '1.5px solid #000055' : '1.5px solid transparent',
-                  padding: '9px 22px',
-                  borderRadius: '4px',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  letterSpacing: '0.02em',
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                  background: activeTab === 'kyuso' ? '#000055' : '#ffffff',
-                  color: activeTab === 'kyuso' ? '#ffffff' : '#000055'
-                }}
-              >
-                Kyuso Circuit &mdash; Kitui County (3)
-              </button>
+              {[
+                { id: 'all', label: `All (${assemblies.length})` },
+                { id: 'mbeere', label: 'Mbeere District (8)' },
+                { id: 'kyuso', label: 'Kyuso Circuit (3)' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  style={{
+                    border: 'none',
+                    padding: '8px 18px',
+                    borderRadius: '999px',
+                    fontWeight: 700,
+                    fontSize: '0.85rem',
+                    cursor: 'pointer',
+                    userSelect: 'none',
+                    transition: 'all 0.2s ease',
+                    background: activeTab === tab.id ? '#000055' : 'transparent',
+                    color: activeTab === tab.id ? '#ffffff' : '#475569',
+                    boxShadow: activeTab === tab.id ? '0 2px 8px rgba(0, 0, 85, 0.2)' : 'none'
+                  }}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Assemblies Grid */}
+          {/* Clean, Airy Assemblies Grid */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
@@ -486,58 +401,53 @@ const Assemblies = () => {
                 <div
                   key={asm._id || idx}
                   style={{
-                    background: '#ffffff',
-                    borderRadius: '6px',
-                    border: isHq ? '2px solid #000055' : '1px solid #cbd5e1',
-                    boxShadow: '0 2px 10px rgba(0, 0, 85, 0.05)',
-                    padding: '16px 18px',
+                    background: isHq ? '#f8faff' : '#ffffff',
+                    borderRadius: '14px',
+                    border: isHq ? '1.5px solid rgba(0, 0, 85, 0.25)' : '1px solid #e2e8f0',
+                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
+                    padding: '18px 20px',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '10px'
+                    gap: '8px'
                   }}
                 >
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569' }}>
-                        <Church size={15} color="#000055" />
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                          {asm.district} • {asm.county}
-                        </span>
-                      </div>
-                      {isHq && (
-                        <span style={{
-                          background: '#000055',
-                          color: '#ffffff',
-                          fontSize: '0.66rem',
-                          fontWeight: 800,
-                          padding: '2px 7px',
-                          borderRadius: '3px',
-                          flexShrink: 0
-                        }}>
-                          HQ
-                        </span>
-                      )}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b' }}>
+                      <Church size={14} color="#000055" />
+                      <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        {asm.district} • {asm.county}
+                      </span>
                     </div>
+                    {isHq && (
+                      <span style={{
+                        background: '#000055',
+                        color: '#ffffff',
+                        fontSize: '0.66rem',
+                        fontWeight: 800,
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        flexShrink: 0
+                      }}>
+                        HQ
+                      </span>
+                    )}
+                  </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#000055', margin: '0 0 10px', lineHeight: 1.3 }}>
-                      {asm.name}
-                    </h3>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.35 }}>
+                    {asm.name}
+                  </h3>
 
-                    <div style={{
-                      background: '#f8fafc',
-                      borderRadius: '4px',
-                      padding: '8px 10px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      border: '1px solid #e2e8f0'
-                    }}>
-                      <User size={15} color="#000055" style={{ flexShrink: 0 }} />
-                      <div style={{ fontSize: '0.84rem', color: '#1e293b', fontWeight: 700, lineHeight: 1.3 }}>
-                        {asm.leader}
-                      </div>
-                    </div>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    fontSize: '0.84rem',
+                    color: '#475569',
+                    fontWeight: 600,
+                    paddingTop: '4px'
+                  }}>
+                    <User size={14} color="#E87D1E" style={{ flexShrink: 0 }} />
+                    <span>{asm.leader}</span>
                   </div>
                 </div>
               );
@@ -546,59 +456,65 @@ const Assemblies = () => {
         </div>
       </section>
 
-      {/* District Leadership Summary Banner */}
-      <section style={{ background: '#000033', color: '#ffffff', padding: '50px 0' }}>
+      {/* Clean District Executive Band */}
+      <section style={{ background: '#000044', color: '#ffffff', padding: '44px 0' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 36px' }}>
-            <span style={{ color: '#ffffff', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.82rem', letterSpacing: '0.08em' }}>
+          <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 28px' }}>
+            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.1em' }}>
               Mbeere District Governance
             </span>
-            <h2 style={{ fontSize: '2rem', fontWeight: 900, margin: '8px 0 12px', color: '#ffffff', fontFamily: 'Poppins, sans-serif', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
-              District Leadership Executive
+            <h2 style={{ fontSize: 'clamp(1.4rem, 2.8vw, 1.85rem)', fontWeight: 800, margin: '6px 0 0', color: '#ffffff', fontFamily: 'Poppins, sans-serif' }}>
+              District Executive Committee
             </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.98rem', lineHeight: 1.6 }}>
-              Under the ecclesiastical oversight of Bishop Rev. Clement Simba, the Mbeere District Executive oversees,
-              supports, and stewards the spiritual and administrative health of all constituent assemblies.
-            </p>
           </div>
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '16px'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '12px'
           }}>
             {[
-              { role: 'Bishop & Overseer', name: 'Rev. Clement Simba', desc: 'Presiding Bishop, Mbeere District' },
-              { role: 'Deacon', name: 'David Robert', desc: 'Ngungo Assembly Diaconate' },
-              { role: 'Treasurer', name: 'Michael Robert', desc: 'Ngungo Assembly Treasury' },
-              { role: 'District Layman', name: 'John Matu', desc: 'Mbeere District Lay Ministries' },
-              { role: 'District Clerk', name: 'Charles Njagi', desc: 'District Records & Administration' },
-              { role: 'District Secretary', name: 'Rev. John Ngochi', desc: 'Pastor, Kathera Assembly' },
-              { role: 'District Treasurer', name: 'Rev. Shem Mugo', desc: 'District Financial Management' },
+              { role: 'Bishop & Overseer', name: 'Rev. Clement Simba' },
+              { role: 'District Secretary', name: 'Rev. John Ngochi' },
+              { role: 'District Treasurer', name: 'Rev. Shem Mugo' },
+              { role: 'District Layman', name: 'John Matu' },
+              { role: 'District Clerk', name: 'Charles Njagi' },
+              { role: 'HQ Deacon', name: 'David Robert' },
+              { role: 'HQ Treasurer', name: 'Michael Robert' },
             ].map((leader, li) => (
               <div key={li} style={{
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                borderRadius: '4px',
-                padding: '18px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                borderRadius: '12px',
+                padding: '14px 16px',
                 textAlign: 'center'
               }}>
-                <div style={{ color: 'rgba(255, 255, 255, 0.75)', fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '0.05em' }}>
+                <div style={{ color: 'rgba(255, 255, 255, 0.68)', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.05em' }}>
                   {leader.role}
                 </div>
-                <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.05rem', marginBottom: '4px' }}>
+                <div style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.96rem' }}>
                   {leader.name}
-                </div>
-                <div style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '0.8rem' }}>
-                  {leader.desc}
                 </div>
               </div>
             ))}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: '32px' }}>
-            <Link to="/leadership" className="btn btn-primary" style={{ padding: '12px 28px', borderRadius: '4px', background: '#ffffff', color: '#000055', fontWeight: 800, border: 'none' }}>
-              View Complete Leadership Profiles &amp; Ministers
+          <div style={{ textAlign: 'center', marginTop: '26px' }}>
+            <Link
+              to="/leadership"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '10px 24px',
+                borderRadius: '999px',
+                background: '#ffffff',
+                color: '#000044',
+                fontWeight: 800,
+                fontSize: '0.88rem',
+                textDecoration: 'none'
+              }}
+            >
+              View Full Leadership Council <ArrowRight size={15} />
             </Link>
           </div>
         </div>
