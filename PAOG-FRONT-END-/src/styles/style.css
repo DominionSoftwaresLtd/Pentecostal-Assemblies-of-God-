@@ -11766,3 +11766,192 @@ p {
         gap: 2rem;
     }
 }
+
+/* ========================================================
+   Assemblies Page — Structured & Balanced Layout
+   ======================================================== */
+.asm-overview-section {
+    background: #f8fafc;
+    padding: 28px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.asm-overview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px 24px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.asm-overview-hq {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1 1 360px;
+}
+
+.asm-overview-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #f8fafc;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.asm-overview-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-left: 20px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.asm-bishop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+}
+
+.asm-bishop-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.asm-group-block + .asm-group-block {
+    margin-top: 38px;
+}
+
+.asm-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.asm-group-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.asm-group-count {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #000055;
+    background: #eef2ff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.asm-grid-mbeere {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.asm-grid-kyuso {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.asm-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #cbd5e1;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 118px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.asm-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    border-top-color: #E87D1E;
+}
+
+.asm-card-hq {
+    background: #f8faff;
+    border-color: rgba(0, 0, 85, 0.2);
+    border-top: 3px solid #000055;
+}
+
+.asm-card-hq:hover {
+    border-top-color: #000055;
+}
+
+.asm-exec-lead {
+    max-width: 340px;
+    margin: 0 auto 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+}
+
+.asm-exec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    .asm-grid-mbeere {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .asm-overview-actions {
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .asm-grid-kyuso,
+    .asm-exec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .asm-overview-bar {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 540px) {
+    .asm-grid-mbeere,
+    .asm-grid-kyuso,
+    .asm-exec-grid {
+        grid-template-columns: 1fr;
+    }
+}
