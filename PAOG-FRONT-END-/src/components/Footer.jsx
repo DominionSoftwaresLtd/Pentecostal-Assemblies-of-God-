@@ -96,10 +96,6 @@ const Footer = () => {
                 <div className="container">
                     <div className="footer-bottom-content">
                         <p>&copy; {new Date().getFullYear()} Pentecostal Assemblies of God - Ngungo Assembly (Mbeere District HQ). All Rights Reserved.</p>
-                        <div className="footer-links">
-                            <a href="#">Privacy Policy</a>
-                            <a href="#">Terms of Service</a>
-                        </div>
                         <div className="footer-powered-by">
                             <a 
                                 href="https://dominionsoftwares.org" 
