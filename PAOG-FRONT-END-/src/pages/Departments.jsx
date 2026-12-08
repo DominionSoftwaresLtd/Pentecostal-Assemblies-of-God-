@@ -122,38 +122,43 @@ const Departments = () => {
     <main className="departments-page" style={{ backgroundColor: '#f4f6fb', minHeight: '100vh', paddingBottom: '70px' }}>
       
       {/* Page Banner with Deep Navy Identity */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
         <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto', padding: '22px 16px' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
               Church Departments
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              At <strong>Pentecostal Assemblies of God &mdash; Ngungo Assembly</strong> (Headquarters for Mbeere District), 
-              every generation and calling is nurtured into Christian maturity through four dedicated foundational departments.
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '700px' }}>
+              Every generation nurtured in faith across our four foundational church departments at PAG Ngungo Assembly.
             </p>
           </div>
         </div>
       </section>
 
       {/* Quick Jump Bar */}
-      <div style={{
-        background: '#ffffff',
-        borderBottom: '2px solid #e2e8f0',
-        boxShadow: '0 2px 8px rgba(0, 0, 85, 0.05)',
-        position: 'sticky',
-        top: '116px',
-        zIndex: 90
-      }}>
+      <div
+        className="dept-jump-bar"
+        style={{
+          background: '#ffffff',
+          borderBottom: '2px solid #e2e8f0',
+          boxShadow: '0 2px 8px rgba(0, 0, 85, 0.05)',
+          position: 'sticky',
+          top: '116px',
+          zIndex: 90
+        }}
+      >
         <div className="container">
-          <div style={{
-            display: 'flex',
-            overflowX: 'auto',
-            gap: '10px',
-            padding: '14px 0',
-            scrollbarWidth: 'none'
-          }}>
+          <div
+            className="dept-jump-inner"
+            style={{
+              display: 'flex',
+              overflowX: 'auto',
+              gap: '10px',
+              padding: '14px 0',
+              scrollbarWidth: 'none'
+            }}
+          >
             {DEPARTMENTS.map(dept => {
               const isActive = activeTab === dept.id;
               return (
@@ -190,34 +195,37 @@ const Departments = () => {
         </div>
       </div>
 
-      {/* Departments Grid — Distinct, Professional Squared Cards */}
-      <div className="container" style={{ marginTop: '40px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
+      {/* Departments Grid — Wide, Spacious Cards */}
+      <div className="container">
+        <div className="dept-showcase-list">
           {DEPARTMENTS.map((dept) => {
             return (
               <section
                 id={dept.id}
                 key={dept.id}
+                className="dept-showcase-card"
                 style={{
                   background: '#ffffff',
-                  borderRadius: '4px',
+                  borderRadius: '10px',
                   boxShadow: '0 4px 16px rgba(0, 0, 85, 0.06)',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1px solid #cbd5e1',
                   overflow: 'hidden'
                 }}
               >
                 {/* Header Strip with Deep Royal Navy */}
-                <div style={{
-                  background: 'linear-gradient(135deg, #000044 0%, #000066 100%)',
-                  padding: '26px 32px',
-                  color: '#ffffff',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '16px',
-                  borderBottom: '3px solid #000033'
-                }}>
+                <div
+                  className="dept-showcase-header"
+                  style={{
+                    background: 'linear-gradient(135deg, #000044 0%, #000066 100%)',
+                    color: '#ffffff',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '16px',
+                    borderBottom: '3px solid #000033'
+                  }}
+                >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                       <span style={{
@@ -258,8 +266,8 @@ const Departments = () => {
                 </div>
 
                 {/* Card Body */}
-                <div style={{ padding: '32px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px', alignItems: 'start' }}>
+                <div className="dept-showcase-body">
+                  <div className="dept-showcase-inner-grid">
                     
                     {/* Left Column: Description & Scripture */}
                     <div>
@@ -288,12 +296,14 @@ const Departments = () => {
                     </div>
 
                     {/* Right Column: Key Activities & Action Button */}
-                    <div style={{
-                      background: '#f8fafc',
-                      borderRadius: '4px',
-                      padding: '24px 26px',
-                      border: '1.5px solid #e2e8f0'
-                    }}>
+                    <div
+                      className="dept-showcase-programs"
+                      style={{
+                        background: '#f8fafc',
+                        borderRadius: '8px',
+                        border: '1px solid #e2e8f0'
+                      }}
+                    >
                       <h4 style={{
                         fontSize: '0.92rem',
                         fontWeight: 800,

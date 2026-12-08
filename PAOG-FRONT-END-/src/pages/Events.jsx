@@ -108,15 +108,15 @@ const Events = () => {
     <main className="events-page">
 
       {/* Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
         <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto', padding: '22px 16px' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
               Church Events
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              Stay connected with what God is doing across Pentecostal Assemblies of God &mdash; Ngungo Assembly and Mbeere District.
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '700px' }}>
+              Stay connected with what God is doing across PAG Ngungo Assembly and Mbeere District.
             </p>
           </div>
         </div>

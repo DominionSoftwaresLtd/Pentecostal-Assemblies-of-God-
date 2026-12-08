@@ -6,22 +6,22 @@ const Programs = () => {
     <main className="programs-page">
 
       {/* Page Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
         <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto', padding: '22px 16px' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
               Church Programs &amp; Gatherings
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              Pentecostal Assemblies of God &mdash; Ngungo Assembly (Mbeere District Headquarters) &mdash; Transforming lives through regular worship, Spirit-filled fellowships, and district-wide revivals.
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '700px' }}>
+              Weekly sanctuary worship, Spirit-filled fellowships, and district gatherings at PAG Ngungo Assembly.
             </p>
           </div>
         </div>
       </section>
 
       {/* Official Order of Services Section */}
-      <section style={{ background: '#f8fafc', padding: '48px 0', borderBottom: '1px solid #e2e8f0' }}>
+      <section className="section" style={{ background: '#f8fafc', padding: '44px 0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <span className="section-subtitle">Weekly Order of Services</span>
@@ -70,7 +70,7 @@ const Programs = () => {
       </section>
 
       {/* District Assemblies Link Banner */}
-      <section style={{ background: '#0f172a', padding: '60px 0', color: '#ffffff' }}>
+      <section className="section" style={{ background: '#0f172a', padding: '54px 0', color: '#ffffff' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <span style={{ color: '#E87D1E', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 800, fontSize: '0.82rem' }}>
             Episcopal Network

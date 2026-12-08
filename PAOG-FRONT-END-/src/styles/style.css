@@ -12108,3 +12108,358 @@ p {
         column-count: 1;
     }
 }
+
+/* ========================================================
+   Mobile Compactness & Nearly End-to-End Card Polish
+   ======================================================== */
+.dept-showcase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 28px;
+}
+
+.dept-showcase-header {
+    padding: 24px 28px;
+}
+
+.dept-showcase-body {
+    padding: 28px;
+}
+
+.dept-showcase-inner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.dept-showcase-programs {
+    padding: 22px 24px;
+}
+
+@media (max-width: 768px) {
+    /* Nearly edge-to-edge card width across mobile screens */
+    .container {
+        padding: 0 10px !important;
+    }
+
+    /* Compact section & banner spacing (no bloated vertical gaps) */
+    .section {
+        padding: 22px 0 !important;
+    }
+
+    .section-header {
+        margin-bottom: 16px !important;
+    }
+
+    .section-header .section-title {
+        font-size: clamp(1.35rem, 5.2vw, 1.75rem);
+        margin-bottom: 6px;
+    }
+
+    .page-banner {
+        min-height: 92px !important;
+        padding: 0 !important;
+    }
+
+    .page-banner .banner-content,
+    .banner-content {
+        padding: 14px 10px !important;
+    }
+
+    .page-banner h1,
+    .banner-content h1 {
+        font-size: clamp(1.35rem, 5.2vw, 1.8rem) !important;
+        margin-bottom: 4px !important;
+    }
+
+    .banner-content > p {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Home: Organizational Tree, Worship Schedule, About, Vision/Mission, Testimonials, CTA */
+    .ministry-structure-tree {
+        padding: 12px 0 14px !important;
+    }
+
+    .org-tree-container {
+        padding: 0 6px !important;
+    }
+
+    .worship-schedule-section {
+        padding: 18px 0 22px !important;
+    }
+
+    .worship-schedule-header {
+        margin-bottom: 14px !important;
+    }
+
+    .worship-schedule-title {
+        font-size: 1.45rem !important;
+    }
+
+    .worship-schedule-grid {
+        gap: 8px !important;
+    }
+
+    .worship-card {
+        padding: 14px 8px 12px !important;
+        border-radius: 10px !important;
+    }
+
+    .worship-card-featured {
+        padding: 15px 12px !important;
+    }
+
+    .about-section-v2 {
+        padding: 20px 0 18px !important;
+    }
+
+    .about-v2-grid {
+        gap: 18px !important;
+    }
+
+    .about-v2-heading-modern {
+        font-size: clamp(1.45rem, 5.8vw, 1.85rem) !important;
+        margin-bottom: 10px !important;
+    }
+
+    .about-v2-desc-modern {
+        font-size: 0.92rem !important;
+        line-height: 1.58 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .about-v2-pillars-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin: 12px 0 16px !important;
+    }
+
+    .about-v2-pillar-item {
+        padding: 9px 4px !important;
+        border-radius: 8px !important;
+    }
+
+    .about-v2-pillar-title {
+        font-size: clamp(0.62rem, 2.5vw, 0.76rem) !important;
+        letter-spacing: 0.03em !important;
+    }
+
+    .about-pastoral-card {
+        padding: 16px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .about-pastoral-top {
+        margin-bottom: 12px !important;
+        gap: 12px !important;
+    }
+
+    .about-pastoral-quote {
+        padding: 10px 12px !important;
+        margin-bottom: 12px !important;
+        font-size: 0.86rem !important;
+    }
+
+    .vision-mission-v2 {
+        padding: 24px 0 26px !important;
+    }
+
+    .vm-v2-header {
+        margin-bottom: 14px !important;
+    }
+
+    .vm-v2-verse {
+        margin-bottom: 6px !important;
+        font-size: 0.92rem !important;
+    }
+
+    .vm-v2-list {
+        gap: 14px !important;
+    }
+
+    .vm-v2-list-item {
+        gap: 12px !important;
+    }
+
+    .testimonials-section {
+        padding: 18px 0 !important;
+    }
+
+    .testimonials-section .section-header {
+        margin-bottom: 14px !important;
+    }
+
+    .testimonial-card {
+        padding: 18px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .cta-section {
+        padding: 26px 0 !important;
+    }
+
+    .cta-badge {
+        margin-bottom: 10px !important;
+        padding: 6px 14px !important;
+        font-size: 0.76rem !important;
+    }
+
+    .cta-content h2 {
+        margin-bottom: 8px !important;
+        font-size: 1.5rem !important;
+    }
+
+    .cta-content p {
+        margin-bottom: 16px !important;
+        font-size: 0.92rem !important;
+    }
+
+    /* About Us, Assemblies, Leadership, Gallery, Contact, Programs, Departments, Ministries */
+    .about-intro-section {
+        padding: 20px 0 !important;
+    }
+
+    .about-quick-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 14px !important;
+    }
+
+    .aq-stat {
+        padding: 11px 6px !important;
+        border-radius: 10px !important;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    .asm-intro-band {
+        padding: 16px 0 !important;
+    }
+
+    .asm-directory-section {
+        padding: 20px 0 26px !important;
+    }
+
+    .asm-filter-bar {
+        margin-bottom: 16px !important;
+    }
+
+    .asm-region-group + .asm-region-group {
+        margin-top: 22px !important;
+    }
+
+    .asm-row-item {
+        padding: 11px 2px !important;
+    }
+
+    .asm-exec-section {
+        padding: 22px 0 26px !important;
+    }
+
+    .leader-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .leader-card {
+        border-radius: 10px !important;
+    }
+
+    .leader-info {
+        padding: 0.7rem 0.55rem 0.85rem !important;
+    }
+
+    .leader-info .leader-name {
+        font-size: 0.88rem !important;
+    }
+
+    .leader-info .leader-role {
+        font-size: 0.68rem !important;
+    }
+
+    .gallery-grid-section {
+        padding: 14px 0 24px !important;
+    }
+
+    .gallery-masonry-item {
+        margin-bottom: 10px !important;
+        border-radius: 10px !important;
+    }
+
+    .contact-section {
+        padding: 18px 0 26px !important;
+    }
+
+    .contact-grid {
+        gap: 16px !important;
+    }
+
+    .contact-details {
+        gap: 12px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .contact-form-card {
+        padding: 16px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .departments-page,
+    .ministries-page {
+        padding-bottom: 24px !important;
+    }
+
+    .dept-jump-bar {
+        top: 64px !important;
+    }
+
+    .dept-jump-inner {
+        padding: 10px 0 !important;
+        gap: 8px !important;
+    }
+
+    .dept-showcase-list {
+        gap: 16px !important;
+        margin-top: 14px !important;
+    }
+
+    .dept-showcase-card {
+        border-radius: 12px !important;
+    }
+
+    .dept-showcase-header {
+        padding: 16px 14px !important;
+        gap: 10px !important;
+    }
+
+    .dept-showcase-header h2 {
+        font-size: 1.25rem !important;
+    }
+
+    .dept-showcase-body {
+        padding: 16px 14px !important;
+    }
+
+    .dept-showcase-inner-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .dept-showcase-programs {
+        padding: 14px !important;
+        border-radius: 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 8px !important;
+    }
+}

@@ -330,7 +330,7 @@ const Leadership = () => {
       </section>
 
       {/* Assemblies CTA */}
-      <section style={{ background: '#f8fafc', padding: '44px 0', borderTop: '1px solid #e2e8f0' }}>
+      <section className="section" style={{ background: '#f8fafc', padding: '44px 0', borderTop: '1px solid #e2e8f0' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
           <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.08em' }}>
             Connected in Fellowship
