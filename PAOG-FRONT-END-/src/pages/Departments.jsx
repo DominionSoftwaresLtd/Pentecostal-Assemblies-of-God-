@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
+import womenPhoto from '../assets/galary 11.jpg';
+import menPhoto from '../assets/galary 12.jpg';
+import youthPhoto from '../assets/galary 2.jpg';
+import sundaySchoolPhoto from '../assets/galary 4.jpg';
 
 const scrollToHash = (hash) => {
   if (!hash) return;
@@ -15,54 +19,50 @@ const DEPARTMENTS = [
   {
     id: 'women',
     name: 'Women Department',
-    schedule: 'Weekly Prayer & Home Fellowship',
     summary: 'Uniting mothers, sisters, and young women in prayer intercession, godly home stewardship, and community outreach.',
+    image: womenPhoto,
+    imagePosition: 'center 30%',
     activities: [
       'Weekly intercessory prayer chains',
       'Family & godly parenting mentorship',
       'Home, maternity & hospital visitations'
-    ],
-    contactParam: 'women',
-    btnText: 'Connect with Women Dept'
+    ]
   },
   {
     id: 'men',
     name: 'Men Department',
-    schedule: 'Monthly Brotherhood Fellowship',
     summary: 'Building men of spiritual integrity to lead their households faithfully and steward church growth projects.',
+    image: menPhoto,
+    imagePosition: 'center 25%',
     activities: [
       'Monthly brotherhood prayer breakfast',
       'Sanctuary development & stewardship',
       'Fathers-and-sons mentorship & outreach'
-    ],
-    contactParam: 'men',
-    btnText: 'Join Men Fellowship'
+    ]
   },
   {
     id: 'youth',
     name: 'Youth Department',
-    schedule: 'Saturdays 4:00 PM – 6:00 PM',
     summary: 'Empowering teens and young adults through vibrant worship, biblical truth, talent development, and mentorship.',
+    image: youthPhoto,
+    imagePosition: 'center center',
     activities: [
       'Saturday Youth Fellowship & Word sessions',
       'Music, vocals & creative media mentorship',
       'Evangelistic outreaches & district rallies'
-    ],
-    contactParam: 'youth',
-    btnText: 'Connect with Youth Dept'
+    ]
   },
   {
     id: 'sundayschool',
     name: 'Sunday School Department',
-    schedule: 'Sundays 8:00 AM – 10:00 AM',
     summary: 'Grounding children from toddlers to pre-teens in Scripture, joyful worship, and foundational Christian character.',
+    image: sundaySchoolPhoto,
+    imagePosition: 'center 30%',
     activities: [
       'Age-graded Sunday School Bible classes',
       'Scripture memory & children’s choir',
       'Dedicated teacher mentorship & care'
-    ],
-    contactParam: 'sundayschool',
-    btnText: 'Enroll Child / Volunteer'
+    ]
   }
 ];
 
@@ -94,21 +94,15 @@ const Departments = () => {
         </div>
       </section>
 
-      {/* Concise 2x2 Departments Grid */}
+      {/* Alternating Text & Photo Showcase */}
       <section className="section" style={{ padding: '32px 0' }}>
         <div className="container">
-          <div className="dept-cards-grid">
+          <div className="ministry-alt-list">
             {DEPARTMENTS.map((dept) => (
-              <article id={dept.id} key={dept.id} className="dept-card-clean">
-                <div>
-                  <h2 style={{ margin: '0 0 10px', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', fontFamily: 'Poppins, sans-serif' }}>
-                    {dept.name}
-                  </h2>
-
-                  <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.55, margin: '0 0 14px' }}>
-                    {dept.summary}
-                  </p>
-
+              <article id={dept.id} key={dept.id} className="ministry-alt-row">
+                <div className="ministry-alt-text">
+                  <h2 className="ministry-alt-title">{dept.name}</h2>
+                  <p className="ministry-alt-summary">{dept.summary}</p>
                   <ul className="dept-card-activities">
                     {dept.activities.map((act, idx) => (
                       <li key={idx}>
@@ -117,6 +111,15 @@ const Departments = () => {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="ministry-alt-media">
+                  <img
+                    src={dept.image}
+                    alt={dept.name}
+                    style={{ objectPosition: dept.imagePosition }}
+                    loading="lazy"
+                  />
                 </div>
               </article>
             ))}
