@@ -11808,6 +11808,14 @@ p {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
+
+    .contact-page-v2 .contact-form-col {
+        order: 1;
+    }
+
+    .contact-page-v2 .contact-info-col {
+        order: 2;
+    }
 }
 
 /* ========================================================
