@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, Clock } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 const scrollToHash = (hash) => {
   if (!hash) return;
@@ -159,14 +159,9 @@ const Departments = () => {
             {DEPARTMENTS.map((dept) => (
               <article id={dept.id} key={dept.id} className="dept-card-clean">
                 <div>
-                  <div className="dept-card-clean-top" style={{ marginBottom: '10px' }}>
-                    <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', fontFamily: 'Poppins, sans-serif' }}>
-                      {dept.name}
-                    </h2>
-                    <span className="dept-card-schedule-pill">
-                      <Clock size={13} /> {dept.schedule}
-                    </span>
-                  </div>
+                  <h2 style={{ margin: '0 0 10px', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', fontFamily: 'Poppins, sans-serif' }}>
+                    {dept.name}
+                  </h2>
 
                   <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.55, margin: '0 0 14px' }}>
                     {dept.summary}
