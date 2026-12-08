@@ -452,9 +452,9 @@ const Assemblies = () => {
                 </div>
               );
             })}
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* Clean District Executive Band */}
       <section style={{ background: '#000044', color: '#ffffff', padding: '44px 0' }}>
