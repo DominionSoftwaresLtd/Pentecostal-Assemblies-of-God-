@@ -198,6 +198,7 @@ const Navbar = () => {
                                     <ul className="dropdown-menu">
                                         <li><Link to="/about" onClick={(e) => handleNav(e, '/about')}>About PAG Ngungo</Link></li>
                                         <li><Link to="/about#who-we-are" onClick={(e) => handleNav(e, '/about#who-we-are')}>Who We Are</Link></li>
+                                        <li><Link to="/news" onClick={(e) => handleNav(e, '/news')}>News &amp; Updates</Link></li>
                                         <li><Link to="/about#district-hq" onClick={(e) => handleNav(e, '/about#district-hq')}>District Headquarters</Link></li>
                                         <li><Link to="/about#order-of-services" onClick={(e) => handleNav(e, '/about#order-of-services')}>Order of Services</Link></li>
                                         <li><Link to="/about#vision-mission" onClick={(e) => handleNav(e, '/about#vision-mission')}>Vision &amp; Mission</Link></li>

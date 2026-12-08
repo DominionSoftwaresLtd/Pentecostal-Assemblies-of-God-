@@ -9,6 +9,7 @@ import Ministries from './pages/Ministries';
 import Programs from './pages/Programs';
 import Gallery from './pages/Gallery';
 import About from './pages/About';
+import News from './pages/News';
 import Events from './pages/Events';
 import Contact from './pages/Contact';
 import Donate from './pages/Donate';
@@ -67,6 +68,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/news" element={<News />} />
           <Route path="/departments" element={<Departments />} />
           <Route path="/ministries" element={<Ministries />} />
           <Route path="/programs" element={<Programs />} />

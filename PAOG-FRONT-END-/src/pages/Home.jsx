@@ -4,9 +4,21 @@ import CreativeSlider from '../components/CreativeSlider';
 import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 
+const resolveNewsImageUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('blob:') || url.startsWith('data:')) {
+        return url;
+    }
+    const clean = url.startsWith('/') ? url : `/${url}`;
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    return apiUrl ? `${apiUrl.replace(/\/$/, '')}${clean}` : clean;
+};
+
 const Home = () => {
     // Testimonials Slider State
     const [currentTestimonial, setCurrentTestimonial] = useState(0);
+    const [latestNews, setLatestNews] = useState([]);
+    const [selectedNews, setSelectedNews] = useState(null);
 
     const testimonials = [
         { quote: "Worshipping at Pentecostal Assemblies of God - Ngungo Assembly has brought tremendous spiritual growth and unity to our family. The preaching is biblical, anointed, and life-changing.", author: "Elder Patrick Kinyua", location: "Ngungo Assembly", initials: "PK", color: "#e67e22" },
@@ -20,6 +32,24 @@ const Home = () => {
         }, 6000);
         return () => clearInterval(interval);
     }, [testimonials.length]);
+
+    useEffect(() => {
+        const fetchLatestNews = async () => {
+            try {
+                const apiUrl = import.meta.env.VITE_API_URL
+                    ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api/news?_t=${Date.now()}`
+                    : `/api/news?_t=${Date.now()}`;
+                const res = await fetch(apiUrl, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) setLatestNews(data.slice(0, 3));
+                }
+            } catch {
+                // Gracefully omit Latest News strip if offline
+            }
+        };
+        fetchLatestNews();
+    }, []);
 
     return (
         <main>
@@ -42,6 +72,151 @@ const Home = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Latest News & Posters — right below the hero carousel */}
+            {latestNews.length > 0 && (
+                <section className="home-news-section">
+                    <div className="container">
+                        <div className="home-news-header">
+                            <div>
+                                <span className="worship-schedule-eyebrow">Latest News</span>
+                                <h2 className="home-news-heading">Announcements &amp; Updates</h2>
+                            </div>
+                            <Link to="/news" className="home-news-all-link">
+                                All News &amp; Updates <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                            </Link>
+                        </div>
+
+                        {latestNews.length === 1 ? (
+                            <div
+                                className={`home-news-featured ${!resolveNewsImageUrl(latestNews[0].imageUrl) ? 'home-news-featured--text' : ''}`}
+                                onClick={() => setSelectedNews(latestNews[0])}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedNews(latestNews[0]);
+                                    }
+                                }}
+                            >
+                                {resolveNewsImageUrl(latestNews[0].imageUrl) && (
+                                    <div className="home-news-featured__media">
+                                        <img
+                                            src={resolveNewsImageUrl(latestNews[0].imageUrl)}
+                                            alt={latestNews[0].title}
+                                        />
+                                    </div>
+                                )}
+                                <div className="home-news-featured__body">
+                                    <div className="news-public-card__meta">
+                                        {latestNews[0].category && (
+                                            <span className="news-public-card__pill">{latestNews[0].category}</span>
+                                        )}
+                                        {latestNews[0].date && <span>{latestNews[0].date}</span>}
+                                    </div>
+                                    <h3 className="home-news-featured__title">{latestNews[0].title}</h3>
+                                    {(latestNews[0].summary || latestNews[0].content) && (
+                                        <p className="home-news-featured__text">
+                                            {latestNews[0].summary || latestNews[0].content}
+                                        </p>
+                                    )}
+                                    <div className="home-news-featured__actions">
+                                        <span className="news-public-card__cta">
+                                            View Full Poster &amp; Details <i className="fas fa-expand-alt" aria-hidden="true"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="home-news-grid">
+                                {latestNews.map((item) => {
+                                    const imgSrc = resolveNewsImageUrl(item.imageUrl);
+                                    return (
+                                        <article
+                                            key={item._id}
+                                            className="news-public-card"
+                                            onClick={() => setSelectedNews(item)}
+                                            role="button"
+                                            tabIndex={0}
+                                            onKeyDown={(e) => {
+                                                if (e.key === 'Enter' || e.key === ' ') {
+                                                    e.preventDefault();
+                                                    setSelectedNews(item);
+                                                }
+                                            }}
+                                        >
+                                            {imgSrc && (
+                                                <div className="news-public-card__media">
+                                                    <img src={imgSrc} alt={item.title} />
+                                                    {item.category && (
+                                                        <span className="news-public-card__badge">{item.category}</span>
+                                                    )}
+                                                </div>
+                                            )}
+                                            <div className="news-public-card__body">
+                                                <div className="news-public-card__meta">
+                                                    {!imgSrc && item.category && (
+                                                        <span className="news-public-card__pill">{item.category}</span>
+                                                    )}
+                                                    {item.date && <span>{item.date}</span>}
+                                                </div>
+                                                <h3 className="news-public-card__title">{item.title}</h3>
+                                                {(item.summary || item.content) && (
+                                                    <p className="news-public-card__text">{item.summary || item.content}</p>
+                                                )}
+                                                <span className="news-public-card__cta">
+                                                    Read More <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                                                </span>
+                                            </div>
+                                        </article>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                </section>
+            )}
+
+            {selectedNews && (
+                <div
+                    className="news-modal-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    onClick={() => setSelectedNews(null)}
+                >
+                    <div className="news-modal-card" onClick={(e) => e.stopPropagation()}>
+                        <button
+                            className="news-modal-close"
+                            onClick={() => setSelectedNews(null)}
+                            aria-label="Close"
+                        >
+                            <i className="fas fa-times"></i>
+                        </button>
+                        {resolveNewsImageUrl(selectedNews.imageUrl) && (
+                            <div className="news-modal-media">
+                                <img src={resolveNewsImageUrl(selectedNews.imageUrl)} alt={selectedNews.title} />
+                            </div>
+                        )}
+                        <div className="news-modal-body">
+                            <div className="news-public-card__meta" style={{ marginBottom: '8px' }}>
+                                {selectedNews.category && (
+                                    <span className="news-public-card__pill">{selectedNews.category}</span>
+                                )}
+                                {selectedNews.date && <span>{selectedNews.date}</span>}
+                            </div>
+                            <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', color: '#0f172a', fontWeight: 800 }}>
+                                {selectedNews.title}
+                            </h2>
+                            {(selectedNews.content || selectedNews.summary) && (
+                                <p style={{ margin: 0, color: '#334155', fontSize: '0.96rem', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+                                    {selectedNews.content || selectedNews.summary}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Ministry Structure - Tree Diagram */}
             <section className="ministry-structure-tree">

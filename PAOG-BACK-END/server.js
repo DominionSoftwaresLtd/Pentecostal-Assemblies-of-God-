@@ -144,73 +144,20 @@ const saveMembers = (members) => {
 };
 
 // --- NEWS HELPERS ---
-const INITIAL_NEWS = [
-  {
-    _id: 'news-1',
-    title: 'Ngungo Assembly: Serving as Mbeere District Headquarters',
-    category: 'District Updates',
-    date: 'November 2026 — Ngungo',
-    location: 'Ngungo Assembly, Mbeere District',
-    summary: 'Pentecostal Assemblies of God - Ngungo Assembly continues to spearhead spiritual revival, pastoral training, and church coordination as the headquarters of Mbeere District.',
-    content: 'Under the spiritual guidance of Bishop Rev. Clement Simba and the District Leadership Council, Ngungo Assembly serves as the mother church and administrative headquarters for Mbeere District. Believers and ministers from all district assemblies gather for united revivals, leadership planning, and community evangelism.',
-    imageUrl: '',
-    author: 'District Secretariat',
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    _id: 'news-2',
-    title: 'Mbeere District Assemblies Leadership Convocation',
-    category: 'Leadership',
-    date: 'October 2026 — Mbeere',
-    location: 'PAG Ngungo Sanctuary',
-    summary: 'Pastors, deacons, and departmental leaders from all 8 Mbeere assemblies and Kyuso circuit gathered for prayer, strategic visioning, and district development.',
-    content: 'The convocation brought together ministers from Kiamachang\'a, Rwika, Kathera, Ngangari, Mugaari, Muumoni, Gikuru, and the Kyuso circuit. Leaders reaffirmed their commitment to the Great Commission, youth mentorship, and church planting.',
-    imageUrl: '',
-    author: 'PAG District Media',
-    createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    _id: 'news-3',
-    title: 'Youth Fellowship & Talent Ministry Every Saturday',
-    category: 'Youth Ministry',
-    date: 'Weekly — Ngungo',
-    location: 'Ngungo Sanctuary & Grounds',
-    summary: 'The Youth Department invites all young people every Saturday from 4:00 PM to 6:00 PM for explosive praise, worship, instrumental training, and biblical life skills.',
-    content: 'Our youth fellowship offers a welcoming, vibrant environment for teenagers and young adults to discover their God-given gifts in music, preaching, and leadership while building strong moral character.',
-    imageUrl: '',
-    author: 'Youth Department',
-    createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    _id: 'news-4',
-    title: 'Women Department Annual Thanksgiving & Outreach Rally',
-    category: 'Departments',
-    date: 'September 2026 — Mbeere',
-    location: 'Ngungo Assembly',
-    summary: 'PAG Women Department held an inspiring fellowship focusing on prayer intercession, home visitation, and supporting church development programs.',
-    content: 'Mothers and sisters across the district celebrated God\'s faithfulness with praise, mutual encouragement, and charitable distribution to elderly community members in Ngungo and neighboring villages.',
-    imageUrl: '',
-    author: 'Women Department',
-    createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString()
-  }
-];
+const INITIAL_NEWS = [];
 
 const getNews = () => {
   if (!fs.existsSync(newsFilePath)) {
-    fs.writeFileSync(newsFilePath, JSON.stringify(INITIAL_NEWS, null, 2));
-    return INITIAL_NEWS;
+    fs.writeFileSync(newsFilePath, JSON.stringify([], null, 2));
+    return [];
   }
   try {
     const raw = fs.readFileSync(newsFilePath, 'utf-8');
     const parsed = JSON.parse(raw || '[]');
-    if (parsed.length === 0) {
-      fs.writeFileSync(newsFilePath, JSON.stringify(INITIAL_NEWS, null, 2));
-      return INITIAL_NEWS;
-    }
-    return parsed;
+    return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
     console.error('Error reading news:', err);
-    return INITIAL_NEWS;
+    return [];
   }
 };
 
@@ -1273,25 +1220,28 @@ app.get('/api/news/:id', (req, res) => {
   res.json(item);
 });
 
-// POST /api/news - Admin uploads new article/news
+// POST /api/news - Admin uploads new poster / news update
 app.post('/api/news', newsUpload.single('image'), (req, res) => {
   const { title, category, date, location, summary, content, author } = req.body;
+  const cleanTitle = (title || '').trim();
+  const cleanSummary = (summary || '').trim();
+  const cleanContent = (content || '').trim();
 
-  if (!title || !summary) {
-    return res.status(400).json({ success: false, message: 'Title and summary are required.' });
+  if (!cleanTitle && !cleanSummary && !req.file) {
+    return res.status(400).json({ success: false, message: 'Please provide a headline, short wording, or poster image.' });
   }
 
   const news = getNews();
   const newItem = {
     _id: 'news-' + Date.now(),
-    title: sanitize(title.trim()),
-    category: category ? sanitize(category.trim()) : 'Missions',
-    date: date ? sanitize(date.trim()) : new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-    location: location ? sanitize(location.trim()) : 'Kenya',
-    summary: sanitize(summary.trim()),
-    content: content ? sanitize(content.trim()) : sanitize(summary.trim()),
-    imageUrl: req.file ? `uploads/${req.file.filename}` : '',
-    author: author ? sanitize(author.trim()) : 'KEMT Admin',
+    title: sanitize(cleanTitle || 'Church Announcement'),
+    category: category ? sanitize(category.trim()) : 'Announcement',
+    date: date ? sanitize(date.trim()) : new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    location: location ? sanitize(location.trim()) : '',
+    summary: sanitize(cleanSummary || cleanContent),
+    content: sanitize(cleanContent || cleanSummary),
+    imageUrl: req.file ? `/uploads/${req.file.filename}` : '',
+    author: author ? sanitize(author.trim()) : 'PAG Ngungo Assembly',
     createdAt: new Date().toISOString()
   };
 
@@ -1300,49 +1250,56 @@ app.post('/api/news', newsUpload.single('image'), (req, res) => {
 
   res.status(201).json({
     success: true,
-    message: 'News article published successfully.',
+    message: 'News update published successfully.',
     news: newItem
   });
 });
 
-// PUT /api/news/:id - Admin edits news article
+// PUT /api/news/:id - Admin edits news article / poster
 app.put('/api/news/:id', newsUpload.single('image'), (req, res) => {
   const { id } = req.params;
-  const { title, category, date, location, summary, content, author } = req.body;
+  const { title, category, date, location, summary, content, author, removeImage } = req.body;
 
   const news = getNews();
   const index = news.findIndex(n => n._id === id);
 
   if (index === -1) {
     if (req.file) fs.unlinkSync(path.join(uploadsDir, req.file.filename));
-    return res.status(404).json({ success: false, message: 'News article not found.' });
+    return res.status(404).json({ success: false, message: 'News item not found.' });
   }
 
   const existing = news[index];
+  let nextImageUrl = existing.imageUrl || '';
+  if (req.file) {
+    nextImageUrl = `/uploads/${req.file.filename}`;
+  } else if (removeImage === 'true') {
+    nextImageUrl = '';
+  }
+
   const updatedItem = {
     ...existing,
-    title: title ? sanitize(title.trim()) : existing.title,
-    category: category ? sanitize(category.trim()) : existing.category,
-    date: date ? sanitize(date.trim()) : existing.date,
-    location: location ? sanitize(location.trim()) : existing.location,
-    summary: summary ? sanitize(summary.trim()) : existing.summary,
-    content: content ? sanitize(content.trim()) : existing.content,
-    author: author ? sanitize(author.trim()) : existing.author,
-    imageUrl: req.file ? `uploads/${req.file.filename}` : existing.imageUrl,
+    title: title !== undefined ? sanitize(title.trim() || existing.title) : existing.title,
+    category: category !== undefined ? sanitize(category.trim() || 'Announcement') : existing.category,
+    date: date !== undefined ? sanitize(date.trim()) : existing.date,
+    location: location !== undefined ? sanitize(location.trim()) : existing.location,
+    summary: summary !== undefined ? sanitize(summary.trim()) : existing.summary,
+    content: content !== undefined ? sanitize(content.trim()) : existing.content,
+    author: author !== undefined ? sanitize(author.trim()) : existing.author,
+    imageUrl: nextImageUrl,
     updatedAt: new Date().toISOString()
   };
 
   news[index] = updatedItem;
   saveNews(news);
 
-  if (req.file && existing.imageUrl) {
+  if ((req.file || removeImage === 'true') && existing.imageUrl) {
     const existingPath = path.join(__dirname, existing.imageUrl.replace(/^\//, '').replace(/\//g, path.sep));
     if (existingPath.startsWith(uploadsDir) && fs.existsSync(existingPath)) fs.unlinkSync(existingPath);
   }
 
   res.json({
     success: true,
-    message: 'News article updated successfully.',
+    message: 'News update saved successfully.',
     news: updatedItem
   });
 });
