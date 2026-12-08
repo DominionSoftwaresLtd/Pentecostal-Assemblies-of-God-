@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './CreativeSlider.css';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
+import bishopCutout from '../assets/Bishop Clement Simba Cutout.png';
 
 const slides = [
   {
@@ -179,12 +180,18 @@ const CreativeSlider = () => {
         </div>
       ))}
 
-      {/* LEFT: Full-size Bishop Clement Simba Portrait with Ultra-Smooth Fade */}
+      {/* LEFT: Layered Bishop Portrait — Background trees blend softly to white, Bishop stands sharp above */}
       <div className="hero-bishop-full-presence">
         <img
           src={bishopPhoto}
+          alt=""
+          aria-hidden="true"
+          className="hero-bishop-full-img hero-bishop-bg-layer"
+        />
+        <img
+          src={bishopCutout}
           alt="Bishop Rev. Clement Simba - Presiding Bishop & District Overseer"
-          className="hero-bishop-full-img"
+          className="hero-bishop-full-img hero-bishop-fg-layer"
         />
       </div>
 

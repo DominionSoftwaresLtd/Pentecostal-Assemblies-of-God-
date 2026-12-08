@@ -73,7 +73,7 @@
   z-index: 2;
 }
 
-/* ── Bishop Full Image (Extended silky feather into right content canvas) ── */
+/* ── Bishop Full Image Stage (BG trees blend into white; FG Bishop stands crisp above) ── */
 .hero-bishop-full-presence {
   position: absolute;
   left: 0;
@@ -84,6 +84,34 @@
   z-index: 4;
   overflow: hidden;
   animation: bishopFadeIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bishopFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-bishop-full-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+
+/* Layer 1: Background foliage fades smoothly into soft white */
+.hero-bishop-bg-layer {
+  z-index: 1;
   -webkit-mask-image: linear-gradient(
     to right,
     #000 0%,
@@ -114,27 +142,10 @@
   );
 }
 
-@keyframes bishopFadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.hero-bishop-full-img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 12%;
-  display: block;
+/* Layer 2: Bishop Simba cutout sits cleanly above the white blend */
+.hero-bishop-fg-layer {
+  z-index: 2;
+  pointer-events: none;
 }
 
 /* ── RIGHT COLUMN: Headquarters Showcase ── */
@@ -554,6 +565,11 @@
     display: block;
   }
 
+  .hero-bishop-bg-layer {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .hero-wording-showcase {
     position: relative;
     inset: auto;
@@ -660,6 +676,11 @@
 
   .hero-bishop-full-img {
     object-position: center 8%;
+  }
+
+  .hero-bishop-bg-layer {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .hero-wording-showcase {
