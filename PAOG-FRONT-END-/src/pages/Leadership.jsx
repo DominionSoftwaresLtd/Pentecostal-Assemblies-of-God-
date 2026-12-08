@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Church, Camera } from 'lucide-react';
+import { Church } from 'lucide-react';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 
 const STATIC_LEADERS = [
@@ -298,9 +298,6 @@ const Leadership = () => {
                     ) : (
                       <div className="leader-photo-placeholder">
                         <div className="leader-placeholder-avatar">{initials}</div>
-                        <span className="leader-placeholder-label">
-                          <Camera size={13} /> Photo Slot Ready
-                        </span>
                       </div>
                     )}
                   </div>
