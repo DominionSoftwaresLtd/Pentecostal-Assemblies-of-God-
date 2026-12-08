@@ -243,19 +243,35 @@ const Assemblies = () => {
     return cleaned || leader;
   };
 
-  const renderAssemblyRow = (asm, idx) => {
-    const isHq = asm.isHeadquarter;
-    const displayName = cleanLabel(asm.shortName || asm.name);
-    return (
-      <div key={asm._id || idx} className="asm-row-item">
-        <div className="asm-row-name">
-          {displayName}
-          {isHq && <span className="asm-row-hq-tag">(District HQ)</span>}
-        </div>
-        <div className="asm-row-leader">{formatLeader(asm.leader)}</div>
-      </div>
-    );
-  };
+  const renderAssemblyTable = (list) => (
+    <div className="asm-table-wrap">
+      <table className="asm-table">
+        <thead>
+          <tr>
+            <th className="asm-col-num">#</th>
+            <th className="asm-col-name">Assembly</th>
+            <th className="asm-col-leader">Minister In-Charge</th>
+          </tr>
+        </thead>
+        <tbody>
+          {list.map((asm, idx) => {
+            const isHq = asm.isHeadquarter;
+            const displayName = cleanLabel(asm.shortName || asm.name);
+            return (
+              <tr key={asm._id || idx} className={isHq ? 'asm-row-hq' : ''}>
+                <td className="asm-col-num">{idx + 1}</td>
+                <td className="asm-col-name">
+                  {displayName}
+                  {isHq && <span className="asm-row-hq-tag">HQ</span>}
+                </td>
+                <td className="asm-col-leader">{formatLeader(asm.leader)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <main className="assemblies-page">
@@ -333,9 +349,7 @@ const Assemblies = () => {
               <h3 className="asm-region-heading">
                 Mbeere District <span>&mdash; Embu County</span>
               </h3>
-              <div className="asm-list-grid">
-                {mbeereAssemblies.map(renderAssemblyRow)}
-              </div>
+              {renderAssemblyTable(mbeereAssemblies)}
             </div>
           )}
 
@@ -344,9 +358,7 @@ const Assemblies = () => {
               <h3 className="asm-region-heading">
                 Kyuso Extension Circuit <span>&mdash; Kitui County</span>
               </h3>
-              <div className="asm-list-grid">
-                {kyusoAssemblies.map(renderAssemblyRow)}
-              </div>
+              {renderAssemblyTable(kyusoAssemblies)}
             </div>
           )}
         </div>
