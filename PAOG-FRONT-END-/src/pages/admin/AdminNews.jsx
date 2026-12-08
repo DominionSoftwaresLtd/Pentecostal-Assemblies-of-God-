@@ -173,7 +173,7 @@ const AdminNews = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       {/* Header */}
       <div style={{ 
         display: 'flex', 

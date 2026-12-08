@@ -20,7 +20,7 @@
   --admin-danger: #EF4444;
   
   /* Dimensions */
-  --sidebar-width: 270px;
+  --sidebar-width: 248px;
   --header-height: 76px;
   --transition-speed: 0.25s;
 }
@@ -94,6 +94,15 @@ h1.admin-page-title {
 .admin-layout select:focus {
   border-color: var(--admin-primary) !important;
   box-shadow: 0 0 0 3px rgba(232, 125, 30, 0.15) !important;
+}
+
+.admin-layout input.admin-inline-input,
+.admin-layout input.admin-inline-input:focus {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 /* Sidebar */
@@ -429,7 +438,7 @@ h1.admin-page-title {
 
 .admin-content {
   flex: 1;
-  padding: 28px;
+  padding: 20px 24px;
   overflow-y: auto;
 }
 

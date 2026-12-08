@@ -250,7 +250,7 @@ const AdminGallery = () => {
   const kesipCount = albums.filter(a => a.branch === 'KESIP' || a.category === 'Youth & Schools').length;
 
   return (
-    <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       
       {/* ── Top Header ─────────────────────────────────────────────────────────── */}
       <div style={{ 

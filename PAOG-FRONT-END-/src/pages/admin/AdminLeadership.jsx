@@ -163,7 +163,7 @@ const AdminLeadership = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 0 60px' }}>
+    <div style={{ width: '100%', padding: '0 0 60px' }}>
 
       {/* Toast */}
       {toast && (

@@ -368,7 +368,7 @@ const AdminMembers = () => {
   ];
 
   return (
-    <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       {/* Page Header */}
       <div
         style={{
@@ -584,6 +584,7 @@ const AdminMembers = () => {
           >
             <Search size={16} color={searchFocused ? '#E87D1E' : '#94a3b8'} style={{ flexShrink: 0 }} />
             <input
+              className="admin-inline-input"
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -718,25 +719,25 @@ const AdminMembers = () => {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '1.5px solid #e2e8f0' }}>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px 12px 18px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Member
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Contact Info
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Department
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Residence
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Status
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                   Joined
                 </th>
-                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap', textAlign: 'right' }}>
+                <th style={{ padding: '12px 18px 12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap', textAlign: 'right' }}>
                   Actions
                 </th>
               </tr>
@@ -767,18 +768,18 @@ const AdminMembers = () => {
                       onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                     >
                       {/* Member Name */}
-                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <td style={{ padding: '13px 12px 13px 18px', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           <div
                             style={{
-                              width: '40px',
-                              height: '40px',
+                              width: '36px',
+                              height: '36px',
                               borderRadius: '50%',
                               backgroundColor: '#fff7ed',
                               border: '1.5px solid #fed7aa',
                               color: '#E87D1E',
                               fontWeight: 700,
-                              fontSize: '0.84rem',
+                              fontSize: '0.8rem',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -788,16 +789,16 @@ const AdminMembers = () => {
                             {member.name ? member.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'M'}
                           </div>
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.9rem', textTransform: 'capitalize' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.88rem', textTransform: 'capitalize' }}>
                                 {member.name}
                               </span>
                               {isNew && (
                                 <span
                                   style={{
-                                    fontSize: '0.64rem',
+                                    fontSize: '0.62rem',
                                     fontWeight: 700,
-                                    padding: '2px 6px',
+                                    padding: '1px 6px',
                                     borderRadius: '999px',
                                     backgroundColor: '#fff7ed',
                                     color: '#c2410c',
@@ -808,7 +809,7 @@ const AdminMembers = () => {
                                 </span>
                               )}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '1px' }}>
+                            <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '1px' }}>
                               {member.role || 'Member'}
                             </div>
                           </div>
@@ -816,25 +817,29 @@ const AdminMembers = () => {
                       </td>
 
                       {/* Contact */}
-                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
-                        <div style={{ fontSize: '0.84rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      <td style={{ padding: '13px 12px', maxWidth: '230px' }}>
+                        <div style={{ fontSize: '0.82rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '3px' }}>
                           <a
                             href={`mailto:${member.email}`}
+                            title={member.email}
                             style={{
                               color: '#c2410c',
                               textDecoration: 'none',
                               fontWeight: 500,
                               display: 'inline-flex',
                               alignItems: 'center',
-                              gap: '6px'
+                              gap: '5px',
+                              maxWidth: '100%'
                             }}
                           >
-                            <Mail size={13} color="#94a3b8" />
-                            <span>{member.email}</span>
+                            <Mail size={12} color="#94a3b8" style={{ flexShrink: 0 }} />
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              {member.email}
+                            </span>
                           </a>
                           {member.phone && (
-                            <span style={{ color: '#64748b', fontSize: '0.79rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                              <Phone size={12} color="#94a3b8" />
+                            <span style={{ color: '#64748b', fontSize: '0.77rem', display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap' }}>
+                              <Phone size={11} color="#94a3b8" style={{ flexShrink: 0 }} />
                               <span>{member.phone}</span>
                             </span>
                           )}
@@ -842,16 +847,16 @@ const AdminMembers = () => {
                       </td>
 
                       {/* Department */}
-                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '13px 12px', whiteSpace: 'nowrap' }}>
                         <span
                           style={{
                             display: 'inline-block',
-                            padding: '4px 11px',
+                            padding: '4px 10px',
                             borderRadius: '999px',
                             backgroundColor: deptStyle.bg,
                             border: `1px solid ${deptStyle.border}`,
                             color: deptStyle.color,
-                            fontSize: '0.78rem',
+                            fontSize: '0.76rem',
                             fontWeight: 600,
                             whiteSpace: 'nowrap'
                           }}
@@ -861,28 +866,28 @@ const AdminMembers = () => {
                       </td>
 
                       {/* Residence */}
-                      <td style={{ padding: '14px 18px', color: '#64748b', fontSize: '0.84rem', whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', textTransform: 'capitalize' }}>
-                          <MapPin size={13} color="#94a3b8" />
+                      <td style={{ padding: '13px 12px', color: '#64748b', fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', textTransform: 'capitalize' }}>
+                          <MapPin size={12} color="#94a3b8" />
                           <span>{member.residence || 'Kenya'}</span>
                         </div>
                       </td>
 
                       {/* Status */}
-                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '13px 12px', whiteSpace: 'nowrap' }}>
                         <button
                           onClick={() => handleToggleStatus(member)}
                           title="Click to toggle status"
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '5px',
-                            padding: '4px 11px',
+                            gap: '4px',
+                            padding: '4px 10px',
                             borderRadius: '999px',
                             border: member.status === 'Active' ? '1px solid #bbf7d0' : '1px solid #fecaca',
                             backgroundColor: member.status === 'Active' ? '#f0fdf4' : '#fef2f2',
                             color: member.status === 'Active' ? '#166534' : '#dc2626',
-                            fontSize: '0.75rem',
+                            fontSize: '0.74rem',
                             fontWeight: 700,
                             cursor: 'pointer',
                             whiteSpace: 'nowrap'
@@ -894,20 +899,20 @@ const AdminMembers = () => {
                       </td>
 
                       {/* Joined Date */}
-                      <td style={{ padding: '14px 18px', color: '#64748b', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '13px 12px', color: '#64748b', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
                         {member.joinedAt
                           ? new Date(member.joinedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
                           : 'Recently'}
                       </td>
 
                       {/* Actions */}
-                      <td style={{ padding: '14px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
+                      <td style={{ padding: '13px 18px 13px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                           <button
                             onClick={() => openEditModal(member)}
                             title="Edit Member Details"
                             style={{
-                              padding: '6px 11px',
+                              padding: '5px 10px',
                               borderRadius: '7px',
                               border: '1px solid #cbd5e1',
                               background: '#ffffff',
@@ -915,12 +920,12 @@ const AdminMembers = () => {
                               cursor: 'pointer',
                               display: 'inline-flex',
                               alignItems: 'center',
-                              gap: '5px',
-                              fontSize: '0.8rem',
+                              gap: '4px',
+                              fontSize: '0.78rem',
                               fontWeight: 600
                             }}
                           >
-                            <Edit3 size={14} color="#E87D1E" />
+                            <Edit3 size={13} color="#E87D1E" />
                             <span>Edit</span>
                           </button>
 
@@ -928,7 +933,7 @@ const AdminMembers = () => {
                             onClick={() => handleDeleteMember(member)}
                             title="Delete Member"
                             style={{
-                              padding: '7px 8px',
+                              padding: '6px 7px',
                               borderRadius: '7px',
                               border: '1px solid #fecaca',
                               background: '#fef2f2',
@@ -1281,6 +1286,7 @@ const AdminMembers = () => {
                 >
                   <Lock size={14} color="#94a3b8" style={{ flexShrink: 0 }} />
                   <input
+                    className="admin-inline-input"
                     type="password"
                     value={editForm.newPassword}
                     onChange={(e) => setEditForm({ ...editForm, newPassword: e.target.value })}
