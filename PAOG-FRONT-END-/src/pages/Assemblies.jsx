@@ -4,15 +4,8 @@ import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 import {
   Church,
-  MapPin,
   User,
   Clock,
-  Phone,
-  Calendar,
-  Shield,
-  ChevronRight,
-  Sparkles,
-  ExternalLink,
   Award
 } from 'lucide-react';
 
@@ -545,33 +538,6 @@ const Assemblies = () => {
                         {asm.leader}
                       </div>
                     </div>
-                  </div>
-
-                  <div style={{ paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      color: isHq ? '#000055' : '#059669',
-                      background: isHq ? '#e0e7ff' : '#ecfdf5',
-                      padding: '3px 8px',
-                      borderRadius: '3px'
-                    }}>
-                      {isHq ? 'District HQ' : asm.status}
-                    </span>
-
-                    <Link
-                      to="/contact"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '3px',
-                        color: '#000055',
-                        fontWeight: 700,
-                        fontSize: '0.82rem'
-                      }}
-                    >
-                      Connect <ChevronRight size={14} />
-                    </Link>
                   </div>
                 </div>
               );
