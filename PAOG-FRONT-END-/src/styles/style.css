@@ -9717,27 +9717,29 @@ p {
         box-sizing: border-box;
     }
 
-    /* Two-column alternating branches around a single center vertical spine */
+    /* Two-column alternating branches around a continuous center vertical spine */
     .org-tree ul ul {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 24px;
+        row-gap: 10px;
+        column-gap: 0;
         position: relative;
         width: 100%;
-        padding: 20px 0 4px 0 !important;
+        padding: 22px 0 18px 0 !important;
         margin: 0;
     }
 
-    /* Continuous central vertical trunk line down the middle */
+    /* Continuous central vertical trunk line down the exact 50% spine from HQ root to last branch */
     .org-tree ul ul::before {
         display: block !important;
         content: '';
         position: absolute;
         top: 0;
-        bottom: 22px;
+        bottom: 36px;
+        height: auto !important;
         left: 50%;
         width: 0;
-        border-left: 1.5px solid #cbd5e1;
+        border-left: 2px solid #94a3b8;
         transform: translateX(-50%);
     }
 
@@ -9747,11 +9749,12 @@ p {
         width: 100%;
         display: flex;
         align-items: center;
+        box-sizing: border-box;
     }
 
-    /* Left column items connect rightward to center spine */
+    /* Left column items connect seamlessly rightward to exact 50% spine */
     .org-tree ul ul li:nth-child(odd) {
-        padding-right: 12px !important;
+        padding-right: 18px !important;
         justify-content: flex-end;
     }
 
@@ -9762,17 +9765,17 @@ p {
         top: 50%;
         right: 0;
         left: auto;
-        width: 12px;
+        width: 18px;
         height: 0;
         border: none !important;
-        border-top: 1.5px solid #cbd5e1 !important;
+        border-top: 2px solid #94a3b8 !important;
         border-radius: 0 !important;
     }
 
-    /* Right column items stagger slightly downward for natural alternating look & connect leftward to spine */
+    /* Right column items step cleanly lower (true alternating flowchart) & connect leftward to spine */
     .org-tree ul ul li:nth-child(even) {
-        padding-left: 12px !important;
-        margin-top: 12px;
+        padding-left: 18px !important;
+        transform: translateY(16px);
         justify-content: flex-start;
     }
 
@@ -9783,24 +9786,25 @@ p {
         top: 50%;
         left: 0;
         right: auto;
-        width: 12px;
+        width: 18px;
         height: 0;
         border: none !important;
-        border-top: 1.5px solid #cbd5e1 !important;
+        border-top: 2px solid #94a3b8 !important;
         border-radius: 0 !important;
     }
 
     .org-node {
         width: 100%;
         display: block;
-        padding: 8px 6px !important;
-        font-size: clamp(0.72rem, 3vw, 0.82rem) !important;
+        padding: 8px 8px !important;
+        font-size: clamp(0.74rem, 3.1vw, 0.84rem) !important;
         white-space: nowrap !important;
         overflow: hidden;
         text-overflow: ellipsis;
         text-align: center;
         line-height: 1.25;
         box-sizing: border-box;
+        border-color: #94a3b8;
     }
 }
 
