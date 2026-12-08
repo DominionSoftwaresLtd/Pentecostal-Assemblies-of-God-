@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
+import worshipPhoto from '../assets/galary 6.jpg';
+import instrumentalistsPhoto from '../assets/galary 10.jpg';
+import choirPhoto from '../assets/galary 5.jpg';
+import usheringPhoto from '../assets/galary 13.jpg';
 
 const scrollToHash = (hash) => {
   if (!hash) return;
@@ -16,6 +20,8 @@ const MINISTRIES = [
     id: 'worship',
     name: 'Praise and Worship',
     summary: 'Leading the congregation in anointed song leading, scriptural praise, and Spirit-filled sanctuary worship.',
+    image: worshipPhoto,
+    imagePosition: 'center center',
     activities: [
       'English & Main Sunday service worship',
       'Vocal preparation & Friday revival nights',
@@ -26,6 +32,8 @@ const MINISTRIES = [
     id: 'instrumentalists',
     name: 'Instrumentalist Ministry',
     summary: 'Serving the sanctuary with disciplined live music on keyboards, guitars, drums, and audio sound mixing.',
+    image: instrumentalistsPhoto,
+    imagePosition: 'center 55%',
     activities: [
       'Keyboard, guitar & percussion accompaniment',
       'Sanctuary sound engineering & live mixing',
@@ -36,6 +44,8 @@ const MINISTRIES = [
     id: 'choir',
     name: 'Choir Ministry',
     summary: 'Glorifying God through four-part choral anthems, sacred hymns, and seasonal gospel presentations.',
+    image: choirPhoto,
+    imagePosition: 'center center',
     activities: [
       'Four-part harmony Sunday ministrations',
       'Easter, Christmas & Thanksgiving cantatas',
@@ -46,6 +56,8 @@ const MINISTRIES = [
     id: 'ushering',
     name: 'Ushering Ministry',
     summary: 'Welcoming worshippers and guests with Christian warmth, orderly seating, and reverent sanctuary protocol.',
+    image: usheringPhoto,
+    imagePosition: 'center center',
     activities: [
       'Receiving & seating visitors warmly',
       'Orderly sanctuary & offertory stewardship',
@@ -82,21 +94,15 @@ const Ministries = () => {
         </div>
       </section>
 
-      {/* Concise 2x2 Ministries Grid */}
+      {/* Alternating Text & Photo Showcase */}
       <section className="section" style={{ padding: '32px 0' }}>
         <div className="container">
-          <div className="dept-cards-grid">
+          <div className="ministry-alt-list">
             {MINISTRIES.map((min) => (
-              <article id={min.id} key={min.id} className="dept-card-clean">
-                <div>
-                  <h2 style={{ margin: '0 0 10px', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', fontFamily: 'Poppins, sans-serif' }}>
-                    {min.name}
-                  </h2>
-
-                  <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.55, margin: '0 0 14px' }}>
-                    {min.summary}
-                  </p>
-
+              <article id={min.id} key={min.id} className="ministry-alt-row">
+                <div className="ministry-alt-text">
+                  <h2 className="ministry-alt-title">{min.name}</h2>
+                  <p className="ministry-alt-summary">{min.summary}</p>
                   <ul className="dept-card-activities">
                     {min.activities.map((act, idx) => (
                       <li key={idx}>
@@ -105,6 +111,15 @@ const Ministries = () => {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="ministry-alt-media">
+                  <img
+                    src={min.image}
+                    alt={min.name}
+                    style={{ objectPosition: min.imagePosition }}
+                    loading="lazy"
+                  />
                 </div>
               </article>
             ))}
