@@ -12569,13 +12569,7 @@ p {
     }
 
     .dept-jump-bar {
-        top: 64px !important;
-    }
-
-    .dept-jump-inner {
-        padding: 10px 0 !important;
-        gap: 8px !important;
-        justify-content: flex-start !important;
+        display: none !important;
     }
 
     .dept-showcase-list {
