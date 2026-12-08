@@ -66,13 +66,6 @@ const Sidebar = () => {
           </div>
         </Link>
 
-        <Link to="/admin/attendance" className={`admin-nav-item ${isCurrentPath('/admin/attendance') ? 'active' : ''}`}>
-          <div className="admin-nav-item-left">
-            <Calendar size={19} />
-            Attendance
-          </div>
-        </Link>
-
         <Link to="/admin/news" className={`admin-nav-item ${isCurrentPath('/admin/news') ? 'active' : ''}`}>
           <div className="admin-nav-item-left">
             <Newspaper size={19} />

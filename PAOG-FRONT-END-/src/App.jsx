@@ -25,7 +25,6 @@ import MemberDashboard from './pages/MemberDashboard';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminMembers from './pages/admin/AdminMembers';
-import AdminAttendance from './pages/admin/AdminAttendance';
 import AdminNews from './pages/admin/AdminNews';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminEvents from './pages/admin/AdminEvents';
@@ -53,7 +52,6 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="members" element={<AdminMembers />} />
-          <Route path="attendance" element={<AdminAttendance />} />
           <Route path="news" element={<AdminNews />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="events" element={<AdminEvents />} />
