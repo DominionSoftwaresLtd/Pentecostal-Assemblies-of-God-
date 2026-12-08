@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -68,13 +68,11 @@ const DEPARTMENTS = [
 
 const Departments = () => {
   const { hash } = useLocation();
-  const [activeTab, setActiveTab] = useState('women');
 
   useEffect(() => {
     if (!hash) return;
     const timer = setTimeout(() => {
       scrollToHash(hash);
-      setActiveTab(hash.replace('#', ''));
     }, 120);
     return () => clearTimeout(timer);
   }, [hash]);
@@ -95,62 +93,6 @@ const Departments = () => {
           </div>
         </div>
       </section>
-
-      {/* Soft Pill Jump Bar */}
-      <div
-        className="dept-jump-bar"
-        style={{
-          background: '#ffffff',
-          borderBottom: '1px solid #e2e8f0',
-          position: 'sticky',
-          top: '116px',
-          zIndex: 90
-        }}
-      >
-        <div className="container">
-          <div
-            className="dept-jump-inner"
-            style={{
-              display: 'flex',
-              overflowX: 'auto',
-              gap: '8px',
-              padding: '12px 0',
-              scrollbarWidth: 'none',
-              justifyContent: 'center'
-            }}
-          >
-            {DEPARTMENTS.map((dept) => {
-              const isActive = activeTab === dept.id;
-              return (
-                <a
-                  key={dept.id}
-                  href={`#${dept.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setActiveTab(dept.id);
-                    scrollToHash(`#${dept.id}`);
-                  }}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    padding: '7px 16px',
-                    borderRadius: '999px',
-                    fontSize: '0.84rem',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                    background: isActive ? '#000055' : '#f1f5f9',
-                    color: isActive ? '#ffffff' : '#334155',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {dept.name}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
 
       {/* Concise 2x2 Departments Grid */}
       <section className="section" style={{ padding: '32px 0' }}>
