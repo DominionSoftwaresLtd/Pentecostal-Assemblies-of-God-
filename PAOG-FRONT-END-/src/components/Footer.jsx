@@ -85,7 +85,7 @@ const Footer = () => {
                                 </li>
                                 <li>
                                     <i className="fas fa-envelope"></i>
-                                    <span>info@pagngungo.org</span>
+                                    <span>info@pagngungo.co.ke</span>
                                 </li>
                             </ul>
                         </div>

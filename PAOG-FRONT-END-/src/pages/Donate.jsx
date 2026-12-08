@@ -216,7 +216,7 @@ const Donate = () => {
                 </div>
                 <p style={{ margin: '0.75rem 0 0', fontSize: '0.78rem', color: '#94a3b8', fontFamily: 'var(--font-primary)' }}>
                   <i className="fas fa-circle-info" style={{ marginRight: '5px' }}></i>
-                  For international giving, please contact <a href="mailto:info@pagngungo.org" style={{ color: 'var(--primary-color)', fontWeight: 600 }}>info@pagngungo.org</a>
+                  For international giving, please contact <a href="mailto:info@pagngungo.co.ke" style={{ color: 'var(--primary-color)', fontWeight: 600 }}>info@pagngungo.co.ke</a>
                 </p>
               </div>
 
