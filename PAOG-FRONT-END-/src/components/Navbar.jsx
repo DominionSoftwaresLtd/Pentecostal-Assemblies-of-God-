@@ -209,8 +209,6 @@ const Navbar = () => {
                                         Departments <i className="fas fa-chevron-down"></i>
                                     </NavLink>
                                     <ul className="dropdown-menu">
-                                        <li><Link to="/departments" onClick={(e) => handleNav(e, '/departments')}>All Departments</Link></li>
-                                        <li className="dropdown-group-label">Four Pillars</li>
                                         <li><Link to="/departments#women" onClick={(e) => handleNav(e, '/departments#women')}>Women Department</Link></li>
                                         <li><Link to="/departments#men" onClick={(e) => handleNav(e, '/departments#men')}>Men Department</Link></li>
                                         <li><Link to="/departments#youth" onClick={(e) => handleNav(e, '/departments#youth')}>Youth Department</Link></li>
@@ -222,8 +220,6 @@ const Navbar = () => {
                                         Ministries <i className="fas fa-chevron-down"></i>
                                     </NavLink>
                                     <ul className="dropdown-menu">
-                                        <li><Link to="/ministries" onClick={(e) => handleNav(e, '/ministries')}>All Ministries</Link></li>
-                                        <li className="dropdown-group-label">Sanctuary Arms</li>
                                         <li><Link to="/ministries#worship" onClick={(e) => handleNav(e, '/ministries#worship')}>Praise &amp; Worship</Link></li>
                                         <li><Link to="/ministries#instrumentalists" onClick={(e) => handleNav(e, '/ministries#instrumentalists')}>Instrumentalists</Link></li>
                                         <li><Link to="/ministries#choir" onClick={(e) => handleNav(e, '/ministries#choir')}>Sanctuary Choir</Link></li>
