@@ -499,20 +499,33 @@ app.get('/api/profile', (req, res) => {
 
 // --- ADMIN STATS ROUTE ---
 app.get('/api/admin/stats', (req, res) => {
-  const events = getEvents();
   const messages = getMessages();
   const members = getMembers();
   const news = getNews();
+  const leaders = getLeadership();
   const unreadMessages = messages.filter(m => !m.isRead).length;
   const activeMembers = members.filter(m => m.status === 'Active').length;
+  const now = Date.now();
+  const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+  const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+  const newMembers7d = members.filter(m => {
+    const dt = new Date(m.joinedAt || m.createdAt || 0).getTime();
+    return Number.isFinite(dt) && dt >= sevenDaysAgo;
+  }).length;
+  const newMembers30d = members.filter(m => {
+    const dt = new Date(m.joinedAt || m.createdAt || 0).getTime();
+    return Number.isFinite(dt) && dt >= thirtyDaysAgo;
+  }).length;
 
   res.json({
-    totalEvents: events.length,
     totalMessages: messages.length,
-    unreadMessages: unreadMessages,
+    unreadMessages,
     totalMembers: members.length,
-    activeMembers: activeMembers,
-    totalNews: news.length
+    activeMembers,
+    newMembers7d,
+    newMembers30d,
+    totalNews: news.length,
+    totalLeaders: leaders.length
   });
 });
 
