@@ -484,8 +484,8 @@ const Assemblies = () => {
           {/* Assemblies Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '24px'
+            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+            gap: '16px'
           }}>
             {filteredAssemblies.map((asm, idx) => {
               const isHq = asm.isHeadquarter;
@@ -494,109 +494,69 @@ const Assemblies = () => {
                   key={asm._id || idx}
                   style={{
                     background: '#ffffff',
-                    borderRadius: '4px',
-                    border: isHq ? '2px solid #000055' : '1.5px solid #cbd5e1',
-                    boxShadow: '0 4px 16px rgba(0, 0, 85, 0.06)',
-                    padding: '24px',
+                    borderRadius: '6px',
+                    border: isHq ? '2px solid #000055' : '1px solid #cbd5e1',
+                    boxShadow: '0 2px 10px rgba(0, 0, 85, 0.05)',
+                    padding: '16px 18px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    position: 'relative',
-                    overflow: 'hidden'
+                    gap: '10px'
                   }}
                 >
-                  {isHq && (
-                    <div style={{
-                      position: 'absolute',
-                      top: '12px',
-                      right: '12px',
-                      background: '#000055',
-                      color: '#ffffff',
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '3px 10px',
-                      borderRadius: '3px',
-                      border: '1px solid #000055'
-                    }}>
-                      HQ CHURCH
-                    </div>
-                  )}
-
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#000055', marginBottom: '8px' }}>
-                      <Church size={20} />
-                      <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        {asm.district} • {asm.county}
-                      </span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569' }}>
+                        <Church size={15} color="#000055" />
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                          {asm.district} • {asm.county}
+                        </span>
+                      </div>
+                      {isHq && (
+                        <span style={{
+                          background: '#000055',
+                          color: '#ffffff',
+                          fontSize: '0.66rem',
+                          fontWeight: 800,
+                          padding: '2px 7px',
+                          borderRadius: '3px',
+                          flexShrink: 0
+                        }}>
+                          HQ
+                        </span>
+                      )}
                     </div>
 
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#000055', marginBottom: '10px', lineHeight: 1.35 }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#000055', margin: '0 0 10px', lineHeight: 1.3 }}>
                       {asm.name}
                     </h3>
 
-                    {/* Minister in charge */}
                     <div style={{
                       background: '#f8fafc',
                       borderRadius: '4px',
-                      padding: '10px 12px',
-                      marginBottom: '14px',
+                      padding: '8px 10px',
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '10px'
+                      gap: '8px',
+                      border: '1px solid #e2e8f0'
                     }}>
-                      <div style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '4px',
-                        background: '#e0e7ff',
-                        color: '#000055',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontWeight: 800,
-                        fontSize: '0.82rem',
-                        flexShrink: 0
-                      }}>
-                        <User size={16} />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>Minister In-Charge</div>
-                        <div style={{ fontSize: '0.9rem', color: '#1e293b', fontWeight: 700 }}>{asm.leader}</div>
+                      <User size={15} color="#000055" style={{ flexShrink: 0 }} />
+                      <div style={{ fontSize: '0.84rem', color: '#1e293b', fontWeight: 700, lineHeight: 1.3 }}>
+                        {asm.leader}
                       </div>
                     </div>
-
-                    <p style={{ fontSize: '0.88rem', color: '#64748b', lineHeight: 1.55, marginBottom: '16px' }}>
-                      {asm.description}
-                    </p>
-
-                    {/* Services list */}
-                    {asm.services && asm.services.length > 0 && (
-                      <div style={{ marginBottom: '16px' }}>
-                        <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 700, textTransform: 'uppercase', marginBottom: '6px' }}>
-                          Service Gatherings:
-                        </div>
-                        <ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
-                          {asm.services.map((srv, si) => (
-                            <li key={si} style={{ fontSize: '0.84rem', color: '#334155', display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px dashed #f1f5f9' }}>
-                              <span style={{ fontWeight: 600 }}>{srv.name}:</span>
-                              <span style={{ color: '#000055', fontWeight: 700 }}>{srv.time}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
                   </div>
 
-                  <div style={{ paddingTop: '14px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{
-                      fontSize: '0.76rem',
+                      fontSize: '0.72rem',
                       fontWeight: 700,
                       color: isHq ? '#000055' : '#059669',
                       background: isHq ? '#e0e7ff' : '#ecfdf5',
-                      padding: '4px 10px',
+                      padding: '3px 8px',
                       borderRadius: '3px'
                     }}>
-                      {asm.status}
+                      {isHq ? 'District HQ' : asm.status}
                     </span>
 
                     <Link
@@ -604,13 +564,13 @@ const Assemblies = () => {
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '4px',
+                        gap: '3px',
                         color: '#000055',
                         fontWeight: 700,
-                        fontSize: '0.86rem'
+                        fontSize: '0.82rem'
                       }}
                     >
-                      Connect <ChevronRight size={15} />
+                      Connect <ChevronRight size={14} />
                     </Link>
                   </div>
                 </div>
