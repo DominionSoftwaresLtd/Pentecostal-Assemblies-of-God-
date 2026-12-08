@@ -1,23 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  Search, 
-  Filter, 
-  Edit3, 
-  Trash2, 
-  CheckCircle2, 
-  XCircle, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Shield, 
-  Lock, 
-  EyeOff, 
-  AlertCircle, 
-  X, 
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Users,
+  UserPlus,
+  Search,
+  Edit3,
+  Trash2,
+  CheckCircle2,
+  XCircle,
+  Mail,
+  Phone,
+  MapPin,
+  Lock,
+  EyeOff,
+  AlertCircle,
+  X,
+  RefreshCw,
+  Download,
   Sparkles,
-  RefreshCw
+  RotateCcw
 } from 'lucide-react';
 
 const DEPARTMENTS = [
@@ -33,18 +33,62 @@ const DEPARTMENTS = [
   'General Congregation'
 ];
 
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+const isRecentSignup = (dateVal) => {
+  if (!dateVal) return false;
+  const ts = new Date(dateVal).getTime();
+  return Number.isFinite(ts) && Date.now() - ts <= SEVEN_DAYS_MS;
+};
+
+const getDepartmentBadgeStyle = (dept) => {
+  const key = (dept || '').toLowerCase();
+  if (key.includes('praise') || key.includes('worship')) {
+    return { bg: '#fff7ed', color: '#c2410c', border: '#fed7aa' };
+  }
+  if (key.includes('youth')) {
+    return { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' };
+  }
+  if (key.includes('women')) {
+    return { bg: '#fdf2f8', color: '#be185d', border: '#fbcfe8' };
+  }
+  if (key.includes('men')) {
+    return { bg: '#f0fdf4', color: '#15803d', border: '#bbf7d0' };
+  }
+  if (key.includes('sunday')) {
+    return { bg: '#fefce8', color: '#a16207', border: '#fde68a' };
+  }
+  if (key.includes('instrument') || key.includes('choir')) {
+    return { bg: '#f5f3ff', color: '#6d28d9', border: '#ddd6fe' };
+  }
+  return { bg: '#f8fafc', color: '#475569', border: '#e2e8f0' };
+};
+
+const inputStyle = {
+  width: '100%',
+  padding: '9px 12px',
+  borderRadius: '8px',
+  border: '1.5px solid #cbd5e1',
+  outline: 'none',
+  boxSizing: 'border-box',
+  fontSize: '0.88rem',
+  color: '#1e293b',
+  backgroundColor: '#ffffff'
+};
+
 const AdminMembers = () => {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [deptFilter, setDeptFilter] = useState('All Departments');
-  
+  const [searchFocused, setSearchFocused] = useState(false);
+
   // Modals state
   const [onboardModalOpen, setOnboardModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
-  
+
   // Form states
   const [onboardForm, setOnboardForm] = useState({
     name: '',
@@ -79,10 +123,10 @@ const AdminMembers = () => {
   const fetchMembers = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/members');
+      const res = await fetch(`/api/members?_t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        setMembers(data);
+        setMembers(Array.isArray(data) ? data : []);
       }
     } catch {
       showNotification('error', 'Could not load members from server.');
@@ -95,22 +139,76 @@ const AdminMembers = () => {
     fetchMembers();
   }, []);
 
-  // Filtered members list
-  const filteredMembers = members.filter(m => {
-    const matchesSearch = 
-      (m.name || '').toLowerCase().includes(search.toLowerCase()) ||
-      (m.email || '').toLowerCase().includes(search.toLowerCase()) ||
-      (m.phone || '').toLowerCase().includes(search.toLowerCase()) ||
-      (m.residence || '').toLowerCase().includes(search.toLowerCase()) ||
-      (m.department || '').toLowerCase().includes(search.toLowerCase());
+  const sortedMembers = useMemo(() => {
+    return [...members].sort((a, b) => {
+      const ta = new Date(a.joinedAt || a.createdAt || 0).getTime();
+      const tb = new Date(b.joinedAt || b.createdAt || 0).getTime();
+      return tb - ta;
+    });
+  }, [members]);
 
-    const matchesStatus = statusFilter === 'all' || (m.status || '').toLowerCase() === statusFilter.toLowerCase();
-    const matchesDept = deptFilter === 'All Departments' || m.department === deptFilter;
+  const filteredMembers = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return sortedMembers.filter((m) => {
+      const matchesSearch =
+        !q ||
+        (m.name || '').toLowerCase().includes(q) ||
+        (m.email || '').toLowerCase().includes(q) ||
+        (m.phone || '').toLowerCase().includes(q) ||
+        (m.residence || '').toLowerCase().includes(q) ||
+        (m.department || '').toLowerCase().includes(q);
 
-    return matchesSearch && matchesStatus && matchesDept;
-  });
+      const matchesStatus =
+        statusFilter === 'all'
+          ? true
+          : statusFilter === 'new'
+            ? isRecentSignup(m.joinedAt || m.createdAt)
+            : (m.status || '').toLowerCase() === statusFilter.toLowerCase();
 
-  // Handle Onboard New Member
+      const matchesDept = deptFilter === 'All Departments' || m.department === deptFilter;
+
+      return matchesSearch && matchesStatus && matchesDept;
+    });
+  }, [sortedMembers, search, statusFilter, deptFilter]);
+
+  const activeCount = useMemo(() => members.filter((m) => m.status === 'Active').length, [members]);
+  const inactiveCount = useMemo(() => members.filter((m) => m.status === 'Inactive').length, [members]);
+  const newThisWeekCount = useMemo(
+    () => members.filter((m) => isRecentSignup(m.joinedAt || m.createdAt)).length,
+    [members]
+  );
+
+  const hasActiveFilters = search.trim() !== '' || statusFilter !== 'all' || deptFilter !== 'All Departments';
+
+  const resetFilters = () => {
+    setSearch('');
+    setStatusFilter('all');
+    setDeptFilter('All Departments');
+  };
+
+  const handleExportCsv = () => {
+    const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+    const headers = ['Name', 'Email', 'Phone', 'Department', 'Residence', 'Role', 'Status', 'Joined'];
+    const rows = filteredMembers.map((m) => [
+      m.name,
+      m.email,
+      m.phone,
+      m.department || 'General',
+      m.residence || 'Kenya',
+      m.role || 'Member',
+      m.status || 'Active',
+      m.joinedAt ? new Date(m.joinedAt).toISOString().split('T')[0] : ''
+    ]);
+    const csv = [headers, ...rows].map((row) => row.map(escapeCsv).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `pag-ngungo-members-${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleOnboardSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
@@ -147,7 +245,6 @@ const AdminMembers = () => {
     }
   };
 
-  // Open Edit Modal
   const openEditModal = (member) => {
     setSelectedMember(member);
     setEditForm({
@@ -163,7 +260,6 @@ const AdminMembers = () => {
     setEditModalOpen(true);
   };
 
-  // Handle Edit Submit
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     if (!selectedMember) return;
@@ -178,7 +274,7 @@ const AdminMembers = () => {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        showNotification('success', `Details for "${data.member.name}" updated successfully. A notification email has been sent.`);
+        showNotification('success', `Details for "${data.member.name}" updated successfully.`);
         setEditModalOpen(false);
         fetchMembers();
       } else {
@@ -191,7 +287,6 @@ const AdminMembers = () => {
     }
   };
 
-  // Quick Status Toggle
   const handleToggleStatus = async (member) => {
     const nextStatus = member.status === 'Active' ? 'Inactive' : 'Active';
     try {
@@ -209,9 +304,8 @@ const AdminMembers = () => {
     }
   };
 
-  // Handle Delete
   const handleDeleteMember = async (member) => {
-    if (!window.confirm(`Are you sure you want to remove ${member.name} from the system?`)) return;
+    if (!window.confirm(`Are you sure you want to remove ${member.name} from the directory?`)) return;
 
     try {
       const res = await fetch(`/api/members/${member._id}`, {
@@ -226,30 +320,98 @@ const AdminMembers = () => {
     }
   };
 
-  const activeCount = members.filter(m => m.status === 'Active').length;
-  const inactiveCount = members.filter(m => m.status === 'Inactive').length;
+  const kpiCards = [
+    {
+      key: 'all',
+      label: 'Total Members',
+      hint: 'View complete directory',
+      count: members.length,
+      icon: Users,
+      accent: '#E87D1E',
+      bgActive: 'rgba(232,125,30,0.06)',
+      iconBg: 'rgba(232,125,30,0.12)',
+      active: statusFilter === 'all' && deptFilter === 'All Departments' && !search
+    },
+    {
+      key: 'active',
+      label: 'Active Accounts',
+      hint: `${members.length ? Math.round((activeCount / members.length) * 100) : 0}% of congregation`,
+      count: activeCount,
+      icon: CheckCircle2,
+      accent: '#10B981',
+      bgActive: 'rgba(16,185,129,0.06)',
+      iconBg: 'rgba(16,185,129,0.12)',
+      active: statusFilter === 'active'
+    },
+    {
+      key: 'new',
+      label: 'New This Week',
+      hint: 'Joined in last 7 days',
+      count: newThisWeekCount,
+      icon: Sparkles,
+      accent: '#2563EB',
+      bgActive: 'rgba(37,99,235,0.05)',
+      iconBg: 'rgba(37,99,235,0.1)',
+      active: statusFilter === 'new'
+    },
+    {
+      key: 'inactive',
+      label: 'Inactive Accounts',
+      hint: 'Paused or archived',
+      count: inactiveCount,
+      icon: XCircle,
+      accent: '#EF4444',
+      bgActive: 'rgba(239,68,68,0.05)',
+      iconBg: 'rgba(239,68,68,0.1)',
+      active: statusFilter === 'inactive'
+    }
+  ];
 
   return (
     <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
       {/* Page Header */}
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        marginBottom: '24px', 
-        flexWrap: 'wrap', 
-        gap: '16px' 
-      }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '24px',
+          flexWrap: 'wrap',
+          gap: '16px'
+        }}
+      >
         <div>
           <h1 className="admin-page-title" style={{ margin: 0, fontSize: '1.6rem' }}>
-            Member Management & Directory
+            Member Management &amp; Directory
           </h1>
           <p style={{ color: '#64748b', margin: '4px 0 0', fontSize: '0.88rem' }}>
-            Onboard new ministry members, monitor active accounts, and manage member profiles.
+            Manage congregation profiles, ministry assignments, onboarding, and account status.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button
+            onClick={handleExportCsv}
+            disabled={filteredMembers.length === 0}
+            title="Export current list to CSV"
+            style={{
+              padding: '9px 14px',
+              backgroundColor: '#ffffff',
+              border: '1.5px solid #e2e8f0',
+              borderRadius: '8px',
+              cursor: filteredMembers.length === 0 ? 'not-allowed' : 'pointer',
+              color: '#334155',
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px'
+            }}
+          >
+            <Download size={15} color="#64748b" />
+            <span>Export CSV</span>
+          </button>
+
           <button
             onClick={fetchMembers}
             title="Refresh Member List"
@@ -260,10 +422,9 @@ const AdminMembers = () => {
               borderRadius: '8px',
               cursor: 'pointer',
               color: '#64748b',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.2s'
+              justifyContent: 'center'
             }}
           >
             <RefreshCw size={16} />
@@ -273,21 +434,20 @@ const AdminMembers = () => {
             onClick={() => setOnboardModalOpen(true)}
             style={{
               backgroundColor: '#E87D1E',
-              color: 'white',
+              color: '#ffffff',
               border: 'none',
               padding: '9px 18px',
               borderRadius: '8px',
               fontWeight: 600,
-              fontSize: '0.9rem',
-              display: 'flex',
+              fontSize: '0.88rem',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(232, 125, 30, 0.25)',
-              transition: 'all 0.2s'
+              boxShadow: '0 4px 12px rgba(232, 125, 30, 0.25)'
             }}
           >
-            <UserPlus size={18} />
+            <UserPlus size={17} />
             <span>Onboard New Member</span>
           </button>
         </div>
@@ -295,340 +455,496 @@ const AdminMembers = () => {
 
       {/* Notification Toast */}
       {notification && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          padding: '12px 18px',
-          marginBottom: '20px',
-          borderRadius: '8px',
-          backgroundColor: notification.type === 'success' ? '#f0fdf4' : '#fef2f2',
-          border: `1px solid ${notification.type === 'success' ? '#bbf7d0' : '#fecaca'}`,
-          color: notification.type === 'success' ? '#166534' : '#dc2626',
-          fontSize: '0.9rem',
-          fontWeight: 600
-        }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            padding: '12px 18px',
+            marginBottom: '20px',
+            borderRadius: '10px',
+            backgroundColor: notification.type === 'success' ? '#f0fdf4' : '#fef2f2',
+            border: `1px solid ${notification.type === 'success' ? '#bbf7d0' : '#fecaca'}`,
+            color: notification.type === 'success' ? '#166534' : '#dc2626',
+            fontSize: '0.88rem',
+            fontWeight: 600
+          }}
+        >
           {notification.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
           <span>{notification.message}</span>
         </div>
       )}
 
-      {/* Summary KPI Cards — clickable to filter */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-        {/* All Members */}
-        <button onClick={() => { setStatusFilter('all'); setDeptFilter('All Departments'); setSearch(''); }}
-          style={{ background: statusFilter === 'all' && search === '' ? 'rgba(232,125,30,0.07)' : '#ffffff', padding: '18px 20px', borderRadius: '12px', border: statusFilter === 'all' && search === '' ? '2px solid #E87D1E' : '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '14px', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', fontFamily: 'inherit' }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = '#E87D1E'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(232,125,30,0.12)'; }}
-          onMouseLeave={e => { if (!(statusFilter === 'all' && search === '')) e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.boxShadow = 'none'; }}
-        >
-          <div style={{ width: '46px', height: '46px', borderRadius: '10px', backgroundColor: 'rgba(232, 125, 30, 0.12)', color: '#E87D1E', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Users size={22} />
-          </div>
-          <div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e293b' }}>{members.length}</div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Total Registered Members</div>
-            <div style={{ fontSize: '0.72rem', color: '#E87D1E', fontWeight: 600, marginTop: '2px' }}>Click to view all</div>
-          </div>
-        </button>
-
-        {/* Active Accounts */}
-        <button onClick={() => { setStatusFilter('active'); setDeptFilter('All Departments'); setSearch(''); }}
-          style={{ background: statusFilter === 'active' ? 'rgba(16,185,129,0.06)' : '#ffffff', padding: '18px 20px', borderRadius: '12px', border: statusFilter === 'active' ? '2px solid #10B981' : '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '14px', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', fontFamily: 'inherit' }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = '#10B981'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(16,185,129,0.12)'; }}
-          onMouseLeave={e => { if (statusFilter !== 'active') e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.boxShadow = 'none'; }}
-        >
-          <div style={{ width: '46px', height: '46px', borderRadius: '10px', backgroundColor: 'rgba(16, 185, 129, 0.12)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <CheckCircle2 size={22} />
-          </div>
-          <div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e293b' }}>{activeCount}</div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Active Accounts</div>
-            <div style={{ fontSize: '0.72rem', color: '#10B981', fontWeight: 600, marginTop: '2px' }}>Click to view active</div>
-          </div>
-        </button>
-
-        {/* Inactive Accounts */}
-        <button onClick={() => { setStatusFilter('inactive'); setDeptFilter('All Departments'); setSearch(''); }}
-          style={{ background: statusFilter === 'inactive' ? 'rgba(239,68,68,0.05)' : '#ffffff', padding: '18px 20px', borderRadius: '12px', border: statusFilter === 'inactive' ? '2px solid #EF4444' : '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '14px', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', fontFamily: 'inherit' }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = '#EF4444'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(239,68,68,0.1)'; }}
-          onMouseLeave={e => { if (statusFilter !== 'inactive') e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.boxShadow = 'none'; }}
-        >
-          <div style={{ width: '46px', height: '46px', borderRadius: '10px', backgroundColor: 'rgba(239, 68, 68, 0.1)', color: '#EF4444', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <XCircle size={22} />
-          </div>
-          <div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e293b' }}>{inactiveCount}</div>
-            <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>Inactive Accounts</div>
-            <div style={{ fontSize: '0.72rem', color: '#EF4444', fontWeight: 600, marginTop: '2px' }}>Click to view inactive</div>
-          </div>
-        </button>
-      </div>
-
-      {/* Search and Filters Bar */}
-      <div style={{
-        background: '#ffffff',
-        padding: '16px 20px',
-        borderRadius: '12px',
-        border: '1px solid #e2e8f0',
-        marginBottom: '20px',
-        display: 'flex',
-        gap: '14px',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between'
-      }}>
-        <div style={{ position: 'relative', flex: '1 1 280px', minWidth: '240px' }}>
-          <Search size={16} color="#94a3b8" style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 1 }} />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, email, phone, location..."
-            style={{
-              width: '100%',
-              padding: '10px 36px 10px 42px',
-              borderRadius: '8px',
-              border: '1.5px solid #e2e8f0',
-              outline: 'none',
-              fontSize: '0.88rem',
-              color: '#1e293b',
-              boxSizing: 'border-box',
-              background: '#fafafa',
-              lineHeight: '1.4',
-            }}
-            onFocus={e => { e.target.style.borderColor = '#E87D1E'; e.target.style.background = '#fff'; }}
-            onBlur={e => { e.target.style.borderColor = '#e2e8f0'; e.target.style.background = '#fafafa'; }}
-          />
-          {search && (
-            <button onClick={() => setSearch('')}
-              style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '2px', display: 'flex', alignItems: 'center' }}
-              title="Clear search">
-              <X size={15} />
+      {/* 4 Summary KPI Filter Cards */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gap: '16px',
+          marginBottom: '22px'
+        }}
+      >
+        {kpiCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <button
+              key={card.key}
+              onClick={() => {
+                if (card.key === 'all') {
+                  resetFilters();
+                } else {
+                  setStatusFilter(card.key);
+                  setDeptFilter('All Departments');
+                }
+              }}
+              style={{
+                background: card.active ? card.bgActive : '#ffffff',
+                padding: '18px 20px',
+                borderRadius: '12px',
+                border: card.active ? `2px solid ${card.accent}` : '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+                cursor: 'pointer',
+                textAlign: 'left',
+                fontFamily: 'inherit',
+                boxShadow: card.active ? '0 4px 14px rgba(15, 23, 42, 0.05)' : '0 1px 3px rgba(15, 23, 42, 0.02)',
+                transition: 'border-color 0.2s, box-shadow 0.2s'
+              }}
+            >
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '10px',
+                  backgroundColor: card.iconBg,
+                  color: card.accent,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <Icon size={21} />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1e293b', lineHeight: 1.15 }}>
+                  {card.count}
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700, marginTop: '2px' }}>
+                  {card.label}
+                </div>
+                <div style={{ fontSize: '0.73rem', color: card.accent, fontWeight: 600, marginTop: '2px' }}>
+                  {card.hint}
+                </div>
+              </div>
             </button>
-          )}
-        </div>
-
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Status Filter */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            style={{
-              padding: '9px 14px',
-              borderRadius: '8px',
-              border: '1.5px solid #e2e8f0',
-              outline: 'none',
-              fontSize: '0.86rem',
-              color: '#334155',
-              backgroundColor: '#ffffff',
-              cursor: 'pointer'
-            }}
-          >
-            <option value="all">All Statuses</option>
-            <option value="active">Active Only</option>
-            <option value="inactive">Inactive Only</option>
-          </select>
-
-          {/* Department Filter */}
-          <select
-            value={deptFilter}
-            onChange={(e) => setDeptFilter(e.target.value)}
-            style={{
-              padding: '9px 14px',
-              borderRadius: '8px',
-              border: '1.5px solid #e2e8f0',
-              outline: 'none',
-              fontSize: '0.86rem',
-              color: '#334155',
-              backgroundColor: '#ffffff',
-              cursor: 'pointer'
-            }}
-          >
-            {DEPARTMENTS.map(d => (
-              <option key={d} value={d}>{d}</option>
-            ))}
-          </select>
-        </div>
+          );
+        })}
       </div>
 
-      {/* Members Directory Table */}
-      <div style={{
-        background: '#ffffff',
-        borderRadius: '12px',
-        border: '1px solid #e2e8f0',
-        overflow: 'hidden',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.02)'
-      }}>
+      {/* Organized Search, Filters & Directory Card */}
+      <div
+        style={{
+          background: '#ffffff',
+          borderRadius: '14px',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
+          overflow: 'hidden'
+        }}
+      >
+        {/* Filter Toolbar */}
+        <div
+          style={{
+            padding: '16px 20px',
+            borderBottom: '1px solid #f1f5f9',
+            display: 'flex',
+            gap: '12px',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            backgroundColor: '#ffffff'
+          }}
+        >
+          {/* Flex-aligned Search Input (prevents any icon-text overlap) */}
+          <div
+            style={{
+              flex: '1 1 280px',
+              minWidth: '220px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '0 12px',
+              height: '40px',
+              borderRadius: '9px',
+              border: `1.5px solid ${searchFocused ? '#E87D1E' : '#e2e8f0'}`,
+              backgroundColor: searchFocused ? '#ffffff' : '#f8fafc',
+              transition: 'border-color 0.2s, background-color 0.2s'
+            }}
+          >
+            <Search size={16} color={searchFocused ? '#E87D1E' : '#94a3b8'} style={{ flexShrink: 0 }} />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
+              placeholder="Search by name, email, phone, location..."
+              style={{
+                flex: 1,
+                minWidth: 0,
+                border: 'none',
+                outline: 'none',
+                background: 'transparent',
+                fontSize: '0.88rem',
+                color: '#1e293b',
+                padding: 0,
+                margin: 0
+              }}
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                title="Clear search"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: '#94a3b8',
+                  padding: '2px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <X size={15} />
+              </button>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              style={{
+                height: '40px',
+                padding: '0 12px',
+                borderRadius: '9px',
+                border: '1.5px solid #e2e8f0',
+                outline: 'none',
+                fontSize: '0.85rem',
+                fontWeight: 500,
+                color: '#334155',
+                backgroundColor: '#ffffff',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="all">All Statuses</option>
+              <option value="active">Active Only</option>
+              <option value="new">New (Last 7 Days)</option>
+              <option value="inactive">Inactive Only</option>
+            </select>
+
+            <select
+              value={deptFilter}
+              onChange={(e) => setDeptFilter(e.target.value)}
+              style={{
+                height: '40px',
+                padding: '0 12px',
+                borderRadius: '9px',
+                border: '1.5px solid #e2e8f0',
+                outline: 'none',
+                fontSize: '0.85rem',
+                fontWeight: 500,
+                color: '#334155',
+                backgroundColor: '#ffffff',
+                cursor: 'pointer'
+              }}
+            >
+              {DEPARTMENTS.map((d) => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                style={{
+                  height: '40px',
+                  padding: '0 12px',
+                  borderRadius: '9px',
+                  border: '1px solid #fed7aa',
+                  backgroundColor: '#fff7ed',
+                  color: '#c2410c',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px'
+                }}
+              >
+                <RotateCcw size={13} />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Result Count Strip */}
+        <div
+          style={{
+            padding: '10px 20px',
+            backgroundColor: '#f8fafc',
+            borderBottom: '1px solid #e2e8f0',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontSize: '0.78rem',
+            color: '#64748b'
+          }}
+        >
+          <span>
+            Showing <strong style={{ color: '#1e293b' }}>{filteredMembers.length}</strong> of{' '}
+            <strong style={{ color: '#1e293b' }}>{members.length}</strong> members
+          </span>
+          <span>Click any status badge to toggle Active / Inactive</span>
+        </div>
+
+        {/* Table */}
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '1.5px solid #e2e8f0' }}>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Member</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Contact Info</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Department</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Residence</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Account Status</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' }}>Joined</th>
-                <th style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Member
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Contact Info
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Department
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Residence
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Status
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  Joined
+                </th>
+                <th style={{ padding: '13px 18px', color: '#64748b', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap', textAlign: 'right' }}>
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
-                    <i className="fas fa-spinner fa-spin" style={{ marginRight: '8px' }}></i> Loading member directory...
+                  <td colSpan={7} style={{ padding: '44px', textAlign: 'center', color: '#94a3b8', fontSize: '0.9rem' }}>
+                    Loading member directory...
                   </td>
                 </tr>
               ) : filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan={7} style={{ padding: '44px', textAlign: 'center', color: '#94a3b8', fontSize: '0.9rem' }}>
                     No members found matching your search or filters.
                   </td>
                 </tr>
               ) : (
-                filteredMembers.map((member) => (
-                  <tr key={member._id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s' }}>
-                    {/* Member Name */}
-                    <td style={{ padding: '14px 20px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{
-                          width: '40px',
-                          height: '40px',
-                          borderRadius: '50%',
-                          backgroundColor: '#fff7ed',
-                          border: '1.5px solid #fed7aa',
-                          color: '#E87D1E',
-                          fontWeight: 700,
-                          fontSize: '0.85rem',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0
-                        }}>
-                          {member.name ? member.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'M'}
-                        </div>
-                        <div>
-                          <div style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.92rem' }}>
-                            {member.name}
+                filteredMembers.map((member) => {
+                  const isNew = isRecentSignup(member.joinedAt || member.createdAt);
+                  const deptStyle = getDepartmentBadgeStyle(member.department);
+
+                  return (
+                    <tr
+                      key={member._id}
+                      style={{ borderBottom: '1px solid #f1f5f9', transition: 'background-color 0.15s' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fffdfa'; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                    >
+                      {/* Member Name */}
+                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                          <div
+                            style={{
+                              width: '40px',
+                              height: '40px',
+                              borderRadius: '50%',
+                              backgroundColor: '#fff7ed',
+                              border: '1.5px solid #fed7aa',
+                              color: '#E87D1E',
+                              fontWeight: 700,
+                              fontSize: '0.84rem',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0
+                            }}
+                          >
+                            {member.name ? member.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'M'}
                           </div>
-                          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                            Role: {member.role || 'Member'}
+                          <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.9rem', textTransform: 'capitalize' }}>
+                                {member.name}
+                              </span>
+                              {isNew && (
+                                <span
+                                  style={{
+                                    fontSize: '0.64rem',
+                                    fontWeight: 700,
+                                    padding: '2px 6px',
+                                    borderRadius: '999px',
+                                    backgroundColor: '#fff7ed',
+                                    color: '#c2410c',
+                                    border: '1px solid #fed7aa'
+                                  }}
+                                >
+                                  NEW
+                                </span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '1px' }}>
+                              {member.role || 'Member'}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </td>
+                      </td>
 
-                    {/* Contact */}
-                    <td style={{ padding: '14px 20px' }}>
-                      <div style={{ fontSize: '0.85rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <a href={`mailto:${member.email}`} style={{ color: '#E87D1E', textDecoration: 'none', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                          <Mail size={13} color="#94a3b8" /> {member.email}
-                        </a>
-                        {member.phone && (
-                          <span style={{ color: '#64748b', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                            <Phone size={12} color="#94a3b8" /> {member.phone}
-                          </span>
-                        )}
-                      </div>
-                    </td>
+                      {/* Contact */}
+                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontSize: '0.84rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                          <a
+                            href={`mailto:${member.email}`}
+                            style={{
+                              color: '#c2410c',
+                              textDecoration: 'none',
+                              fontWeight: 500,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px'
+                            }}
+                          >
+                            <Mail size={13} color="#94a3b8" />
+                            <span>{member.email}</span>
+                          </a>
+                          {member.phone && (
+                            <span style={{ color: '#64748b', fontSize: '0.79rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                              <Phone size={12} color="#94a3b8" />
+                              <span>{member.phone}</span>
+                            </span>
+                          )}
+                        </div>
+                      </td>
 
-                    {/* Department */}
-                    <td style={{ padding: '14px 20px' }}>
-                      <span style={{
-                        display: 'inline-block',
-                        padding: '3px 10px',
-                        borderRadius: '20px',
-                        backgroundColor: '#f8fafc',
-                        border: '1px solid #e2e8f0',
-                        color: '#475569',
-                        fontSize: '0.8rem',
-                        fontWeight: 600
-                      }}>
-                        {member.department || 'General'}
-                      </span>
-                    </td>
-
-                    {/* Residence */}
-                    <td style={{ padding: '14px 20px', color: '#64748b', fontSize: '0.85rem' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                        <MapPin size={13} color="#94a3b8" />
-                        <span>{member.residence || 'Kenya'}</span>
-                      </div>
-                    </td>
-
-                    {/* Status */}
-                    <td style={{ padding: '14px 20px' }}>
-                      <button
-                        onClick={() => handleToggleStatus(member)}
-                        title="Click to toggle status"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          padding: '3px 10px',
-                          borderRadius: '20px',
-                          border: member.status === 'Active' ? '1px solid #bbf7d0' : '1px solid #fecaca',
-                          backgroundColor: member.status === 'Active' ? '#f0fdf4' : '#fef2f2',
-                          color: member.status === 'Active' ? '#166534' : '#dc2626',
-                          fontSize: '0.75rem',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        {member.status === 'Active' ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
-                        {member.status || 'Active'}
-                      </button>
-                    </td>
-
-                    {/* Joined Date */}
-                    <td style={{ padding: '14px 20px', color: '#94a3b8', fontSize: '0.8rem' }}>
-                      {member.joinedAt ? new Date(member.joinedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently'}
-                    </td>
-
-                    {/* Actions */}
-                    <td style={{ padding: '14px 20px', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '8px' }}>
-                        <button
-                          onClick={() => openEditModal(member)}
-                          title="Edit Member Details"
+                      {/* Department */}
+                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                        <span
                           style={{
-                            padding: '6px 10px',
-                            borderRadius: '6px',
-                            border: '1px solid #cbd5e1',
-                            background: '#ffffff',
-                            color: '#475569',
-                            cursor: 'pointer',
-                            display: 'flex',
+                            display: 'inline-block',
+                            padding: '4px 11px',
+                            borderRadius: '999px',
+                            backgroundColor: deptStyle.bg,
+                            border: `1px solid ${deptStyle.border}`,
+                            color: deptStyle.color,
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            whiteSpace: 'nowrap'
+                          }}
+                        >
+                          {member.department || 'General'}
+                        </span>
+                      </td>
+
+                      {/* Residence */}
+                      <td style={{ padding: '14px 18px', color: '#64748b', fontSize: '0.84rem', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', textTransform: 'capitalize' }}>
+                          <MapPin size={13} color="#94a3b8" />
+                          <span>{member.residence || 'Kenya'}</span>
+                        </div>
+                      </td>
+
+                      {/* Status */}
+                      <td style={{ padding: '14px 18px', whiteSpace: 'nowrap' }}>
+                        <button
+                          onClick={() => handleToggleStatus(member)}
+                          title="Click to toggle status"
+                          style={{
+                            display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '4px',
-                            fontSize: '0.8rem',
-                            fontWeight: 600
-                          }}
-                        >
-                          <Edit3 size={14} color="#E87D1E" />
-                          <span>Edit</span>
-                        </button>
-
-                        <button
-                          onClick={() => handleDeleteMember(member)}
-                          title="Delete Member"
-                          style={{
-                            padding: '6px 8px',
-                            borderRadius: '6px',
-                            border: '1px solid #fee2e2',
-                            background: '#fef2f2',
-                            color: '#ef4444',
+                            gap: '5px',
+                            padding: '4px 11px',
+                            borderRadius: '999px',
+                            border: member.status === 'Active' ? '1px solid #bbf7d0' : '1px solid #fecaca',
+                            backgroundColor: member.status === 'Active' ? '#f0fdf4' : '#fef2f2',
+                            color: member.status === 'Active' ? '#166534' : '#dc2626',
+                            fontSize: '0.75rem',
+                            fontWeight: 700,
                             cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center'
+                            whiteSpace: 'nowrap'
                           }}
                         >
-                          <Trash2 size={14} />
+                          {member.status === 'Active' ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
+                          <span>{member.status || 'Active'}</span>
                         </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                      </td>
+
+                      {/* Joined Date */}
+                      <td style={{ padding: '14px 18px', color: '#64748b', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+                        {member.joinedAt
+                          ? new Date(member.joinedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
+                          : 'Recently'}
+                      </td>
+
+                      {/* Actions */}
+                      <td style={{ padding: '14px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
+                          <button
+                            onClick={() => openEditModal(member)}
+                            title="Edit Member Details"
+                            style={{
+                              padding: '6px 11px',
+                              borderRadius: '7px',
+                              border: '1px solid #cbd5e1',
+                              background: '#ffffff',
+                              color: '#334155',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '5px',
+                              fontSize: '0.8rem',
+                              fontWeight: 600
+                            }}
+                          >
+                            <Edit3 size={14} color="#E87D1E" />
+                            <span>Edit</span>
+                          </button>
+
+                          <button
+                            onClick={() => handleDeleteMember(member)}
+                            title="Delete Member"
+                            style={{
+                              padding: '7px 8px',
+                              borderRadius: '7px',
+                              border: '1px solid #fecaca',
+                              background: '#fef2f2',
+                              color: '#ef4444',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center'
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -637,36 +953,42 @@ const AdminMembers = () => {
 
       {/* ── ONBOARD NEW MEMBER MODAL ── */}
       {onboardModalOpen && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999,
-          padding: '1rem'
-        }}>
-          <div style={{
-            background: '#ffffff',
-            borderRadius: '16px',
-            width: '100%',
-            maxWidth: '520px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
-            border: '1.5px solid #fed7aa',
-            overflow: 'hidden'
-          }}>
-            <div style={{
-              padding: '18px 24px',
-              borderBottom: '1px solid #f1f5f9',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              backgroundColor: '#fff7ed'
-            }}>
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '1rem'
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              width: '100%',
+              maxWidth: '520px',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
+              border: '1.5px solid #fed7aa',
+              overflow: 'hidden'
+            }}
+          >
+            <div
+              style={{
+                padding: '18px 24px',
+                borderBottom: '1px solid #f1f5f9',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                backgroundColor: '#fff7ed'
+              }}
+            >
               <div>
                 <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.2rem', fontWeight: 800 }}>
                   Onboard New Member
@@ -692,7 +1014,7 @@ const AdminMembers = () => {
                   value={onboardForm.name}
                   onChange={(e) => setOnboardForm({ ...onboardForm, name: e.target.value })}
                   placeholder="e.g. Grace Wanjiku"
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -704,7 +1026,7 @@ const AdminMembers = () => {
                   value={onboardForm.email}
                   onChange={(e) => setOnboardForm({ ...onboardForm, email: e.target.value })}
                   placeholder="grace.wanjiku@gmail.com"
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -716,7 +1038,7 @@ const AdminMembers = () => {
                     value={onboardForm.phone}
                     onChange={(e) => setOnboardForm({ ...onboardForm, phone: e.target.value })}
                     placeholder="+254 712..."
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   />
                 </div>
 
@@ -726,8 +1048,8 @@ const AdminMembers = () => {
                     type="text"
                     value={onboardForm.residence}
                     onChange={(e) => setOnboardForm({ ...onboardForm, residence: e.target.value })}
-                    placeholder="e.g. Nairobi, Meru"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                    placeholder="e.g. Ngungo, Mbeere"
+                    style={inputStyle}
                   />
                 </div>
               </div>
@@ -738,9 +1060,9 @@ const AdminMembers = () => {
                   <select
                     value={onboardForm.department}
                     onChange={(e) => setOnboardForm({ ...onboardForm, department: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', backgroundColor: '#fff', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   >
-                    {DEPARTMENTS.filter(d => d !== 'All Departments').map(d => (
+                    {DEPARTMENTS.filter((d) => d !== 'All Departments').map((d) => (
                       <option key={d} value={d}>{d}</option>
                     ))}
                   </select>
@@ -751,7 +1073,7 @@ const AdminMembers = () => {
                   <select
                     value={onboardForm.status}
                     onChange={(e) => setOnboardForm({ ...onboardForm, status: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', backgroundColor: '#fff', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -768,7 +1090,7 @@ const AdminMembers = () => {
                   value={onboardForm.password}
                   onChange={(e) => setOnboardForm({ ...onboardForm, password: e.target.value })}
                   placeholder="Defaults to: PAGmember2026"
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -804,36 +1126,42 @@ const AdminMembers = () => {
 
       {/* ── EDIT MEMBER DETAILS MODAL ── */}
       {editModalOpen && selectedMember && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999,
-          padding: '1rem'
-        }}>
-          <div style={{
-            background: '#ffffff',
-            borderRadius: '16px',
-            width: '100%',
-            maxWidth: '520px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
-            border: '1.5px solid #fed7aa',
-            overflow: 'hidden'
-          }}>
-            <div style={{
-              padding: '18px 24px',
-              borderBottom: '1px solid #f1f5f9',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              backgroundColor: '#fff7ed'
-            }}>
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '1rem'
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              width: '100%',
+              maxWidth: '520px',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
+              border: '1.5px solid #fed7aa',
+              overflow: 'hidden'
+            }}
+          >
+            <div
+              style={{
+                padding: '18px 24px',
+                borderBottom: '1px solid #f1f5f9',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                backgroundColor: '#fff7ed'
+              }}
+            >
               <div>
                 <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.2rem', fontWeight: 800 }}>
                   Edit Member Details
@@ -858,7 +1186,7 @@ const AdminMembers = () => {
                   required
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -869,7 +1197,7 @@ const AdminMembers = () => {
                   required
                   value={editForm.email}
                   onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -880,7 +1208,7 @@ const AdminMembers = () => {
                     type="tel"
                     value={editForm.phone}
                     onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   />
                 </div>
 
@@ -890,7 +1218,7 @@ const AdminMembers = () => {
                     type="text"
                     value={editForm.residence}
                     onChange={(e) => setEditForm({ ...editForm, residence: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   />
                 </div>
               </div>
@@ -901,9 +1229,9 @@ const AdminMembers = () => {
                   <select
                     value={editForm.department}
                     onChange={(e) => setEditForm({ ...editForm, department: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', backgroundColor: '#fff', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   >
-                    {DEPARTMENTS.filter(d => d !== 'All Departments').map(d => (
+                    {DEPARTMENTS.filter((d) => d !== 'All Departments').map((d) => (
                       <option key={d} value={d}>{d}</option>
                     ))}
                   </select>
@@ -914,7 +1242,7 @@ const AdminMembers = () => {
                   <select
                     value={editForm.status}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', outline: 'none', backgroundColor: '#fff', boxSizing: 'border-box' }}
+                    style={inputStyle}
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -923,30 +1251,51 @@ const AdminMembers = () => {
               </div>
 
               {/* Password Privacy Notice & Optional Reset */}
-              <div style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '8px',
-                padding: '12px 14px',
-                marginTop: '4px'
-              }}>
+              <div
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '12px 14px',
+                  marginTop: '4px'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.82rem', fontWeight: 700, marginBottom: '6px' }}>
                   <EyeOff size={15} color="#E87D1E" />
                   <span>Password Security &amp; Privacy</span>
                 </div>
                 <p style={{ margin: '0 0 8px', fontSize: '0.78rem', color: '#64748b', lineHeight: 1.5 }}>
-                  Member passwords are cryptographically hashed with bcrypt and cannot be viewed by administrators. To reset their password, enter a new one below (leave blank to keep current):
+                  Member passwords are cryptographically hashed with bcrypt and cannot be viewed by administrators. To reset their password, enter a new one below:
                 </p>
-                <div style={{ position: 'relative' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '0 10px',
+                    height: '36px',
+                    borderRadius: '6px',
+                    border: '1.5px solid #cbd5e1',
+                    backgroundColor: '#ffffff'
+                  }}
+                >
+                  <Lock size={14} color="#94a3b8" style={{ flexShrink: 0 }} />
                   <input
                     type="password"
                     value={editForm.newPassword}
                     onChange={(e) => setEditForm({ ...editForm, newPassword: e.target.value })}
                     placeholder="New password (leave blank to keep current)"
                     autoComplete="new-password"
-                    style={{ width: '100%', padding: '8px 12px 8px 34px', borderRadius: '6px', border: '1.5px solid #cbd5e1', outline: 'none', fontSize: '0.84rem', boxSizing: 'border-box' }}
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      border: 'none',
+                      outline: 'none',
+                      background: 'transparent',
+                      fontSize: '0.84rem',
+                      color: '#1e293b'
+                    }}
                   />
-                  <Lock size={15} color="#94a3b8" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
                 </div>
               </div>
 
