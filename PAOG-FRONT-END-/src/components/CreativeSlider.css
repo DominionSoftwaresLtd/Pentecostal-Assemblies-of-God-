@@ -142,11 +142,10 @@
   );
 }
 
-/* Layer 2: Bishop Simba cutout sits cleanly above the white blend with subtle depth distinction */
+/* Layer 2: Bishop Simba cutout sits cleanly above the white blend */
 .hero-bishop-fg-layer {
   z-index: 2;
   pointer-events: none;
-  filter: drop-shadow(3px 2px 6px rgba(0, 0, 45, 0.14));
 }
 
 /* ── RIGHT COLUMN: Headquarters Showcase ── */
