@@ -93,11 +93,8 @@ const Login = () => {
         }
       } catch {
         if (
-          (trimmedEmail === 'info@pagngungo.co.ke' || trimmedEmail === 'admin@pagngungo.co.ke' ||
-           trimmedEmail === 'info@pagngungo.org' || trimmedEmail === 'admin@pagngungo.org' ||
-           trimmedEmail.endsWith('@pagngungo.co.ke') || trimmedEmail.endsWith('@pagngungo.org') ||
-           trimmedEmail.endsWith('@kingdomenlightenment.org')) &&
-          (trimmedPassword === 'PAGngungo@2026' || trimmedPassword === 'KEMTkemt')
+          trimmedEmail === 'admin@pagngungo.co.ke' &&
+          trimmedPassword === 'Admin.'
         ) {
           success = true;
           userData = { name: 'PAG Ngungo Administrator', email: trimmedEmail, role: 'Super Admin', isAdmin: true };

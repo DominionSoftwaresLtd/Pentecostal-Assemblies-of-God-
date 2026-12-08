@@ -36,8 +36,7 @@ const sanitize = (str) => {
 };
 
 // Admin Password Hash (bcrypt with 10 rounds)
-const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || bcrypt.hashSync('PAGngungo@2026', 10);
-const LEGACY_ADMIN_HASH = bcrypt.hashSync('KEMTkemt', 10);
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || bcrypt.hashSync('Admin.', 10);
 
 // Ensure directories exist
 const dataDir = path.join(__dirname, 'data');
@@ -384,15 +383,9 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   // 1. Check Admin Credentials
-  const isAdminEmail = cleanEmail === 'admin@pagngungo.org' || 
-                       cleanEmail === 'info@pagngungo.org' || 
-                       cleanEmail === 'office@pagngungo.org' ||
-                       cleanEmail.endsWith('@pagngungo.org') ||
-                       cleanEmail === 'info@kingdomenlightenment.org' || 
-                       cleanEmail.endsWith('@kingdomenlightenment.org');
+  const isAdminEmail = cleanEmail === 'admin@pagngungo.co.ke';
 
-  const matchesAdminPassword = bcrypt.compareSync(cleanPassword, ADMIN_PASSWORD_HASH) || 
-                               bcrypt.compareSync(cleanPassword, LEGACY_ADMIN_HASH);
+  const matchesAdminPassword = bcrypt.compareSync(cleanPassword, ADMIN_PASSWORD_HASH);
 
   if (isAdminEmail && matchesAdminPassword) {
     return res.json({
@@ -498,7 +491,7 @@ app.post('/api/members/signup', handleMemberSignup);
 app.get('/api/profile', (req, res) => {
   res.json({
     name: 'PAG Ngungo Administrator',
-    email: 'admin@pagngungo.org',
+    email: 'admin@pagngungo.co.ke',
     role: 'Super Admin',
     profileImageUrl: ''
   });
