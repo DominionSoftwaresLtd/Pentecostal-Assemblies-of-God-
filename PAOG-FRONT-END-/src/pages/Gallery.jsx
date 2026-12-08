@@ -57,7 +57,7 @@ const Gallery = () => {
           };
         });
         setDbAlbums(formatted);
-        localStorage.setItem('kemt_gallery_cache', JSON.stringify(formatted));
+        localStorage.setItem('pag_gallery_cache', JSON.stringify(formatted));
       }
     } catch (err) {
       console.error('Gallery albums fetch error:', err);
@@ -301,68 +301,69 @@ const Gallery = () => {
         <div className="container">
           {!selectedAlbum ? (
             <>
-              {/* Compact Header: Search & Branch Shortcuts */}
-              <div className="gallery-results-header-compact">
-                <div className="gallery-header-controls">
-                  <div className="gallery-search-bar">
-                    <i className="fas fa-search gallery-search-icon"></i>
-                    <input
-                      type="text"
-                      placeholder="Search by name or date..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="gallery-search-input"
-                    />
-                    {searchQuery && (
-                      <button className="gallery-search-clear" onClick={() => setSearchQuery('')}>
-                        <i className="fas fa-times"></i>
-                      </button>
+              {galleryAlbums.length > 0 && (
+                <div className="gallery-results-header-compact">
+                  <div className="gallery-header-controls">
+                    <div className="gallery-search-bar">
+                      <i className="fas fa-search gallery-search-icon"></i>
+                      <input
+                        type="text"
+                        placeholder="Search by name or date..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="gallery-search-input"
+                      />
+                      {searchQuery && (
+                        <button className="gallery-search-clear" onClick={() => setSearchQuery('')}>
+                          <i className="fas fa-times"></i>
+                        </button>
+                      )}
+                    </div>
+
+                    {!searchQuery && (
+                      <div className="gallery-branch-shortcuts-compact">
+                        <button
+                          onClick={() => scrollToSection('kemt-section')}
+                          className={`branch-shortcut-btn-compact ${activeShortcut === 'kemt-section' ? 'active-shortcut' : ''}`}
+                        >
+                          <i className="fas fa-church"></i> Ngungo Assembly
+                        </button>
+                        <button
+                          onClick={() => scrollToSection('kesip-section')}
+                          className={`branch-shortcut-btn-compact ${activeShortcut === 'kesip-section' ? 'active-shortcut' : ''}`}
+                        >
+                          <i className="fas fa-network-wired"></i> District Assemblies
+                        </button>
+                      </div>
                     )}
                   </div>
-
-                  {!searchQuery && (
-                    <div className="gallery-branch-shortcuts-compact">
-                      <button
-                        onClick={() => scrollToSection('kemt-section')}
-                        className={`branch-shortcut-btn-compact ${activeShortcut === 'kemt-section' ? 'active-shortcut' : ''}`}
-                      >
-                        <i className="fas fa-church"></i> Ngungo Assembly
-                      </button>
-                      <button
-                        onClick={() => scrollToSection('kesip-section')}
-                        className={`branch-shortcut-btn-compact ${activeShortcut === 'kesip-section' ? 'active-shortcut' : ''}`}
-                      >
-                        <i className="fas fa-network-wired"></i> District Assemblies
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Responsive Uniform Image Grid with Ngungo HQ vs District Circuit Branching */}
-              {!searchQuery ? (
-                <div className="gallery-branches-container">
-                  <div className="gallery-branch-section" id="kemt-section">
-                    <h3 className="gallery-branch-title">Pentecostal Assemblies of God - Ngungo Assembly (HQ)</h3>
-                    <div className="gallery-grid-uniform">
-                      {filteredAlbums.filter(a => a.branch ? a.branch !== 'KESIP' : a.category !== 'Youth & Schools').map(renderAlbumCard)}
-                    </div>
-                  </div>
-
-                  <div className="gallery-branch-section" id="kesip-section">
-                    <h3 className="gallery-branch-title">Mbeere District &amp; Kyuso Circuit Assemblies</h3>
-                    <div className="gallery-grid-uniform">
-                      {filteredAlbums.filter(a => a.branch ? a.branch === 'KESIP' : a.category === 'Youth & Schools').map(renderAlbumCard)}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="gallery-grid-uniform">
-                  {filteredAlbums.map(renderAlbumCard)}
                 </div>
               )}
 
-              {filteredAlbums.length === 0 && (
+              {/* Responsive Uniform Image Grid with Ngungo HQ vs District Circuit Branching */}
+              {filteredAlbums.length > 0 ? (
+                !searchQuery ? (
+                  <div className="gallery-branches-container">
+                    <div className="gallery-branch-section" id="kemt-section">
+                      <h3 className="gallery-branch-title">Pentecostal Assemblies of God - Ngungo Assembly (HQ)</h3>
+                      <div className="gallery-grid-uniform">
+                        {filteredAlbums.filter(a => a.branch ? a.branch !== 'KESIP' : a.category !== 'Youth & Schools').map(renderAlbumCard)}
+                      </div>
+                    </div>
+
+                    <div className="gallery-branch-section" id="kesip-section">
+                      <h3 className="gallery-branch-title">Mbeere District &amp; Kyuso Circuit Assemblies</h3>
+                      <div className="gallery-grid-uniform">
+                        {filteredAlbums.filter(a => a.branch ? a.branch === 'KESIP' : a.category === 'Youth & Schools').map(renderAlbumCard)}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="gallery-grid-uniform">
+                    {filteredAlbums.map(renderAlbumCard)}
+                  </div>
+                )
+              ) : (
                 <div className="gallery-empty-state" style={{ padding: '60px 20px', textAlign: 'center' }}>
                   <div style={{
                     width: '80px',
@@ -380,18 +381,33 @@ const Gallery = () => {
                     <i className="fas fa-camera"></i>
                   </div>
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', marginBottom: '10px' }}>
-                    Media Gallery Under Curation
+                    {searchQuery ? 'No Matching Albums Found' : 'Gallery Is Currently Empty'}
                   </h3>
                   <p style={{ maxWidth: '520px', margin: '0 auto 24px', color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                    Official high-resolution photography and service highlights from Pentecostal Assemblies of God - Ngungo Assembly and Mbeere District gatherings are currently being compiled by the Media Team. Albums will be published here directly from church administration.
+                    {searchQuery
+                      ? `No gallery albums matched "${searchQuery}". Try another keyword or clear your search.`
+                      : 'No photo albums have been published yet. Authentic church service highlights and event albums from Ngungo Assembly and Mbeere District will appear here once uploaded.'}
                   </p>
                   <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <Link to="/programs" className="btn btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
-                      View Weekly Services
-                    </Link>
-                    <Link to="/assemblies" className="btn btn-secondary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
-                      Explore District Assemblies
-                    </Link>
+                    {searchQuery ? (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        className="btn btn-primary"
+                        style={{ padding: '10px 22px', fontSize: '0.9rem' }}
+                      >
+                        Clear Search
+                      </button>
+                    ) : (
+                      <>
+                        <Link to="/programs" className="btn btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
+                          View Weekly Services
+                        </Link>
+                        <Link to="/assemblies" className="btn btn-secondary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
+                          Explore District Assemblies
+                        </Link>
+                      </>
+                    )}
                   </div>
                 </div>
               )}
