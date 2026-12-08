@@ -2,11 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
-import {
-  Church,
-  User,
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const STATIC_ASSEMBLIES = [
   // Mbeere District Assemblies
@@ -231,54 +227,32 @@ const Assemblies = () => {
   const mbeereAssemblies = assemblies.filter((item) => !isKyusoAssembly(item));
   const kyusoAssemblies = assemblies.filter(isKyusoAssembly);
 
-  const renderAssemblyCard = (asm, idx) => {
+  const cleanLabel = (text = '') =>
+    text
+      .replace(/\s*\(Assembly Name Placeholder\)/gi, '')
+      .replace(/\s*\(Assembly Placeholder\)/gi, '')
+      .replace(/\s*\(Placeholder\)/gi, '')
+      .replace(/\s*\(To Be Updated\)/gi, '')
+      .trim();
+
+  const formatLeader = (leader = '') => {
+    const cleaned = cleanLabel(leader)
+      .replace(/\s*&\s*Ngungo Ministerial Council/gi, '')
+      .replace(/\s*\(District Secretary\)/gi, '')
+      .replace(/^Rev\. Clement Simba\s*\(Bishop & District Overseer\)$/gi, 'Bishop Rev. Clement Simba');
+    return cleaned || leader;
+  };
+
+  const renderAssemblyRow = (asm, idx) => {
     const isHq = asm.isHeadquarter;
+    const displayName = cleanLabel(asm.shortName || asm.name);
     return (
-      <div
-        key={asm._id || idx}
-        className={`asm-card ${isHq ? 'asm-card-hq' : ''}`}
-      >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b' }}>
-              <Church size={14} color={isHq ? '#000055' : '#64748b'} />
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                {asm.county}
-              </span>
-            </div>
-            {isHq && (
-              <span style={{
-                background: '#000055',
-                color: '#ffffff',
-                fontSize: '0.64rem',
-                fontWeight: 800,
-                padding: '2px 8px',
-                borderRadius: '999px',
-                flexShrink: 0
-              }}>
-                HQ
-              </span>
-            )}
-          </div>
-
-          <h3 style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.3 }}>
-            {asm.shortName || asm.name}
-          </h3>
+      <div key={asm._id || idx} className="asm-row-item">
+        <div className="asm-row-name">
+          {displayName}
+          {isHq && <span className="asm-row-hq-tag">(District HQ)</span>}
         </div>
-
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '0.83rem',
-          color: '#475569',
-          fontWeight: 600,
-          paddingTop: '10px',
-          borderTop: '1px solid #f1f5f9'
-        }}>
-          <User size={14} color="#E87D1E" style={{ flexShrink: 0 }} />
-          <span>{asm.leader}</span>
-        </div>
+        <div className="asm-row-leader">{formatLeader(asm.leader)}</div>
       </div>
     );
   };
@@ -294,115 +268,59 @@ const Assemblies = () => {
               Mbeere District &amp; Assemblies
             </h1>
             <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1rem', lineHeight: 1.65, margin: '0 auto', maxWidth: '660px' }}>
-              Ngungo Assembly serves as District Headquarters, uniting 8 Mbeere District assemblies and the Kyuso extension circuit in Kitui County.
+              Ngungo Assembly serves as District Headquarters, uniting Mbeere District churches and the Kyuso circuit in Kitui County.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Unified District HQ Overview Bar */}
-      <section className="asm-overview-section">
+      {/* Natural Editorial Overview Band */}
+      <section className="asm-intro-band">
         <div className="container">
-          <div className="asm-overview-bar">
-            <div className="asm-overview-hq">
-              <img
-                src={logoImg}
-                alt="PAG Ngungo Assembly"
-                className="asm-overview-logo"
-              />
+          <div className="asm-intro-inner">
+            <div className="asm-intro-left">
+              <img src={logoImg} alt="PAG Ngungo Assembly" className="asm-intro-logo" />
               <div>
-                <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#E87D1E', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '2px' }}>
-                  Mbeere District Headquarters
-                </div>
-                <h2 style={{ fontSize: '1.22rem', color: '#0f172a', margin: '0 0 3px', fontWeight: 800, fontFamily: 'Poppins, sans-serif', lineHeight: 1.25 }}>
-                  PAG Ngungo Assembly
+                <h2 style={{ fontSize: '1.25rem', color: '#0f172a', margin: '0 0 4px', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>
+                  PAG Ngungo Assembly &mdash; District Headquarters
                 </h2>
-                <p style={{ color: '#64748b', fontSize: '0.86rem', margin: 0, lineHeight: 1.45 }}>
-                  District seat uniting Mbeere District &amp; Kyuso Circuit.
+                <p style={{ color: '#475569', fontSize: '0.92rem', margin: 0, lineHeight: 1.5 }}>
+                  Mother church and administrative seat for Mbeere District and Kyuso Extension Circuit.
                 </p>
               </div>
             </div>
 
-            <div className="asm-overview-actions">
-              <div className="asm-bishop-chip">
-                <img
-                  src={bishopPhoto}
-                  alt="Bishop Rev. Clement Simba"
-                  className="asm-bishop-avatar"
-                />
+            <div className="asm-intro-right">
+              <div className="asm-bishop-inline">
+                <img src={bishopPhoto} alt="Bishop Rev. Clement Simba" className="asm-bishop-thumb" />
                 <div>
-                  <div style={{ fontSize: '0.64rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#E87D1E', fontWeight: 800 }}>
-                    Presiding Bishop
-                  </div>
-                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
-                    Rev. Clement Simba
-                  </div>
+                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>Presiding Bishop</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a' }}>Rev. Clement Simba</div>
                 </div>
               </div>
-
-              <Link
-                to="/leadership"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '9px 18px',
-                  borderRadius: '999px',
-                  background: '#000055',
-                  color: '#ffffff',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                District Leadership <ArrowRight size={14} />
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Assemblies Filter & Symmetrical Directory */}
-      <section className="section" style={{ padding: '44px 0 64px', background: '#ffffff' }}>
+      {/* Clean Church Directory Listing */}
+      <section className="asm-directory-section">
         <div className="container">
-          <div className="section-header" style={{ marginBottom: '32px', textAlign: 'center' }}>
-            <h2 className="section-title" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
-              Constituent Assemblies &amp; Circuits
+          <div className="asm-filter-bar">
+            <h2 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: '1.45rem', color: '#0f172a', margin: 0 }}>
+              District Directory
             </h2>
 
-            {/* Soft Rounded Filter Pills */}
-            <div style={{
-              display: 'inline-flex',
-              padding: '4px',
-              borderRadius: '999px',
-              background: '#f1f5f9',
-              marginTop: '12px',
-              gap: '4px',
-              flexWrap: 'wrap',
-              justifyContent: 'center'
-            }}>
+            <div className="asm-filter-tabs">
               {[
-                { id: 'all', label: `All (${assemblies.length})` },
-                { id: 'mbeere', label: `Mbeere District (${mbeereAssemblies.length})` },
-                { id: 'kyuso', label: `Kyuso Circuit (${kyusoAssemblies.length})` }
+                { id: 'all', label: 'All Assemblies' },
+                { id: 'mbeere', label: 'Mbeere District' },
+                { id: 'kyuso', label: 'Kyuso Circuit' }
               ].map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  style={{
-                    border: 'none',
-                    padding: '8px 18px',
-                    borderRadius: '999px',
-                    fontWeight: 700,
-                    fontSize: '0.84rem',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                    transition: 'all 0.2s ease',
-                    background: activeTab === tab.id ? '#000055' : 'transparent',
-                    color: activeTab === tab.id ? '#ffffff' : '#475569',
-                    boxShadow: activeTab === tab.id ? '0 2px 8px rgba(0, 0, 85, 0.2)' : 'none'
-                  }}
+                  className={`asm-filter-tab ${activeTab === tab.id ? 'active' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -410,59 +328,62 @@ const Assemblies = () => {
             </div>
           </div>
 
-          {/* Mbeere District — Symmetrical 4x2 Grid */}
           {(activeTab === 'all' || activeTab === 'mbeere') && (
-            <div className="asm-group-block">
-              <div className="asm-group-header">
-                <h3 className="asm-group-title">Mbeere District &mdash; Embu County</h3>
-                <span className="asm-group-count">{mbeereAssemblies.length} Assemblies</span>
-              </div>
-              <div className="asm-grid-mbeere">
-                {mbeereAssemblies.map(renderAssemblyCard)}
+            <div className="asm-region-group">
+              <h3 className="asm-region-heading">
+                Mbeere District <span>&mdash; Embu County</span>
+              </h3>
+              <div className="asm-list-grid">
+                {mbeereAssemblies.map(renderAssemblyRow)}
               </div>
             </div>
           )}
 
-          {/* Kyuso Circuit — Symmetrical 3-Column Row */}
           {(activeTab === 'all' || activeTab === 'kyuso') && (
-            <div className="asm-group-block">
-              <div className="asm-group-header">
-                <h3 className="asm-group-title">Kyuso Extension Circuit &mdash; Kitui County</h3>
-                <span className="asm-group-count">{kyusoAssemblies.length} Assemblies</span>
-              </div>
-              <div className="asm-grid-kyuso">
-                {kyusoAssemblies.map(renderAssemblyCard)}
+            <div className="asm-region-group">
+              <h3 className="asm-region-heading">
+                Kyuso Extension Circuit <span>&mdash; Kitui County</span>
+              </h3>
+              <div className="asm-list-grid">
+                {kyusoAssemblies.map(renderAssemblyRow)}
               </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* Symmetrical District Executive Band */}
-      <section style={{ background: '#000044', color: '#ffffff', padding: '44px 0' }}>
+      {/* Light, Natural District Executive Band — Separated Clearly from Footer */}
+      <section className="asm-exec-section">
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 24px' }}>
-            <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.1em' }}>
-              Mbeere District Governance
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.4rem, 2.8vw, 1.85rem)', fontWeight: 800, margin: '6px 0 0', color: '#ffffff', fontFamily: 'Poppins, sans-serif' }}>
-              District Executive Committee
-            </h2>
+          <div className="asm-exec-header">
+            <div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#E87D1E', marginBottom: '4px' }}>
+                Governance
+              </div>
+              <h2 style={{ fontSize: '1.45rem', fontWeight: 800, margin: 0, color: '#0f172a', fontFamily: 'Poppins, sans-serif' }}>
+                District Executive Committee
+              </h2>
+            </div>
+
+            <Link
+              to="/leadership"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                color: '#000055',
+                fontWeight: 700,
+                fontSize: '0.9rem',
+                textDecoration: 'none'
+              }}
+            >
+              View All District Leaders <ArrowRight size={15} />
+            </Link>
           </div>
 
-          {/* Presiding Bishop Lead Card */}
-          <div className="asm-exec-lead">
-            <div style={{ color: '#E87D1E', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.06em' }}>
-              Presiding Bishop &amp; District Overseer
-            </div>
-            <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.05rem' }}>
-              Rev. Clement Simba
-            </div>
-          </div>
-
-          {/* Symmetrical 3x2 Executive Officials Grid */}
-          <div className="asm-exec-grid">
+          <div className="asm-exec-list">
             {[
+              { role: 'Bishop & Overseer', name: 'Rev. Clement Simba' },
               { role: 'District Secretary', name: 'Rev. John Ngochi' },
               { role: 'District Treasurer', name: 'Rev. Shem Mugo' },
               { role: 'District Layman', name: 'John Matu' },
@@ -470,40 +391,11 @@ const Assemblies = () => {
               { role: 'HQ Deacon', name: 'David Robert' },
               { role: 'HQ Treasurer', name: 'Michael Robert' },
             ].map((leader, li) => (
-              <div key={li} style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                borderRadius: '12px',
-                padding: '14px 16px',
-                textAlign: 'center'
-              }}>
-                <div style={{ color: 'rgba(255, 255, 255, 0.68)', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.05em' }}>
-                  {leader.role}
-                </div>
-                <div style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.96rem' }}>
-                  {leader.name}
-                </div>
+              <div key={li} className="asm-exec-entry">
+                <div className="asm-exec-role">{leader.role}</div>
+                <div className="asm-exec-name">{leader.name}</div>
               </div>
             ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '26px' }}>
-            <Link
-              to="/leadership"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '10px 24px',
-                borderRadius: '999px',
-                background: '#ffffff',
-                color: '#000044',
-                fontWeight: 800,
-                fontSize: '0.88rem',
-                textDecoration: 'none'
-              }}
-            >
-              View Full Leadership Council <ArrowRight size={15} />
-            </Link>
           </div>
         </div>
       </section>

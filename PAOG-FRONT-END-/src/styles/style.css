@@ -11768,190 +11768,225 @@ p {
 }
 
 /* ========================================================
-   Assemblies Page — Structured & Balanced Layout
+   Assemblies Page — Clean Natural Editorial Directory
    ======================================================== */
-.asm-overview-section {
-    background: #f8fafc;
-    padding: 28px 0;
+.asm-intro-band {
+    background: #ffffff;
+    padding: 36px 0 28px;
     border-bottom: 1px solid #e2e8f0;
 }
 
-.asm-overview-bar {
+.asm-intro-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 18px 24px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
-.asm-overview-hq {
+.asm-intro-left {
     display: flex;
     align-items: center;
-    gap: 14px;
-    flex: 1 1 360px;
+    gap: 16px;
+    flex: 1 1 420px;
 }
 
-.asm-overview-logo {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
+.asm-intro-logo {
+    width: 54px;
+    height: 54px;
     object-fit: contain;
-    background: #f8fafc;
-    padding: 4px;
-    border: 1px solid #e2e8f0;
     flex-shrink: 0;
 }
 
-.asm-overview-actions {
+.asm-intro-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     flex-wrap: wrap;
-    padding-left: 20px;
-    border-left: 1px solid #e2e8f0;
 }
 
-.asm-bishop-chip {
-    display: inline-flex;
+.asm-bishop-inline {
+    display: flex;
     align-items: center;
     gap: 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 6px 14px 6px 6px;
-    border-radius: 999px;
 }
 
-.asm-bishop-avatar {
-    width: 36px;
-    height: 36px;
+.asm-bishop-thumb {
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
     object-position: top;
+    flex-shrink: 0;
 }
 
-.asm-group-block + .asm-group-block {
-    margin-top: 38px;
+.asm-directory-section {
+    background: #ffffff;
+    padding: 44px 0 56px;
 }
 
-.asm-group-header {
+.asm-filter-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 12px;
-    margin-bottom: 18px;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
     border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
 }
 
-.asm-group-title {
+.asm-filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.asm-filter-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 2px 10px;
+    margin-bottom: -13px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.asm-filter-tab:hover {
+    color: #0f172a;
+}
+
+.asm-filter-tab.active {
+    color: #000055;
+    font-weight: 700;
+    border-bottom-color: #000055;
+}
+
+.asm-region-group + .asm-region-group {
+    margin-top: 42px;
+}
+
+.asm-region-heading {
     font-family: var(--font-heading);
     font-size: 1.15rem;
     font-weight: 800;
     color: #0f172a;
-    margin: 0;
+    margin: 0 0 14px;
 }
 
-.asm-group-count {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #000055;
-    background: #eef2ff;
-    padding: 4px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
+.asm-region-heading span {
+    font-weight: 500;
+    color: #64748b;
+    font-size: 0.95rem;
 }
 
-.asm-grid-mbeere {
+.asm-list-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+    border-top: 1px solid #e2e8f0;
 }
 
-.asm-grid-kyuso {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.asm-card {
-    background: #ffffff;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    border-top: 3px solid #cbd5e1;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-    padding: 16px 18px;
+.asm-row-item {
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    min-height: 118px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    padding: 15px 4px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-.asm-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-    border-top-color: #E87D1E;
+.asm-row-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f172a;
 }
 
-.asm-card-hq {
-    background: #f8faff;
-    border-color: rgba(0, 0, 85, 0.2);
-    border-top: 3px solid #000055;
+.asm-row-hq-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #000055;
+    margin-left: 6px;
 }
 
-.asm-card-hq:hover {
-    border-top-color: #000055;
+.asm-row-leader {
+    font-size: 0.88rem;
+    color: #475569;
+    font-weight: 500;
+    text-align: right;
+    flex-shrink: 0;
 }
 
-.asm-exec-lead {
-    max-width: 340px;
-    margin: 0 auto 14px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 14px;
-    padding: 14px 18px;
-    text-align: center;
+/* Light, Calm Governance Section — Clearly Separated from Dark Footer */
+.asm-exec-section {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 48px 0 54px;
+    color: #0f172a;
 }
 
-.asm-exec-grid {
+.asm-exec-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.asm-exec-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 920px;
-    margin: 0 auto;
+    gap: 14px 28px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 18px;
 }
 
-@media (max-width: 1024px) {
-    .asm-grid-mbeere {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .asm-overview-actions {
-        padding-left: 0;
-        border-left: none;
-    }
+.asm-exec-entry {
+    padding: 6px 0;
 }
 
-@media (max-width: 720px) {
-    .asm-grid-kyuso,
-    .asm-exec-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.asm-exec-role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.asm-exec-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+@media (max-width: 820px) {
+    .asm-list-grid {
+        grid-template-columns: 1fr;
     }
 
-    .asm-overview-bar {
-        padding: 16px;
+    .asm-exec-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 540px) {
-    .asm-grid-mbeere,
-    .asm-grid-kyuso,
-    .asm-exec-grid {
+    .asm-row-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .asm-row-leader {
+        text-align: left;
+    }
+
+    .asm-exec-list {
         grid-template-columns: 1fr;
     }
 }
