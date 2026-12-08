@@ -18,7 +18,7 @@ const Gallery = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [dbAlbums, setDbAlbums] = useState([]);
 
-  // Quietly check for any dynamic admin-uploaded albums
+  // Fetch admin-published photo albums (Google Photos / Drive links)
   useEffect(() => {
     const fetchDbAlbums = async () => {
       try {
@@ -30,65 +30,46 @@ const Gallery = () => {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           setDbAlbums(
-            data.map((item) => {
-              const resolvedCover = resolveImageUrl(item.coverImage);
-              return {
-                id: item._id,
-                title: item.title,
-                date: item.date,
-                category: item.category || 'Church Gallery',
-                shortCaption: item.shortCaption || '',
-                coverImage: resolvedCover,
-                photosLink: item.photosLink,
-                photos: item.photos && item.photos.length > 0 ? item.photos.map(resolveImageUrl) : [resolvedCover],
-              };
-            })
+            data.map((item) => ({
+              id: item._id,
+              title: item.title,
+              date: item.date || '',
+              category: item.category || 'Album',
+              coverImage: resolveImageUrl(item.coverImage) || churchGalleryPhotos[0]?.src || galleryBannerPhoto,
+              photosLink: item.photosLink || ''
+            }))
           );
         }
       } catch {
-        // Static asset gallery renders cleanly if /api/gallery is absent
+        // Static photo wall remains available
       }
     };
     fetchDbAlbums();
   }, []);
 
-  // Merge local asset photos with any admin-uploaded photos for unified browsing
-  const allPhotos = useMemo(() => {
-    const dynamicPhotos = dbAlbums.flatMap((album) =>
-      album.photos.map((src, idx) => ({
-        id: `${album.id}-${idx}`,
-        src,
-        alt: `${album.title} — photo ${idx + 1}`,
-        title: album.title,
-        category: album.category,
-        description: album.shortCaption,
-      }))
-    );
-
-    const staticPhotos = churchGalleryPhotos.map((photo, idx) => ({
-      id: photo.id,
-      src: photo.src,
-      alt: photo.alt,
-      title: `PAG Ngungo Assembly — Moment ${idx + 1}`,
-      category: 'Ngungo Assembly',
-      description: photo.alt,
-    }));
-
-    return [...dynamicPhotos, ...staticPhotos];
-  }, [dbAlbums]);
+  const staticPhotos = useMemo(
+    () =>
+      churchGalleryPhotos.map((photo, idx) => ({
+        id: photo.id,
+        src: photo.src,
+        alt: photo.alt,
+        title: `PAG Ngungo Assembly — Photo ${idx + 1}`
+      })),
+    []
+  );
 
   const photoIndexFromUrl = searchParams.get('photo');
 
   const lightboxState = useMemo(() => {
     if (photoIndexFromUrl === null) return null;
     const idx = parseInt(photoIndexFromUrl, 10);
-    if (isNaN(idx) || idx < 0 || idx >= allPhotos.length) return null;
+    if (isNaN(idx) || idx < 0 || idx >= staticPhotos.length) return null;
     return {
-      item: allPhotos[idx],
+      item: staticPhotos[idx],
       index: idx,
-      total: allPhotos.length,
+      total: staticPhotos.length
     };
-  }, [photoIndexFromUrl, allPhotos]);
+  }, [photoIndexFromUrl, staticPhotos]);
 
   const openPhoto = (index) => {
     setSearchParams({ photo: index });
@@ -104,15 +85,15 @@ const Gallery = () => {
 
   const nextPhoto = useCallback(() => {
     if (!lightboxState) return;
-    const nextIdx = (lightboxState.index + 1) % allPhotos.length;
+    const nextIdx = (lightboxState.index + 1) % staticPhotos.length;
     setSearchParams({ photo: nextIdx }, { replace: true });
-  }, [lightboxState, allPhotos.length, setSearchParams]);
+  }, [lightboxState, staticPhotos.length, setSearchParams]);
 
   const prevPhoto = useCallback(() => {
     if (!lightboxState) return;
-    const prevIdx = (lightboxState.index - 1 + allPhotos.length) % allPhotos.length;
+    const prevIdx = (lightboxState.index - 1 + staticPhotos.length) % staticPhotos.length;
     setSearchParams({ photo: prevIdx }, { replace: true });
-  }, [lightboxState, allPhotos.length, setSearchParams]);
+  }, [lightboxState, staticPhotos.length, setSearchParams]);
 
   useEffect(() => {
     if (!lightboxState) {
@@ -139,16 +120,67 @@ const Gallery = () => {
       {/* Compact Page Banner */}
       <PageBanner
         title="Photo Gallery"
-        subtitle="Moments of worship, fellowship, and ministry across PAG Ngungo Assembly and Mbeere District."
+        subtitle="Worship, fellowship, and ministry at PAG Ngungo Assembly."
         image={galleryBannerPhoto}
         position="center 45%"
       />
 
+      {/* Clickable Photo Album Cards (Google Photos / External Albums) */}
+      {dbAlbums.length > 0 && (
+        <section style={{ padding: '36px 0 12px', background: '#ffffff' }}>
+          <div className="container">
+            <h2 style={{ margin: '0 0 18px', fontSize: '1.3rem', fontWeight: 700, color: '#0f172a' }}>
+              Photo Albums
+            </h2>
+
+            <div className="gallery-albums-grid">
+              {dbAlbums.map((album) => (
+                <a
+                  key={album.id}
+                  href={album.photosLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gallery-album-card"
+                >
+                  <div className="gallery-album-card__thumb">
+                    <img
+                      src={album.coverImage}
+                      alt={album.title}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = galleryBannerPhoto;
+                      }}
+                    />
+                    <span className="gallery-album-card__badge">{album.category}</span>
+                    <span className="gallery-album-card__ext" aria-hidden="true">
+                      <i className="fas fa-external-link-alt"></i>
+                    </span>
+                  </div>
+
+                  <div className="gallery-album-card__body">
+                    <h3 className="gallery-album-card__title">{album.title}</h3>
+                    {album.date && <p className="gallery-album-card__date">{album.date}</p>}
+                    <span className="gallery-album-card__cta">
+                      View Photos <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Balanced Masonry Photo Wall */}
-      <section className="gallery-grid-section" style={{ padding: '36px 0 64px', background: '#ffffff' }}>
+      <section className="gallery-grid-section" style={{ padding: '32px 0 64px', background: '#ffffff' }}>
         <div className="container">
+          {dbAlbums.length > 0 && (
+            <h2 style={{ margin: '0 0 18px', fontSize: '1.3rem', fontWeight: 700, color: '#0f172a' }}>
+              Assembly Highlights
+            </h2>
+          )}
           <div className="gallery-masonry">
-            {allPhotos.map((photo, index) => (
+            {staticPhotos.map((photo, index) => (
               <div
                 key={photo.id}
                 className="gallery-masonry-item"

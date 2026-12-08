@@ -55,6 +55,7 @@ const attendanceRecordsFilePath = path.join(dataDir, 'attendance_records.json');
 const leadershipFilePath = path.join(dataDir, 'leadership.json');
 const donationsFilePath = path.join(dataDir, 'donations.json');
 const assembliesFilePath = path.join(dataDir, 'assemblies.json');
+const galleryFilePath = path.join(dataDir, 'gallery.json');
 
 // --- SANITIZE MEMBER (Never expose password hash) ---
 const sanitizeMember = (member) => {
@@ -531,11 +532,11 @@ app.get('/api/admin/stats', (req, res) => {
 
 // --- CONTACT FORM ROUTE (Saves to DB and forwards to Team Email) ---
 app.post('/api/contact', async (req, res) => {
-  const { 
-    name, 
-    email, 
-    subject, 
-    message, 
+  const {
+    name,
+    email,
+    subject,
+    message,
     category = 'General Inquiry',
     phone = '',
     residence = '',
@@ -578,7 +579,7 @@ app.post('/api/contact', async (req, res) => {
   // 2. Dispatch email to team
   try {
     const transporter = createTransporter();
-    
+
     if (transporter) {
       await transporter.sendMail({
         from: `"${name}" <${process.env.SMTP_FROM || process.env.SMTP_USER || email}>`,
@@ -900,8 +901,8 @@ function autoArrangeGroups(members) {
   const MAX = 5;
   const shuffled = [...members].sort(() => Math.random() - 0.5);
   const leaders = shuffled.filter(m => LEADERSHIP_EMAILS.includes(m.email));
-  const others  = shuffled.filter(m => !LEADERSHIP_EMAILS.includes(m.email));
-  const total   = shuffled.length;
+  const others = shuffled.filter(m => !LEADERSHIP_EMAILS.includes(m.email));
+  const total = shuffled.length;
   const numGroups = Math.max(1, Math.ceil(total / MAX));
   const groups = Array.from({ length: numGroups }, (_, i) => ({
     id: `bg-${Date.now()}-${i}`,
@@ -1053,7 +1054,7 @@ app.get('/api/members', (req, res) => {
 
   if (search) {
     const q = search.toLowerCase();
-    members = members.filter(m => 
+    members = members.filter(m =>
       (m.name || '').toLowerCase().includes(q) ||
       (m.email || '').toLowerCase().includes(q) ||
       (m.phone || '').toLowerCase().includes(q) ||
@@ -1557,8 +1558,8 @@ app.post('/api/attendance/check-in/auth', (req, res) => {
   }
 
   const sessions = getAttendanceSessions();
-  const session = session_id 
-    ? sessions.find(s => s._id === session_id) 
+  const session = session_id
+    ? sessions.find(s => s._id === session_id)
     : sessions.find(s => s.is_open === true);
 
   if (!session) {
@@ -1591,10 +1592,10 @@ app.post('/api/attendance/check-in/auth', (req, res) => {
   const records = getAttendanceRecords();
   const alreadyCheckedIn = records.some(r => r.session_id === session._id && r.member_id === member._id);
   if (alreadyCheckedIn) {
-    return res.status(400).json({ 
-      success: false, 
-      alreadyCheckedIn: true, 
-      message: 'You have already checked in to this service today.' 
+    return res.status(400).json({
+      success: false,
+      alreadyCheckedIn: true,
+      message: 'You have already checked in to this service today.'
     });
   }
 
@@ -1623,28 +1624,28 @@ app.post('/api/attendance/check-in/guest', (req, res) => {
   const { identifier, session_id, access_code } = req.body;
 
   if (!identifier || !String(identifier).trim()) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'Please enter your registered phone number, email, or member ID.' 
+    return res.status(400).json({
+      success: false,
+      message: 'Please enter your registered phone number, email, or member ID.'
     });
   }
 
   const sessions = getAttendanceSessions();
-  const session = session_id 
-    ? sessions.find(s => s._id === session_id) 
+  const session = session_id
+    ? sessions.find(s => s._id === session_id)
     : sessions.find(s => s.is_open === true);
 
   if (!session) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'No service is currently open for attendance check-in.' 
+    return res.status(400).json({
+      success: false,
+      message: 'No service is currently open for attendance check-in.'
     });
   }
 
   if (!session.is_open) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'This attendance session is currently closed.' 
+    return res.status(400).json({
+      success: false,
+      message: 'This attendance session is currently closed.'
     });
   }
 
@@ -1652,9 +1653,9 @@ app.post('/api/attendance/check-in/guest', (req, res) => {
   if (session.access_code && session.access_code.trim()) {
     const providedPin = access_code ? String(access_code).trim() : '';
     if (providedPin !== session.access_code.trim()) {
-      return res.status(400).json({ 
-        success: false, 
-        message: 'Invalid venue access PIN. Please check the 4-digit code.' 
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid venue access PIN. Please check the 4-digit code.'
       });
     }
   }
@@ -2509,7 +2510,7 @@ app.put('/api/leadership/:id', leadershipUpload.single('image'), (req, res) => {
   if (req.file && existing.image && existing.image.startsWith('uploads/')) {
     const oldPath = path.join(__dirname, existing.image);
     if (fs.existsSync(oldPath)) {
-      try { fs.unlinkSync(oldPath); } catch {}
+      try { fs.unlinkSync(oldPath); } catch { }
     }
   }
 
@@ -2532,7 +2533,7 @@ app.delete('/api/leadership/:id', (req, res) => {
   if (leader.image && leader.image.startsWith('uploads/')) {
     const imgPath = path.join(__dirname, leader.image);
     if (fs.existsSync(imgPath)) {
-      try { fs.unlinkSync(imgPath); } catch {}
+      try { fs.unlinkSync(imgPath); } catch { }
     }
   }
 
@@ -2579,7 +2580,7 @@ app.get('/api/giving/my-history', (req, res) => {
 
   let matched = [];
   if (member_id || email) {
-    matched = donations.filter(d => 
+    matched = donations.filter(d =>
       (member_id && String(d.member_id) === String(member_id)) ||
       (email && d.email && d.email.toLowerCase() === String(email).toLowerCase())
     );
@@ -2633,6 +2634,158 @@ app.post('/api/giving', (req, res) => {
   saveDonations(donations);
 
   res.status(201).json({ success: true, message: 'Thank you for your generous giving!', donation: newDonation });
+});
+
+// --- GALLERY ALBUMS HELPERS & ROUTES ---
+const getGallery = () => {
+  if (!fs.existsSync(galleryFilePath)) {
+    return [];
+  }
+  try {
+    const raw = fs.readFileSync(galleryFilePath, 'utf-8');
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error('Error reading gallery:', err);
+    return [];
+  }
+};
+
+const saveGallery = (albums) => {
+  fs.writeFileSync(galleryFilePath, JSON.stringify(albums, null, 2));
+};
+
+const galleryUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, uploadsDir),
+    filename: (req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+      cb(null, `gallery-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    }
+  }),
+  fileFilter: newsImageFilter,
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
+
+const removeLocalGalleryFile = (coverPath) => {
+  if (!coverPath || typeof coverPath !== 'string' || !coverPath.startsWith('/uploads/')) return;
+  const fullPath = path.join(__dirname, coverPath.replace(/^\//, ''));
+  if (fs.existsSync(fullPath)) {
+    try { fs.unlinkSync(fullPath); } catch {}
+  }
+};
+
+const normalizeExternalUrl = (rawUrl) => {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+};
+
+// GET /api/gallery - List all published gallery albums
+app.get('/api/gallery', (req, res) => {
+  res.json(getGallery());
+});
+
+// POST /api/gallery - Publish a new Google Photos / gallery album
+app.post('/api/gallery', galleryUpload.single('thumbnail'), (req, res) => {
+  const { title, date, category, photosLink, shortCaption, coverImageUrl } = req.body;
+  const cleanTitle = (title || '').trim();
+  const cleanLink = normalizeExternalUrl(photosLink);
+
+  if (!cleanTitle) {
+    if (req.file) fs.unlinkSync(path.join(uploadsDir, req.file.filename));
+    return res.status(400).json({ success: false, message: 'Album title is required.' });
+  }
+  if (!cleanLink) {
+    if (req.file) fs.unlinkSync(path.join(uploadsDir, req.file.filename));
+    return res.status(400).json({ success: false, message: 'Google Photos link is required.' });
+  }
+
+  const coverImage = req.file
+    ? `/uploads/${req.file.filename}`
+    : (coverImageUrl || '').trim();
+
+  const albums = getGallery();
+  const newAlbum = {
+    _id: 'gal-' + Date.now(),
+    title: sanitize(cleanTitle),
+    date: date ? sanitize(date.trim()) : '',
+    category: category ? sanitize(category.trim()) : 'Sunday Worship',
+    photosLink: cleanLink,
+    shortCaption: shortCaption ? sanitize(shortCaption.trim()) : '',
+    coverImage,
+    createdAt: new Date().toISOString()
+  };
+
+  albums.unshift(newAlbum);
+  saveGallery(albums);
+
+  res.status(201).json({ success: true, album: newAlbum });
+});
+
+// PUT /api/gallery/:id - Update an existing gallery album
+app.put('/api/gallery/:id', galleryUpload.single('thumbnail'), (req, res) => {
+  const { id } = req.params;
+  const { title, date, category, photosLink, shortCaption, coverImageUrl } = req.body;
+  const albums = getGallery();
+  const idx = albums.findIndex((a) => a._id === id);
+
+  if (idx === -1) {
+    if (req.file) fs.unlinkSync(path.join(uploadsDir, req.file.filename));
+    return res.status(404).json({ success: false, message: 'Album not found.' });
+  }
+
+  const existing = albums[idx];
+  let coverImage = existing.coverImage || '';
+  if (req.file) {
+    removeLocalGalleryFile(existing.coverImage);
+    coverImage = `/uploads/${req.file.filename}`;
+  } else if (coverImageUrl !== undefined) {
+    const nextUrl = coverImageUrl.trim();
+    if (nextUrl) {
+      if (existing.coverImage && existing.coverImage !== nextUrl) {
+        removeLocalGalleryFile(existing.coverImage);
+      }
+      coverImage = nextUrl;
+    } else if (existing.coverImage && !existing.coverImage.startsWith('/uploads/')) {
+      coverImage = '';
+    }
+  }
+
+  const cleanLink = photosLink !== undefined ? normalizeExternalUrl(photosLink) : existing.photosLink;
+  if (!cleanLink) {
+    return res.status(400).json({ success: false, message: 'Google Photos link is required.' });
+  }
+
+  albums[idx] = {
+    ...existing,
+    title: title && title.trim() ? sanitize(title.trim()) : existing.title,
+    date: date !== undefined ? sanitize(date.trim()) : existing.date,
+    category: category ? sanitize(category.trim()) : existing.category,
+    photosLink: cleanLink,
+    shortCaption: shortCaption !== undefined ? sanitize(shortCaption.trim()) : existing.shortCaption,
+    coverImage,
+    updatedAt: new Date().toISOString()
+  };
+
+  saveGallery(albums);
+  res.json({ success: true, album: albums[idx] });
+});
+
+// DELETE /api/gallery/:id - Remove a gallery album
+app.delete('/api/gallery/:id', (req, res) => {
+  const { id } = req.params;
+  const albums = getGallery();
+  const target = albums.find((a) => a._id === id);
+
+  if (!target) {
+    return res.status(404).json({ success: false, message: 'Album not found.' });
+  }
+
+  removeLocalGalleryFile(target.coverImage);
+  saveGallery(albums.filter((a) => a._id !== id));
+  res.json({ success: true, message: 'Album deleted.' });
 });
 
 app.use((err, req, res, next) => {
