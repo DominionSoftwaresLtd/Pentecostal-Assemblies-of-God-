@@ -7577,34 +7577,39 @@ p {
    LEADERSHIP PAGE
    ===================================================== */
 .leadership-banner {
-    min-height: 220px !important;
-    background-image: linear-gradient(135deg, #0d1b2a 0%, #1a2e45 60%, #0d1b2a 100%) !important;
+    min-height: 130px !important;
+    background: linear-gradient(135deg, #000044 0%, #000066 100%) !important;
+    padding: 0;
 }
 
 .leader-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .leader-card {
-    background: #fff;
-    border-radius: 16px;
+    background: #ffffff;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .leader-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
 }
 
-/* Photo area â€” replace background with an <img> when photos arrive */
+/* Portrait Photo Slot — clean placeholder until photo is uploaded */
 .leader-photo {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 4.5;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -7616,38 +7621,76 @@ p {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top;
+    object-position: top center;
     position: absolute;
     inset: 0;
 }
 
-.leader-initials {
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.85);
-    font-family: var(--font-secondary);
-    letter-spacing: 2px;
-    user-select: none;
-}
-
-.leader-info {
-    padding: 1.25rem 1.25rem 1.5rem;
+.leader-photo-placeholder {
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
     text-align: center;
 }
 
-.leader-info .leader-name {
-    font-size: 1rem;
+.leader-placeholder-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #000055;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.leader-placeholder-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: 0.3rem;
+    color: #64748b;
+    letter-spacing: 0.03em;
+}
+
+.leader-info {
+    padding: 1.1rem 1.15rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.leader-info .leader-name {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 0.25rem;
+    line-height: 1.3;
 }
 
 .leader-info .leader-role {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    color: var(--primary-color);
+    color: #E87D1E;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 0.04em;
+    margin: 0;
 }
 
 @media (max-width: 1000px) {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Award, Users, Church, UserCheck, ChevronRight } from 'lucide-react';
+import { Church, Camera } from 'lucide-react';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 
 const STATIC_LEADERS = [
@@ -185,7 +185,6 @@ const STATIC_LEADERS = [
 const Leadership = () => {
   const [leaders, setLeaders] = useState(STATIC_LEADERS);
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchLeaders = async () => {
@@ -193,7 +192,18 @@ const Leadership = () => {
         const res = await fetch('/api/leadership');
         const data = await res.json();
         if (data.success && data.leaders && data.leaders.length > 0) {
-          setLeaders(data.leaders.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99)));
+          const sorted = data.leaders
+            .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
+            .map((leader) => {
+              const isBishop =
+                leader._id === 'ldr-1' ||
+                (leader.name && leader.name.toLowerCase().includes('clement simba'));
+              return {
+                ...leader,
+                image: leader.image || (isBishop ? bishopPhoto : ''),
+              };
+            });
+          setLeaders(sorted);
         }
       } catch (err) {
         console.warn('Leadership API unavailable, using fallback.', err);
@@ -221,158 +231,124 @@ const Leadership = () => {
   return (
     <main className="leadership-page">
 
-      {/* Banner */}
-      <section className="page-banner leadership-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '200px', padding: '54px 0 46px' }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.45)' }}></div>
+      {/* Narrow Page Banner */}
+      <section className="page-banner leadership-banner" style={{ minHeight: '130px', padding: 0 }}>
+        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
         <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
+          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '900px', margin: '0 auto', padding: '22px 16px' }}>
+            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
               Church &amp; District Leadership
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 auto', maxWidth: '720px' }}>
-              Pentecostal Assemblies of God &mdash; Ngungo Assembly &amp; Mbeere District leadership team, 
-              shepherding God's flock with integrity, spiritual wisdom, and faithful devotion.
+            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '720px' }}>
+              Ngungo Assembly &amp; Mbeere District leadership council shepherding our assemblies with faith and integrity.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Category Tabs */}
-      <section style={{ background: '#f8fafc', padding: '24px 0', borderBottom: '1px solid #e2e8f0' }}>
+      {/* Category Filter Tabs */}
+      <section style={{ background: '#ffffff', padding: '24px 0 12px', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <div style={{
-            display: 'inline-flex',
-            background: '#ffffff',
-            padding: '6px',
-            borderRadius: '4px',
-            border: '1.5px solid #cbd5e1',
-            boxShadow: '0 2px 8px rgba(0, 0, 85, 0.05)',
-            gap: '6px',
-            flexWrap: 'wrap',
-            justifyContent: 'center'
-          }}>
+          <div className="asm-filter-tabs" style={{ justifyContent: 'center' }}>
             {[
               { id: 'all', label: `All Leaders (${leaders.length})` },
               { id: 'district', label: 'District Executive' },
               { id: 'assembly', label: 'Ngungo Assembly Council' },
               { id: 'pastors', label: 'District Pastors' },
-            ].map(tab => {
-              const isActive = categoryFilter === tab.id;
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setCategoryFilter(tab.id)}
+                className={`asm-filter-tab ${categoryFilter === tab.id ? 'active' : ''}`}
+                style={{ marginBottom: '-13px' }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Portrait Grid */}
+      <section className="section" style={{ padding: '36px 0 56px', background: '#ffffff' }}>
+        <div className="container">
+          <div className="leader-grid">
+            {filteredLeaders.map((person, i) => {
+              const initials =
+                person.initials ||
+                (person.name
+                  ? person.name
+                      .replace(/^(Rev\.|Bishop)\s+/i, '')
+                      .split(/\s+/)
+                      .map((w) => w[0])
+                      .join('')
+                      .slice(0, 2)
+                      .toUpperCase()
+                  : 'LD');
+
               return (
-                <button
-                  key={tab.id}
-                  onClick={() => setCategoryFilter(tab.id)}
-                  style={{
-                    border: isActive ? '1.5px solid #000055' : '1.5px solid transparent',
-                    padding: '9px 20px',
-                    borderRadius: '4px',
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                    letterSpacing: '0.02em',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                    transition: 'none',
-                    background: isActive ? '#000055' : '#ffffff',
-                    color: isActive ? '#ffffff' : '#000055'
-                  }}
-                >
-                  {tab.label}
-                </button>
+                <div className="leader-card" key={person._id || i}>
+                  <div className="leader-photo">
+                    {person.image ? (
+                      <img
+                        src={person.image}
+                        alt={person.name}
+                        onError={e => { e.currentTarget.style.display = 'none'; }}
+                      />
+                    ) : (
+                      <div className="leader-photo-placeholder">
+                        <div className="leader-placeholder-avatar">{initials}</div>
+                        <span className="leader-placeholder-label">
+                          <Camera size={13} /> Photo Slot Ready
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="leader-info">
+                    <span style={{
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      color: '#64748b',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      marginBottom: '4px'
+                    }}>
+                      {person.department || person.category || 'Leadership'}
+                    </span>
+                    <h3 className="leader-name">{person.name}</h3>
+                    <p className="leader-role">{person.role}</p>
+
+                    {person.assembly && (
+                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+                        <Church size={13} style={{ color: '#E87D1E', flexShrink: 0 }} />
+                        <span>{person.assembly}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Leadership Grid */}
-      <section className="section">
-        <div className="container">
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#94a3b8' }}>
-              <i className="fas fa-spinner fa-spin" style={{ fontSize: '2rem', display: 'block', marginBottom: '12px' }} />
-              <p style={{ margin: 0 }}>Loading leadership team...</p>
-            </div>
-          ) : (
-            <div className="leader-grid">
-              {filteredLeaders.map((person, i) => {
-                const initials = person.initials || (person.name ? person.name.slice(0, 2).toUpperCase() : 'LD');
-                const roleColor = person.color || '#e67e22';
-
-                return (
-                  <div className="leader-card" key={person._id || i}>
-                    <div
-                      className="leader-photo"
-                      style={{ background: `linear-gradient(145deg, ${roleColor}ee, ${roleColor}aa)` }}
-                    >
-                      {person.image ? (
-                        <img
-                          src={person.image}
-                          alt={person.name}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
-                          onError={e => { e.currentTarget.style.display = 'none'; }}
-                        />
-                      ) : (
-                        <span className="leader-initials" style={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff' }}>
-                          {initials}
-                        </span>
-                      )}
-                    </div>
-                    <div className="leader-info">
-                      <div style={{
-                        display: 'inline-block',
-                        background: '#f1f5f9',
-                        color: '#475569',
-                        fontSize: '0.74rem',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        padding: '2px 8px',
-                        borderRadius: '4px',
-                        marginBottom: '6px'
-                      }}>
-                        {person.department || person.category || 'Leadership'}
-                      </div>
-                      <h3 className="leader-name">{person.name}</h3>
-                      <p className="leader-role" style={{ color: roleColor, fontWeight: 700 }}>{person.role}</p>
-                      
-                      {person.assembly && (
-                        <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <Church size={13} style={{ color: '#e67e22' }} />
-                          <span>{person.assembly}</span>
-                        </div>
-                      )}
-
-                      {person.bio && (
-                        <p style={{ fontSize: '0.84rem', color: '#64748b', marginTop: '8px', lineHeight: '1.5' }}>
-                          {person.bio}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* Assemblies CTA */}
-      <section style={{ background: '#f8fafc', padding: '50px 0', borderTop: '1px solid #e2e8f0' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
-          <span style={{ color: '#e67e22', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.85rem' }}>
+      <section style={{ background: '#f8fafc', padding: '44px 0', borderTop: '1px solid #e2e8f0' }}>
+        <div className="container" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
+          <span style={{ color: '#E87D1E', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.76rem', letterSpacing: '0.08em' }}>
             Connected in Fellowship
           </span>
-          <h2 style={{ fontSize: '1.9rem', color: '#1e293b', fontWeight: 800, margin: '8px 0 12px' }}>
+          <h2 style={{ fontSize: '1.65rem', color: '#0f172a', fontWeight: 800, margin: '6px 0 10px' }}>
             Explore Mbeere District Assemblies
           </h2>
-          <p style={{ color: '#64748b', fontSize: '0.98rem', lineHeight: 1.6, marginBottom: '24px' }}>
-            Learn more about the 8 assemblies in Mbeere District and our circuit assemblies in Kyuso, Kitui County, 
-            along with service times and resident pastoral ministers.
+          <p style={{ color: '#64748b', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '22px' }}>
+            View all constituent assemblies across Mbeere District and Kyuso Extension Circuit along with their resident pastors.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/assemblies" className="btn btn-primary" style={{ borderRadius: '4px', background: '#000055', borderColor: '#000055', padding: '11px 24px' }}>
+            <Link to="/assemblies" className="btn btn-primary" style={{ borderRadius: '999px', background: '#000055', borderColor: '#000055', padding: '10px 24px' }}>
               View Assemblies Directory
             </Link>
-            <Link to="/contact" className="btn btn-secondary" style={{ borderRadius: '4px', borderColor: '#000055', color: '#000055', padding: '11px 24px' }}>
+            <Link to="/contact" className="btn btn-secondary" style={{ borderRadius: '999px', borderColor: '#000055', color: '#000055', padding: '10px 24px' }}>
               Contact Leadership Office
             </Link>
           </div>
