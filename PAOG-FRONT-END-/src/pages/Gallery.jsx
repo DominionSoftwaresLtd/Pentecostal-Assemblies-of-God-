@@ -216,35 +216,12 @@ const Gallery = () => {
             className="gallery-lightbox__container"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="gallery-lightbox__image-wrapper">
+            <div className="gallery-lightbox__image-wrapper" style={{ maxHeight: '88vh' }}>
               <img
                 src={lightboxState.item.src}
                 alt={lightboxState.item.alt}
                 className="gallery-lightbox__img"
               />
-            </div>
-
-            <div className="gallery-lightbox__details">
-              <div className="gallery-lightbox__header">
-                <span className="gallery-lightbox__badge">
-                  {lightboxState.item.category}
-                </span>
-                <span className="gallery-lightbox__counter">
-                  {lightboxState.index + 1} of {lightboxState.total}
-                </span>
-                <a
-                  href={lightboxState.item.src}
-                  download={`pag-ngungo-photo-${lightboxState.index + 1}.jpg`}
-                  className="gallery-lightbox__download"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <i className="fas fa-download"></i> Download
-                </a>
-              </div>
-              <h3 className="gallery-lightbox__title">{lightboxState.item.title}</h3>
-              <p className="gallery-lightbox__description">
-                {lightboxState.item.description}
-              </p>
             </div>
           </div>
 
