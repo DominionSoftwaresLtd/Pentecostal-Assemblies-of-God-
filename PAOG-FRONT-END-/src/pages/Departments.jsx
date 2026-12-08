@@ -181,26 +181,6 @@ const Departments = () => {
                     ))}
                   </ul>
                 </div>
-
-                <div>
-                  <Link
-                    to={`/contact?dept=${dept.contactParam}`}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '9px 20px',
-                      borderRadius: '999px',
-                      background: '#000055',
-                      color: '#ffffff',
-                      fontSize: '0.84rem',
-                      fontWeight: 700,
-                      textDecoration: 'none'
-                    }}
-                  >
-                    {dept.btnText} <ArrowRight size={14} />
-                  </Link>
-                </div>
               </article>
             ))}
           </div>
