@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
 import aboutUsPhoto from '../assets/about us.jpg';
+import PageBanner from '../components/PageBanner';
 
 const values = [
   { label: 'Biblical Authority', desc: 'Everything we do is rooted in and guided by the uncompromised Word of God.' },
@@ -42,41 +43,12 @@ const About = () => {
     <main className="about-page">
 
       {/* Page Banner — Narrow Sanctuary Photo Backdrop */}
-      <section
-        className="page-banner"
-        style={{
-          backgroundImage: `url(${aboutUsPhoto})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 38%',
-          minHeight: '130px',
-          padding: 0
-        }}
-      >
-        <div
-          className="banner-overlay"
-          style={{
-            background: 'linear-gradient(135deg, rgba(0, 0, 50, 0.78) 0%, rgba(0, 0, 75, 0.66) 100%)'
-          }}
-        ></div>
-        <div className="container">
-          <div
-            className="banner-content"
-            style={{
-              textAlign: 'center',
-              maxWidth: '780px',
-              margin: '0 auto',
-              padding: '22px 16px'
-            }}
-          >
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', fontSize: 'clamp(1.75rem, 3.8vw, 2.55rem)', margin: '0 0 6px', lineHeight: 1.15 }}>
-              About Us
-            </h1>
-            <p style={{ fontSize: '0.96rem', color: 'rgba(255, 255, 255, 0.94)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.5 }}>
-              Pentecostal Assemblies of God &mdash; Ngungo Assembly, Headquarter Church for Mbeere District &amp; Kyuso Circuit.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        title="About Us"
+        subtitle="Pentecostal Assemblies of God — Ngungo Assembly, Headquarter Church for Mbeere District & Kyuso Circuit."
+        image={aboutUsPhoto}
+        position="center 38%"
+      />
 
       {/* Mother Church Overview */}
       <section id="who-we-are" className="section about-intro-section" style={{ padding: '42px 0 38px' }}>

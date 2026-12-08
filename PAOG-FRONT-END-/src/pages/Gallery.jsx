@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { churchGalleryPhotos } from '../data/galleryData';
+import galleryBannerPhoto from '../assets/galary 13.jpg';
+import PageBanner from '../components/PageBanner';
 
 // Helper to resolve image paths across all devices & hosts
 const resolveImageUrl = (url) => {
@@ -135,19 +137,12 @@ const Gallery = () => {
   return (
     <main className="gallery-page">
       {/* Compact Page Banner */}
-      <section className="page-banner gallery-page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
-        <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto', padding: '22px 16px' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
-              Photo Gallery
-            </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '680px' }}>
-              Moments of worship, fellowship, and ministry across PAG Ngungo Assembly and Mbeere District.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        title="Photo Gallery"
+        subtitle="Moments of worship, fellowship, and ministry across PAG Ngungo Assembly and Mbeere District."
+        image={galleryBannerPhoto}
+        position="center 45%"
+      />
 
       {/* Balanced Masonry Photo Wall */}
       <section className="gallery-grid-section" style={{ padding: '36px 0 64px', background: '#ffffff' }}>

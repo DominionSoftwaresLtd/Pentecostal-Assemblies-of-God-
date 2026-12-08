@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import logoImg from '../assets/logo ngungo.png';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
+import churchExteriorPhoto from '../assets/galary 1.jpg';
+import PageBanner from '../components/PageBanner';
 import { ArrowRight } from 'lucide-react';
 
 const STATIC_ASSEMBLIES = [
@@ -276,19 +278,12 @@ const Assemblies = () => {
   return (
     <main className="assemblies-page">
       {/* Compact Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
-        <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto', padding: '22px 16px' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
-              Mbeere District &amp; Assemblies
-            </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '680px' }}>
-              Ngungo Assembly serves as District Headquarters, uniting Mbeere District churches and the Kyuso circuit in Kitui County.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        title="Mbeere District & Assemblies"
+        subtitle="Ngungo Assembly serves as District Headquarters, uniting Mbeere District churches and the Kyuso circuit in Kitui County."
+        image={churchExteriorPhoto}
+        position="center 38%"
+      />
 
       {/* Natural Editorial Overview Band */}
       <section className="asm-intro-band">

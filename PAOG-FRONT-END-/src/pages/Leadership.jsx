@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Church } from 'lucide-react';
 import bishopPhoto from '../assets/Bishop Clement Simba Overseer.jpg';
+import leadershipBannerPhoto from '../assets/galary 5.jpg';
+import PageBanner from '../components/PageBanner';
 
 const STATIC_LEADERS = [
   {
@@ -232,19 +234,13 @@ const Leadership = () => {
     <main className="leadership-page">
 
       {/* Narrow Page Banner */}
-      <section className="page-banner leadership-banner" style={{ minHeight: '130px', padding: 0 }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
-        <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '900px', margin: '0 auto', padding: '22px 16px' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
-              Church &amp; District Leadership
-            </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '720px' }}>
-              Ngungo Assembly &amp; Mbeere District leadership council shepherding our assemblies with faith and integrity.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        title="Church & District Leadership"
+        subtitle="Ngungo Assembly & Mbeere District leadership council shepherding our assemblies with faith and integrity."
+        image={leadershipBannerPhoto}
+        position="center 32%"
+        className="leadership-banner"
+      />
 
       {/* Category Filter Tabs */}
       <section style={{ background: '#ffffff', padding: '24px 0 12px', borderBottom: '1px solid #e2e8f0' }}>

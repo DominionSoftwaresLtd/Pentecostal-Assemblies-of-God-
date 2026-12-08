@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import contactBannerPhoto from '../assets/galary 1.jpg';
+import PageBanner from '../components/PageBanner';
 import {
   Mail,
   Phone,
@@ -143,19 +145,12 @@ const Contact = () => {
   return (
     <main className="contact-page contact-page-v2">
       {/* Compact Page Banner */}
-      <section className="page-banner" style={{ background: 'linear-gradient(135deg, #000044 0%, #000066 100%)', minHeight: '130px', padding: 0 }}>
-        <div className="banner-overlay" style={{ background: 'rgba(0, 0, 40, 0.42)' }}></div>
-        <div className="container">
-          <div className="banner-content" style={{ textAlign: 'center', maxWidth: '860px', margin: '0 auto', padding: '22px 16px' }}>
-            <h1 style={{ color: '#ffffff', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px', lineHeight: 1.15 }}>
-              {currentDept ? currentDept.title : 'Contact Church Office'}
-            </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '0.95rem', lineHeight: 1.5, margin: '0 auto', maxWidth: '680px' }}>
-              {currentDept ? currentDept.subtitle : 'Reach out for prayer requests, pastoral counsel, or general inquiries at PAG Ngungo Assembly.'}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        title={currentDept ? currentDept.title : 'Contact Church Office'}
+        subtitle={currentDept ? currentDept.subtitle : 'Reach out for prayer requests, pastoral counsel, or general inquiries at PAG Ngungo Assembly.'}
+        image={contactBannerPhoto}
+        position="center 45%"
+      />
 
       {/* Direct Two-Column Contact Section */}
       <section className="section contact-section" style={{ padding: '44px 0 64px', background: '#f8fafc' }}>
