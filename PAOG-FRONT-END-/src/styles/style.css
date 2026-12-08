@@ -12033,3 +12033,78 @@ p {
         grid-template-columns: 1fr;
     }
 }
+
+/* ========================================================
+   Gallery Page — Clean Masonry Photo Wall
+   ======================================================== */
+.gallery-masonry {
+    column-count: 3;
+    column-gap: 16px;
+}
+
+.gallery-masonry-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: #f1f5f9;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-masonry-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.gallery-masonry-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.gallery-masonry-item:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-masonry-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.gallery-masonry-item:hover .gallery-masonry-zoom {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .gallery-masonry {
+        column-count: 2;
+        column-gap: 12px;
+    }
+
+    .gallery-masonry-item {
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .gallery-masonry {
+        column-count: 1;
+    }
+}
