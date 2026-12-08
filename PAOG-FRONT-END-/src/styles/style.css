@@ -12172,6 +12172,102 @@ p {
 /* ========================================================
    Mobile Compactness & Nearly End-to-End Card Polish
    ======================================================== */
+.dept-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dept-card-clean {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dept-card-clean:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.dept-card-clean-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dept-card-schedule-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #000055;
+    background: #eef2ff;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.dept-card-activities {
+    list-style: none;
+    padding: 14px 16px;
+    margin: 0;
+    background: #f8fafc;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dept-card-activities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.45;
+}
+
+.dept-cta-light-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 860px) {
+    .dept-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dept-card-clean {
+        padding: 18px 16px;
+        border-radius: 14px;
+        gap: 12px;
+    }
+
+    .dept-card-activities {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .dept-cta-light-box {
+        padding: 22px 16px;
+        border-radius: 14px;
+    }
+}
+
 .dept-showcase-list {
     display: flex;
     flex-direction: column;
@@ -12479,6 +12575,7 @@ p {
     .dept-jump-inner {
         padding: 10px 0 !important;
         gap: 8px !important;
+        justify-content: flex-start !important;
     }
 
     .dept-showcase-list {
