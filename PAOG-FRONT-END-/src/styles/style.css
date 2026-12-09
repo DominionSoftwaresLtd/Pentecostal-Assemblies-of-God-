@@ -430,11 +430,16 @@ p {
     z-index: 1001;
 }
 
+.header>.container {
+    max-width: 1380px;
+    width: 100%;
+}
+
 .header-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     position: relative;
     z-index: 1002;
     max-width: 100%;
@@ -455,7 +460,7 @@ p {
 }
 
 .logo {
-    flex-shrink: 1;
+    flex-shrink: 0;
     min-width: 0;
 }
 
@@ -466,8 +471,8 @@ p {
 }
 
 .logo-img {
-    height: 52px;
-    width: 52px;
+    height: 46px;
+    width: 46px;
     object-fit: contain;
     object-position: center;
     flex-shrink: 0;
@@ -485,25 +490,26 @@ p {
     flex-direction: column;
     align-items: flex-start;
     gap: 1px;
+    min-width: 0;
 }
 
 .logo-name-top {
     font-family: 'Arial Black', 'Impact', sans-serif;
-    font-size: 1rem;
+    font-size: 0.94rem;
     font-weight: 900;
     color: #ffffff;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     line-height: 1.15;
     white-space: nowrap;
 }
 
 .logo-name-bottom {
     font-family: 'Arial Black', 'Impact', sans-serif;
-    font-size: 0.65rem;
+    font-size: 0.58rem;
     font-weight: 700;
     color: #E87D1E;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     line-height: 1.1;
     align-self: flex-start;
@@ -545,10 +551,9 @@ p {
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: auto;
-    min-width: 0;
-    flex-shrink: 1;
+    flex-shrink: 0;
 }
 
 .nav-menu {
@@ -559,14 +564,14 @@ p {
 
 .nav-menu>li>a {
     display: block;
-    padding: 0.4em 0.82em;
+    padding: 0.42em 0.68em;
     font-weight: 600;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     /* Always white — pill is always dark */
     color: rgba(255, 255, 255, 0.85);
     position: relative;
     white-space: nowrap;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     border-radius: 100px;
     background: transparent;
@@ -744,38 +749,38 @@ p {
 @media (min-width: 1101px) and (max-width: 1280px) {
     .header-content {
         padding: 6px 12px 6px 7px;
-        gap: 6px;
+        gap: 8px;
     }
 
     .logo-img {
-        height: 44px;
-        width: 44px;
+        height: 40px;
+        width: 40px;
     }
 
     .logo-name-top {
-        font-size: 0.88rem;
-        letter-spacing: 0.8px;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
     }
 
     .logo-name-bottom {
-        font-size: 0.56rem;
-        letter-spacing: 1.2px;
+        font-size: 0.52rem;
+        letter-spacing: 0.9px;
     }
 
     .nav-menu>li>a {
-        padding: 0.36em 0.56em;
-        font-size: 0.72rem;
-        letter-spacing: 0.03em;
+        padding: 0.35em 0.48em;
+        font-size: 0.7rem;
+        letter-spacing: 0.02em;
     }
 
     .nav-buttons .btn-login {
-        padding: 7px 14px;
-        font-size: 0.76rem;
+        padding: 6px 13px;
+        font-size: 0.75rem;
     }
 
     .user-avatar-name {
         max-width: 72px;
-        font-size: 0.76rem;
+        font-size: 0.75rem;
     }
 }
 
