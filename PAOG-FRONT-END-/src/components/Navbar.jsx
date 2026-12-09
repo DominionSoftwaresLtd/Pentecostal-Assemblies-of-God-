@@ -85,7 +85,7 @@ const Navbar = () => {
     };
 
     const toggleDropdown = (name) => {
-        setOpenDropdown(openDropdown === name ? null : name);
+        setOpenDropdown(prev => (prev === name ? null : name));
     };
 
     const handleDropdownParentClick = (e, name, path) => {
