@@ -88,6 +88,15 @@ const Navbar = () => {
         setOpenDropdown(openDropdown === name ? null : name);
     };
 
+    const handleDropdownParentClick = (e, name, path) => {
+        if (window.innerWidth <= 1100) {
+            if (e && e.preventDefault) e.preventDefault();
+            toggleDropdown(name);
+            return;
+        }
+        handleNav(e, path);
+    };
+
     const closeAll = () => {
         setMobileMenuOpen(false);
         setOpenDropdown(null);
@@ -191,8 +200,8 @@ const Navbar = () => {
                                         Home
                                     </NavLink>
                                 </li>
-                                <li className="dropdown">
-                                    <NavLink to="/about" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleNav(e, '/about')}>
+                                <li className={`dropdown${openDropdown === 'about' ? ' active' : ''}`}>
+                                    <NavLink to="/about" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleDropdownParentClick(e, 'about', '/about')}>
                                         About Us <i className="fas fa-chevron-down"></i>
                                     </NavLink>
                                     <ul className="dropdown-menu">
@@ -205,8 +214,8 @@ const Navbar = () => {
                                         <li><Link to="/about#statement-of-faith" onClick={(e) => handleNav(e, '/about#statement-of-faith')}>Statement of Faith</Link></li>
                                     </ul>
                                 </li>
-                                <li className="dropdown">
-                                    <NavLink to="/departments" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleNav(e, '/departments')}>
+                                <li className={`dropdown${openDropdown === 'departments' ? ' active' : ''}`}>
+                                    <NavLink to="/departments" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleDropdownParentClick(e, 'departments', '/departments')}>
                                         Departments <i className="fas fa-chevron-down"></i>
                                     </NavLink>
                                     <ul className="dropdown-menu">
@@ -216,8 +225,8 @@ const Navbar = () => {
                                         <li><Link to="/departments#sundayschool" onClick={(e) => handleNav(e, '/departments#sundayschool')}>Sunday School</Link></li>
                                     </ul>
                                 </li>
-                                <li className="dropdown">
-                                    <NavLink to="/ministries" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleNav(e, '/ministries')}>
+                                <li className={`dropdown${openDropdown === 'ministries' ? ' active' : ''}`}>
+                                    <NavLink to="/ministries" className={({ isActive }) => isActive ? 'active' : ''} onClick={(e) => handleDropdownParentClick(e, 'ministries', '/ministries')}>
                                         Ministries <i className="fas fa-chevron-down"></i>
                                     </NavLink>
                                     <ul className="dropdown-menu">
