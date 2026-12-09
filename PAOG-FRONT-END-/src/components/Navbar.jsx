@@ -314,7 +314,8 @@ const Navbar = () => {
                                             boxShadow: '0 20px 50px -4px rgba(0, 0, 50, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06)',
                                             border: '1px solid #e2e8f0',
                                             padding: '8px',
-                                            minWidth: '240px',
+                                            minWidth: '230px',
+                                            maxWidth: 'calc(100vw - 24px)',
                                             zIndex: 9999,
                                             animation: 'fadeIn 0.2s ease'
                                         }}>

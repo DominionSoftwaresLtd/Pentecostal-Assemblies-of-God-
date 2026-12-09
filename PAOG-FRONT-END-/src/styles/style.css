@@ -434,12 +434,15 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     position: relative;
     z-index: 1002;
+    max-width: 100%;
+    box-sizing: border-box;
     /* ── THE FLOATING PILL ── */
     background: rgba(0, 0, 68, 0.94);
     border-radius: 100px;
-    padding: 7px 16px 7px 8px;
+    padding: 7px 14px 7px 8px;
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
@@ -452,7 +455,8 @@ p {
 }
 
 .logo {
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .logo a {
@@ -541,8 +545,10 @@ p {
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin-left: auto;
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 .nav-menu {
@@ -714,10 +720,11 @@ p {
 }
 
 .user-avatar-name {
+    display: inline-block;
     color: #ffffff;
     font-weight: 700;
     font-size: 0.8rem;
-    max-width: 65px;
+    max-width: 82px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -734,23 +741,51 @@ p {
     color: #ffffff;
 }
 
-@media (max-width: 1240px) {
-    .user-avatar-name {
-        display: none !important;
+@media (min-width: 1101px) and (max-width: 1280px) {
+    .header-content {
+        padding: 6px 12px 6px 7px;
+        gap: 6px;
     }
 
-    .user-avatar-btn {
-        padding: 2.5px 5px 2.5px 2.5px;
-        gap: 3px;
+    .logo-img {
+        height: 44px;
+        width: 44px;
+    }
+
+    .logo-name-top {
+        font-size: 0.88rem;
+        letter-spacing: 0.8px;
+    }
+
+    .logo-name-bottom {
+        font-size: 0.56rem;
+        letter-spacing: 1.2px;
+    }
+
+    .nav-menu>li>a {
+        padding: 0.36em 0.56em;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+    }
+
+    .nav-buttons .btn-login {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+    }
+
+    .user-avatar-name {
+        max-width: 72px;
+        font-size: 0.76rem;
     }
 }
 
 .nav-buttons .btn {
-    padding: 8px 20px;
+    padding: 8px 18px;
     border-radius: 100px;
     font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
+    flex-shrink: 0;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -760,18 +795,18 @@ p {
 }
 
 .nav-buttons .btn-login {
-    background-color: transparent !important;
-    color: rgba(255, 255, 255, 0.85) !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-    box-shadow: none;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.52) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     border-radius: 100px !important;
     transition: var(--transition);
 }
 
 .nav-buttons .btn-login:hover {
-    background-color: rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.24) !important;
     color: #ffffff !important;
-    border-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: #ffffff !important;
     transform: translateY(-1px);
 }
 
@@ -1996,27 +2031,27 @@ p {
 /* ===================================
    Responsive Styles
    =================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
     .header {
         overflow: visible;
         border-bottom: none;
     }
 
     .header-content {
-        padding: 12px 0;
+        padding: 7px 12px 7px 8px;
         position: relative;
-        gap: 0;
-        justify-content: flex-start;
+        gap: 8px;
+        justify-content: space-between;
     }
 
     .mobile-menu-toggle {
-        margin-left: 12px;
-        margin-right: 6px;
+        margin-left: 4px;
+        margin-right: 0;
         order: 4;
     }
 
     .logo {
-        flex: 1;
+        flex: 1 1 auto;
         min-width: 0;
         order: 1;
     }
@@ -2026,8 +2061,8 @@ p {
     }
 
     .logo-img {
-        height: 66px;
-        width: 66px;
+        height: 46px;
+        width: 46px;
         flex-shrink: 0;
     }
 
@@ -2035,22 +2070,27 @@ p {
         align-items: flex-start;
         gap: 1px;
         min-width: 0;
+        overflow: hidden;
     }
 
     .logo-name-top {
-        font-size: 1.4rem;
-        letter-spacing: 2px;
+        font-size: 1rem;
+        letter-spacing: 0.8px;
         white-space: nowrap;
         line-height: 1.1;
         overflow: hidden;
         text-overflow: ellipsis;
+        max-width: 100%;
     }
 
     .logo-name-bottom {
-        font-size: 0.8rem;
-        letter-spacing: 3px;
+        font-size: 0.58rem;
+        letter-spacing: 1.2px;
         white-space: nowrap;
-        align-self: center;
+        align-self: flex-start;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
     }
 
     .nav-menu {
@@ -2060,13 +2100,13 @@ p {
     .nav-buttons {
         display: flex;
         flex-shrink: 0;
-        margin-left: 12px;
+        margin-left: auto;
         order: 3;
     }
 
     .nav-buttons .btn {
         padding: 7px 14px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         white-space: nowrap;
     }
 
@@ -2241,7 +2281,8 @@ p {
 
     .nav-buttons .btn-login,
     .nav-buttons .user-profile-pill-wrapper {
-        display: none !important;
+        display: inline-flex !important;
+        flex-shrink: 0 !important;
     }
 
     .about-content,
@@ -2270,7 +2311,8 @@ p {
 
     .nav-buttons .btn-login,
     .nav-buttons .user-profile-pill-wrapper {
-        display: none !important;
+        display: inline-flex !important;
+        flex-shrink: 0 !important;
     }
 
     .nav-buttons {
@@ -5817,7 +5859,7 @@ p {
     }
 
     .logo {
-        flex: 0 1 auto !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
         order: 1 !important;
         margin: 0 !important;
@@ -5827,17 +5869,19 @@ p {
         gap: 6px !important;
         display: flex !important;
         align-items: center !important;
+        min-width: 0 !important;
     }
 
     .logo-img {
-        height: 44px !important;
-        width: 44px !important;
+        height: 40px !important;
+        width: 40px !important;
         flex-shrink: 0 !important;
     }
 
     .logo-name {
         gap: 0 !important;
         min-width: 0 !important;
+        overflow: hidden !important;
     }
 
     .logo-assembly-word {
@@ -5845,40 +5889,70 @@ p {
     }
 
     .logo-name-top {
-        font-size: 0.80rem !important;
+        font-size: 0.78rem !important;
         letter-spacing: 0.3px !important;
         line-height: 1.15 !important;
         white-space: nowrap !important;
         display: block !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
     }
 
     .logo-name-bottom {
         display: block !important;
-        font-size: 0.52rem !important;
-        letter-spacing: 0.6px !important;
+        font-size: 0.5rem !important;
+        letter-spacing: 0.5px !important;
         color: #00bfff !important;
         font-weight: 800 !important;
         font-family: 'Poppins', sans-serif !important;
         align-self: flex-start !important;
         white-space: nowrap !important;
         line-height: 1.15 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
     }
 
-    /* On mobile, Log In button and User Pill are listed inside the hamburger menu */
-    .nav-buttons .btn-login,
-    .nav-buttons .user-profile-pill-wrapper {
-        display: none !important;
-    }
-
+    /* Keep Log In button and Logged-in Name clearly visible inside mobile header pill */
     .nav-buttons {
         margin-left: auto !important;
         margin-right: 2px !important;
         flex-shrink: 0 !important;
         order: 3 !important;
         display: flex !important;
-        gap: 0 !important;
+        align-items: center !important;
+        gap: 4px !important;
+    }
+
+    .nav-buttons .btn-login {
+        display: inline-flex !important;
+        padding: 5px 11px !important;
+        font-size: 0.74rem !important;
+        line-height: 1.2 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .nav-buttons .user-profile-pill-wrapper {
+        display: inline-flex !important;
+        flex-shrink: 0 !important;
+    }
+
+    .user-avatar-btn {
+        padding: 2px 7px 2px 2px !important;
+        gap: 5px !important;
+    }
+
+    .user-avatar-monogram {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.68rem !important;
+    }
+
+    .user-avatar-name {
+        display: inline-block !important;
+        max-width: 68px !important;
+        font-size: 0.72rem !important;
     }
 
     .nav-buttons .btn-primary {
