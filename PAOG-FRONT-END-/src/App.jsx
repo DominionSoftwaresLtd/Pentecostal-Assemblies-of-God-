@@ -17,6 +17,7 @@ import Leadership from './pages/Leadership';
 import Assemblies from './pages/Assemblies';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import GoogleCallback from './pages/GoogleCallback';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import QuickCheckIn from './pages/QuickCheckIn';
@@ -80,6 +81,7 @@ function App() {
           <Route path="/assemblies" element={<Assemblies />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/auth/google/callback" element={<GoogleCallback />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/check-in" element={<QuickCheckIn />} />

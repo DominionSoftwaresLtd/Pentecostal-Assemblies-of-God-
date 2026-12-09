@@ -351,7 +351,8 @@ app.post('/api/auth/login', (req, res) => {
 
   // 2. Check Registered Member Accounts
   const members = getMembers();
-  const member = members.find(m => (m.email || '').toLowerCase() === cleanEmail);
+  const memberIndex = members.findIndex(m => (m.email || '').toLowerCase() === cleanEmail);
+  const member = memberIndex !== -1 ? members[memberIndex] : null;
 
   if (member && member.passwordHash && bcrypt.compareSync(cleanPassword, member.passwordHash)) {
     if (member.status === 'Inactive') {
@@ -361,11 +362,18 @@ app.post('/api/auth/login', (req, res) => {
       });
     }
 
+    const now = new Date().toISOString();
+    members[memberIndex] = {
+      ...member,
+      lastLoginAt: now
+    };
+    saveMembers(members);
+
     return res.json({
       success: true,
       token: 'kemt_member_token_' + Date.now(),
       user: {
-        ...sanitizeMember(member),
+        ...sanitizeMember(members[memberIndex]),
         isAdmin: false
       }
     });
@@ -379,7 +387,7 @@ app.post('/api/auth/login', (req, res) => {
 
 // Member Self-Registration (Sign Up)
 const handleMemberSignup = (req, res) => {
-  const { name, email, phone, department, residence, password } = req.body;
+  const { name, email, phone, department, residence, password, googleId, authProvider } = req.body;
 
   if (!name || !email || !password) {
     return res.status(400).json({
@@ -405,6 +413,7 @@ const handleMemberSignup = (req, res) => {
     });
   }
 
+  const now = new Date().toISOString();
   const newMember = {
     _id: 'mem-' + Date.now(),
     name: sanitize(name.trim()),
@@ -414,8 +423,11 @@ const handleMemberSignup = (req, res) => {
     residence: residence ? sanitize(residence.trim()) : '',
     role: 'Member',
     status: 'Active',
+    authProvider: authProvider === 'google' || googleId ? 'google' : 'email',
+    googleId: googleId || null,
     passwordHash: bcrypt.hashSync(password, 10),
-    joinedAt: new Date().toISOString()
+    joinedAt: now,
+    lastLoginAt: now
   };
 
   members.unshift(newMember);
@@ -434,6 +446,103 @@ const handleMemberSignup = (req, res) => {
 
 app.post('/api/auth/register', handleMemberSignup);
 app.post('/api/members/signup', handleMemberSignup);
+
+// POST /api/auth/google - Google Sign-In (verifies OAuth token if provided & records member + login time)
+app.post('/api/auth/google', async (req, res) => {
+  let { accessToken, name, email, phone, department, residence, googleId, picture } = req.body;
+
+  if (accessToken) {
+    try {
+      const profileRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (profileRes.ok) {
+        const profile = await profileRes.json();
+        email = profile.email || email;
+        name = profile.name || name;
+        googleId = profile.sub || googleId;
+        picture = profile.picture || picture;
+      }
+    } catch (err) {
+      console.error('Google userinfo lookup error:', err.message);
+    }
+  }
+
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const cleanName = (name || '').trim();
+
+  if (!cleanEmail || !cleanName) {
+    return res.status(400).json({
+      success: false,
+      message: 'Your full name and Google email address are required to continue.'
+    });
+  }
+
+  const members = getMembers();
+  const existingIdx = members.findIndex(m => (m.email || '').toLowerCase() === cleanEmail);
+  const now = new Date().toISOString();
+
+  if (existingIdx !== -1) {
+    const existing = members[existingIdx];
+    if (existing.status === 'Inactive') {
+      return res.status(403).json({
+        success: false,
+        message: 'Your member account is currently inactive. Please contact the administrator.'
+      });
+    }
+
+    members[existingIdx] = {
+      ...existing,
+      name: sanitize(cleanName) || existing.name,
+      phone: phone ? sanitize(phone.trim()) : existing.phone,
+      department: department ? sanitize(department.trim()) : existing.department,
+      residence: residence ? sanitize(residence.trim()) : existing.residence,
+      authProvider: 'google',
+      googleId: googleId || existing.googleId || null,
+      profileImageUrl: picture || existing.profileImageUrl || '',
+      lastLoginAt: now
+    };
+    saveMembers(members);
+
+    return res.json({
+      success: true,
+      token: 'pag_google_token_' + Date.now(),
+      user: {
+        ...sanitizeMember(members[existingIdx]),
+        isAdmin: false
+      }
+    });
+  }
+
+  const newMember = {
+    _id: 'mem-g-' + Date.now(),
+    name: sanitize(cleanName),
+    email: cleanEmail,
+    phone: phone ? sanitize(phone.trim()) : '',
+    department: department ? sanitize(department.trim()) : 'General Congregation',
+    residence: residence ? sanitize(residence.trim()) : '',
+    role: 'Member',
+    status: 'Active',
+    authProvider: 'google',
+    googleId: googleId || null,
+    profileImageUrl: picture || '',
+    passwordHash: bcrypt.hashSync('GoogleOAuth_' + Date.now() + '_' + Math.random(), 10),
+    joinedAt: now,
+    lastLoginAt: now
+  };
+
+  members.unshift(newMember);
+  saveMembers(members);
+
+  return res.status(201).json({
+    success: true,
+    token: 'pag_google_token_' + Date.now(),
+    user: {
+      ...sanitizeMember(newMember),
+      isAdmin: false
+    }
+  });
+});
 
 // --- PROFILE ROUTE ---
 app.get('/api/profile', (req, res) => {

@@ -41,6 +41,19 @@ const isRecentSignup = (dateVal) => {
   return Number.isFinite(ts) && Date.now() - ts <= SEVEN_DAYS_MS;
 };
 
+const formatDateTime = (dateVal) => {
+  if (!dateVal) return '';
+  const d = new Date(dateVal);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString([], {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit'
+  });
+};
+
 const getDepartmentBadgeStyle = (dept) => {
   const key = (dept || '').toLowerCase();
   if (key.includes('praise') || key.includes('worship')) {
@@ -188,7 +201,7 @@ const AdminMembers = () => {
 
   const handleExportCsv = () => {
     const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
-    const headers = ['Name', 'Email', 'Phone', 'Department', 'Residence', 'Role', 'Status', 'Joined'];
+    const headers = ['Name', 'Email', 'Phone', 'Department', 'Residence', 'Role', 'Auth Provider', 'Status', 'Joined', 'Last Login'];
     const rows = filteredMembers.map((m) => [
       m.name,
       m.email,
@@ -196,8 +209,10 @@ const AdminMembers = () => {
       m.department || 'General',
       m.residence || 'Kenya',
       m.role || 'Member',
+      m.authProvider === 'google' ? 'Google' : 'Email',
       m.status || 'Active',
-      m.joinedAt ? new Date(m.joinedAt).toISOString().split('T')[0] : ''
+      m.joinedAt ? new Date(m.joinedAt).toISOString() : '',
+      m.lastLoginAt ? new Date(m.lastLoginAt).toISOString() : ''
     ]);
     const csv = [headers, ...rows].map((row) => row.map(escapeCsv).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -735,7 +750,7 @@ const AdminMembers = () => {
                   Status
                 </th>
                 <th style={{ padding: '12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
-                  Joined
+                  Joined &amp; Login
                 </th>
                 <th style={{ padding: '12px 18px 12px 12px', color: '#64748b', fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', whiteSpace: 'nowrap', textAlign: 'right' }}>
                   Actions
@@ -809,8 +824,23 @@ const AdminMembers = () => {
                                 </span>
                               )}
                             </div>
-                            <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '1px' }}>
-                              {member.role || 'Member'}
+                            <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '1px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                              <span>{member.role || 'Member'}</span>
+                              {member.authProvider === 'google' && (
+                                <span
+                                  style={{
+                                    fontSize: '0.62rem',
+                                    fontWeight: 700,
+                                    padding: '1px 6px',
+                                    borderRadius: '999px',
+                                    backgroundColor: '#eff6ff',
+                                    color: '#1d4ed8',
+                                    border: '1px solid #bfdbfe'
+                                  }}
+                                >
+                                  Google
+                                </span>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -898,11 +928,16 @@ const AdminMembers = () => {
                         </button>
                       </td>
 
-                      {/* Joined Date */}
-                      <td style={{ padding: '13px 12px', color: '#64748b', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
-                        {member.joinedAt
-                          ? new Date(member.joinedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
-                          : 'Recently'}
+                      {/* Joined & Last Login Date/Time */}
+                      <td style={{ padding: '13px 12px', color: '#64748b', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
+                        <div style={{ color: '#334155', fontWeight: 500 }}>
+                          {formatDateTime(member.joinedAt) || 'Recently'}
+                        </div>
+                        {member.lastLoginAt && (
+                          <div style={{ fontSize: '0.7rem', color: '#10B981', fontWeight: 600, marginTop: '2px' }}>
+                            Login: {formatDateTime(member.lastLoginAt)}
+                          </div>
+                        )}
                       </td>
 
                       {/* Actions */}

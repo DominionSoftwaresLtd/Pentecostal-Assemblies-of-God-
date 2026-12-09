@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, User, Phone, MapPin, X } from 'lucide-react';
 import logoImg from '../assets/logo ngungo.png';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
@@ -20,40 +20,17 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleModalOpen, setGoogleModalOpen] = useState(false);
+  const [googleForm, setGoogleForm] = useState({ name: '', email: '', phone: '', residence: '' });
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
   const fireAuthChange = () => window.dispatchEvent(new Event('kemt_auth_change'));
 
-  const handleGoogleSignIn = async () => {
+  const handleGoogleSignIn = () => {
     setError('');
     if (!GOOGLE_CLIENT_ID) {
-      setGoogleLoading(true);
-      try {
-        const res = await fetch('/api/auth/google', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ googleToken: 'demo_' + Date.now() }),
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          localStorage.setItem('kemt_admin_user', JSON.stringify(data.user));
-          localStorage.setItem('kemt_member_token', data.token);
-          localStorage.setItem('kemt_current_user', JSON.stringify(data.user));
-          fireAuthChange();
-          navigate(data.user?.isAdmin ? '/admin' : '/');
-          return;
-        }
-      } catch {
-        const demo = { _id: 'g-' + Date.now(), name: 'Google User', email: 'googleuser@gmail.com', role: 'Member', status: 'Active' };
-        localStorage.setItem('kemt_current_user', JSON.stringify(demo));
-        localStorage.setItem('kemt_admin_user', JSON.stringify(demo));
-        localStorage.setItem('kemt_member_token', 'kemt_g_' + Date.now());
-        fireAuthChange();
-        navigate('/');
-      } finally {
-        setGoogleLoading(false);
-      }
+      setGoogleModalOpen(true);
       return;
     }
     const params = new URLSearchParams({
@@ -64,6 +41,47 @@ const Login = () => {
       prompt: 'select_account',
     });
     window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
+  };
+
+  const handleGoogleFormSubmit = async (e) => {
+    e.preventDefault();
+    const cleanName = googleForm.name.trim();
+    const cleanEmail = googleForm.email.trim().toLowerCase();
+    if (!cleanName || !cleanEmail) {
+      setError('Please enter your full name and Google email.');
+      return;
+    }
+
+    setGoogleLoading(true);
+    setError('');
+    try {
+      const res = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          phone: googleForm.phone.trim(),
+          residence: googleForm.residence.trim()
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.user) {
+        localStorage.removeItem('kemt_admin_token');
+        localStorage.removeItem('kemt_admin_user');
+        localStorage.setItem('kemt_member_token', data.token);
+        localStorage.setItem('kemt_current_user', JSON.stringify(data.user));
+        fireAuthChange();
+        setGoogleModalOpen(false);
+        navigate('/');
+      } else {
+        setError(data.message || 'Unable to sign in with Google.');
+      }
+    } catch {
+      setError('Unable to reach the server. Please verify the backend is running.');
+    } finally {
+      setGoogleLoading(false);
+    }
   };
 
   const handleLogin = async (e) => {
@@ -85,7 +103,11 @@ const Login = () => {
         if (res.ok && data.success) {
           success = true;
           userData = data.user;
-          localStorage.setItem('kemt_admin_token', data.token);
+          if (userData.isAdmin) {
+            localStorage.setItem('kemt_admin_token', data.token);
+          } else {
+            localStorage.setItem('kemt_member_token', data.token);
+          }
         } else if (data?.message) {
           setError(data.message);
           setLoading(false);
@@ -102,10 +124,14 @@ const Login = () => {
         }
       }
       if (success && userData) {
-        localStorage.setItem('kemt_admin_user', JSON.stringify(userData));
-        if (userData.isAdmin) {
+        if (userData.isAdmin || userData.role === 'Super Admin') {
+          localStorage.setItem('kemt_admin_user', JSON.stringify(userData));
           localStorage.removeItem('kemt_current_user');
           localStorage.removeItem('kemt_member_token');
+        } else {
+          localStorage.setItem('kemt_current_user', JSON.stringify(userData));
+          localStorage.removeItem('kemt_admin_user');
+          localStorage.removeItem('kemt_admin_token');
         }
         fireAuthChange();
         navigate(userData.isAdmin || userData.role === 'Super Admin' ? '/admin' : '/');
@@ -194,6 +220,114 @@ const Login = () => {
         </div>
 
       </div>
+
+      {/* Google Account Profile Modal when Google OAuth client ID is not configured */}
+      {googleModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(3px)',
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+        >
+          <div className="auth-form-card" style={{ maxWidth: '420px', width: '100%', position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setGoogleModalOpen(false)}
+              aria-label="Close"
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '16px',
+                background: 'none',
+                border: 'none',
+                color: '#64748b',
+                cursor: 'pointer'
+              }}
+            >
+              <X size={20} />
+            </button>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+              <GoogleIcon />
+              <h3 className="auth-form-title" style={{ margin: 0, fontSize: '1.18rem' }}>
+                Continue with Google
+              </h3>
+            </div>
+            <p className="auth-form-sub" style={{ marginBottom: '16px' }}>
+              Enter your name and Gmail so your profile displays properly across the church portal.
+            </p>
+
+            <form onSubmit={handleGoogleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="auth-input-group">
+                <label>Full Name *</label>
+                <div className="auth-input-wrap">
+                  <span className="auth-input-icon"><User size={15} /></span>
+                  <input
+                    type="text"
+                    required
+                    value={googleForm.name}
+                    onChange={(e) => setGoogleForm({ ...googleForm, name: e.target.value })}
+                    placeholder="e.g. Grace Wanjiku"
+                  />
+                </div>
+              </div>
+
+              <div className="auth-input-group">
+                <label>Google Email Address *</label>
+                <div className="auth-input-wrap">
+                  <span className="auth-input-icon"><Mail size={15} /></span>
+                  <input
+                    type="email"
+                    required
+                    value={googleForm.email}
+                    onChange={(e) => setGoogleForm({ ...googleForm, email: e.target.value })}
+                    placeholder="grace@gmail.com"
+                  />
+                </div>
+              </div>
+
+              <div className="auth-row-2">
+                <div className="auth-input-group">
+                  <label>Phone (Optional)</label>
+                  <div className="auth-input-wrap">
+                    <span className="auth-input-icon"><Phone size={15} /></span>
+                    <input
+                      type="tel"
+                      value={googleForm.phone}
+                      onChange={(e) => setGoogleForm({ ...googleForm, phone: e.target.value })}
+                      placeholder="+254 7XX..."
+                    />
+                  </div>
+                </div>
+
+                <div className="auth-input-group">
+                  <label>Area (Optional)</label>
+                  <div className="auth-input-wrap">
+                    <span className="auth-input-icon"><MapPin size={15} /></span>
+                    <input
+                      type="text"
+                      value={googleForm.residence}
+                      onChange={(e) => setGoogleForm({ ...googleForm, residence: e.target.value })}
+                      placeholder="e.g. Ngungo"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" className="auth-submit-btn" disabled={googleLoading} style={{ marginTop: '6px' }}>
+                {googleLoading ? 'Signing in...' : 'Sign In & Continue'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

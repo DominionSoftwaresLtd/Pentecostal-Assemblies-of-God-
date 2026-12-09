@@ -77,21 +77,22 @@ const Signup = () => {
     try {
       let registered = false; let userData = null;
       try {
-        const res = await fetch('/api/auth/register', {
+        const res = await fetch('/api/auth/google', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: googleUser.name, email: googleUser.email, phone: extraData.phone, department: extraData.department, residence: extraData.residence, password: 'GoogleOAuth_' + Date.now(), googleId: googleUser.googleId }),
+          body: JSON.stringify({ name: googleUser.name, email: googleUser.email, phone: extraData.phone, department: extraData.department, residence: extraData.residence, googleId: googleUser.googleId }),
         });
         const data = await res.json();
         if (res.ok && data.success) { registered = true; userData = data.user; localStorage.setItem('kemt_member_token', data.token); }
         else { setError(data.message || 'Registration failed.'); }
       } catch {
-        userData = { _id: 'mem-g-' + Date.now(), name: googleUser.name, email: googleUser.email, phone: extraData.phone, department: extraData.department, residence: extraData.residence, role: 'Member', status: 'Active' };
+        userData = { _id: 'mem-g-' + Date.now(), name: googleUser.name, email: googleUser.email, phone: extraData.phone, department: extraData.department, residence: extraData.residence, role: 'Member', status: 'Active', authProvider: 'google' };
         localStorage.setItem('kemt_member_token', 'kemt_g_offline_' + Date.now());
         registered = true;
       }
       if (registered && userData) {
+        localStorage.removeItem('kemt_admin_token');
+        localStorage.removeItem('kemt_admin_user');
         localStorage.setItem('kemt_current_user', JSON.stringify(userData));
-        localStorage.setItem('kemt_admin_user', JSON.stringify(userData));
         fireAuthChange();
         setSuccessMsg('Account created! Welcome to PAG Ngungo Assembly.');
         setTimeout(() => navigate('/'), 1500);
@@ -121,8 +122,9 @@ const Signup = () => {
         isRegistered = true;
       }
       if (isRegistered && userData) {
+        localStorage.removeItem('kemt_admin_token');
+        localStorage.removeItem('kemt_admin_user');
         localStorage.setItem('kemt_current_user', JSON.stringify(userData));
-        localStorage.setItem('kemt_admin_user', JSON.stringify(userData));
         fireAuthChange();
         setSuccessMsg('Account created! Welcome to PAG Ngungo Assembly. Redirecting…');
         setTimeout(() => navigate('/'), 1600);
