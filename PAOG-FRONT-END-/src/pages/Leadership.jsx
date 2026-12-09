@@ -184,6 +184,17 @@ const STATIC_LEADERS = [
   }
 ];
 
+const resolveLeaderImageUrl = (raw) => {
+  if (!raw) return '';
+  if (typeof raw !== 'string') return raw;
+  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('data:') || raw.startsWith('blob:') || raw.startsWith('/assets')) {
+    return raw;
+  }
+  const clean = raw.startsWith('/') ? raw : `/${raw}`;
+  const apiUrl = import.meta.env.VITE_API_URL || '';
+  return apiUrl ? `${apiUrl.replace(/\/$/, '')}${clean}` : clean;
+};
+
 const Leadership = () => {
   const [leaders, setLeaders] = useState(STATIC_LEADERS);
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -191,18 +202,22 @@ const Leadership = () => {
   useEffect(() => {
     const fetchLeaders = async () => {
       try {
-        const res = await fetch('/api/leadership');
+        const apiUrl = import.meta.env.VITE_API_URL
+          ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api/leadership?_t=${Date.now()}`
+          : `/api/leadership?_t=${Date.now()}`;
+        const res = await fetch(apiUrl, { cache: 'no-store' });
         const data = await res.json();
-        if (data.success && data.leaders && data.leaders.length > 0) {
+        if (data.success && Array.isArray(data.leaders)) {
           const sorted = data.leaders
             .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
             .map((leader) => {
               const isBishop =
                 leader._id === 'ldr-1' ||
                 (leader.name && leader.name.toLowerCase().includes('clement simba'));
+              const resolved = resolveLeaderImageUrl(leader.image);
               return {
                 ...leader,
-                image: leader.image || (isBishop ? bishopPhoto : ''),
+                image: resolved || (isBishop ? bishopPhoto : ''),
               };
             });
           setLeaders(sorted);
@@ -289,6 +304,11 @@ const Leadership = () => {
                       <img
                         src={person.image}
                         alt={person.name}
+                        style={{
+                          objectPosition: `${person.imagePosX ?? 50}% ${person.imagePosY ?? 15}%`,
+                          transform: `scale(${person.imageZoom ?? 1})`,
+                          transformOrigin: `${person.imagePosX ?? 50}% ${person.imagePosY ?? 15}%`
+                        }}
                         onError={e => { e.currentTarget.style.display = 'none'; }}
                       />
                     ) : (
@@ -311,8 +331,23 @@ const Leadership = () => {
                     <h3 className="leader-name">{person.name}</h3>
                     <p className="leader-role">{person.role}</p>
 
+                    {person.bio && (
+                      <p style={{
+                        fontSize: '0.82rem',
+                        color: '#475569',
+                        lineHeight: 1.5,
+                        margin: '10px 0 0',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 3,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden'
+                      }}>
+                        {person.bio}
+                      </p>
+                    )}
+
                     {person.assembly && (
-                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
                         <Church size={13} style={{ color: '#E87D1E', flexShrink: 0 }} />
                         <span>{person.assembly}</span>
                       </div>

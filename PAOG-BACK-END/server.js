@@ -2394,9 +2394,15 @@ app.get('/api/leadership', (req, res) => {
   res.json({ success: true, count: leaders.length, leaders });
 });
 
+const clampNumber = (val, min, max, fallback) => {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(max, Math.max(min, num));
+};
+
 // POST /api/leadership - Add new leadership member
 app.post('/api/leadership', leadershipUpload.single('image'), (req, res) => {
-  const { name, role, department, email, phone, bio, order, status, member_id } = req.body;
+  const { name, role, department, email, phone, bio, order, status, member_id, imageZoom, imagePosX, imagePosY } = req.body;
   if (!name || !name.trim()) {
     if (req.file) fs.unlinkSync(path.join(uploadsDir, req.file.filename));
     return res.status(400).json({ success: false, message: 'Name is required for a leadership position.' });
@@ -2412,13 +2418,16 @@ app.post('/api/leadership', leadershipUpload.single('image'), (req, res) => {
     member_id: member_id || null,
     name: name.trim(),
     role: (role && role.trim()) || 'Ministry Leader',
-    department: (department && department.trim()) || 'General Ministry',
+    department: (department && department.trim()) || 'Ngungo Assembly Council',
     email: (email && email.trim()) || 'info@pagngungo.co.ke',
     phone: (phone && phone.trim()) || '+254 720 140 213',
     bio: (bio && bio.trim()) || '',
     initials,
     color,
-    image: req.file ? `uploads/${req.file.filename}` : '',
+    image: req.file ? `/uploads/${req.file.filename}` : '',
+    imageZoom: clampNumber(imageZoom, 1, 2.5, 1),
+    imagePosX: clampNumber(imagePosX, 0, 100, 50),
+    imagePosY: clampNumber(imagePosY, 0, 100, 15),
     order: Number(order) || leaders.length + 1,
     status: status || 'Active Leadership',
     createdAt: new Date().toISOString()
@@ -2433,7 +2442,7 @@ app.post('/api/leadership', leadershipUpload.single('image'), (req, res) => {
 // PUT /api/leadership/:id - Update existing leadership member
 app.put('/api/leadership/:id', leadershipUpload.single('image'), (req, res) => {
   const { id } = req.params;
-  const { name, role, department, email, phone, bio, order, status, member_id } = req.body;
+  const { name, role, department, email, phone, bio, order, status, member_id, imageZoom, imagePosX, imagePosY, removeImage } = req.body;
 
   const leaders = getLeadership();
   const index = leaders.findIndex(l => l._id === id || String(l.id) === id);
@@ -2447,6 +2456,13 @@ app.put('/api/leadership/:id', leadershipUpload.single('image'), (req, res) => {
   const newName = name ? name.trim() : existing.name;
   const initials = newName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 
+  let nextImage = existing.image || '';
+  if (req.file) {
+    nextImage = `/uploads/${req.file.filename}`;
+  } else if (removeImage === 'true') {
+    nextImage = '';
+  }
+
   const updatedLeader = {
     ...existing,
     member_id: member_id !== undefined ? member_id : existing.member_id,
@@ -2457,17 +2473,23 @@ app.put('/api/leadership/:id', leadershipUpload.single('image'), (req, res) => {
     phone: phone !== undefined ? phone.trim() : existing.phone,
     bio: bio !== undefined ? bio.trim() : existing.bio,
     initials,
-    order: order !== undefined ? Number(order) : existing.order,
+    order: order !== undefined && order !== '' ? Number(order) : existing.order,
     status: status !== undefined ? status : existing.status,
-    image: req.file ? `uploads/${req.file.filename}` : existing.image,
+    image: nextImage,
+    imageZoom: imageZoom !== undefined ? clampNumber(imageZoom, 1, 2.5, existing.imageZoom || 1) : (existing.imageZoom || 1),
+    imagePosX: imagePosX !== undefined ? clampNumber(imagePosX, 0, 100, existing.imagePosX ?? 50) : (existing.imagePosX ?? 50),
+    imagePosY: imagePosY !== undefined ? clampNumber(imagePosY, 0, 100, existing.imagePosY ?? 15) : (existing.imagePosY ?? 15),
     updatedAt: new Date().toISOString()
   };
 
-  // If a new image was uploaded and there was an old file in uploads, clean up old file
-  if (req.file && existing.image && existing.image.startsWith('uploads/')) {
-    const oldPath = path.join(__dirname, existing.image);
-    if (fs.existsSync(oldPath)) {
-      try { fs.unlinkSync(oldPath); } catch { }
+  // If a new image was uploaded or removed and there was an old file in uploads, clean up old file
+  if ((req.file || removeImage === 'true') && existing.image) {
+    const cleanedExisting = existing.image.replace(/^\//, '');
+    if (cleanedExisting.startsWith('uploads/')) {
+      const oldPath = path.join(__dirname, cleanedExisting);
+      if (fs.existsSync(oldPath)) {
+        try { fs.unlinkSync(oldPath); } catch { }
+      }
     }
   }
 
@@ -2487,10 +2509,13 @@ app.delete('/api/leadership/:id', (req, res) => {
     return res.status(404).json({ success: false, message: 'Leadership member not found.' });
   }
 
-  if (leader.image && leader.image.startsWith('uploads/')) {
-    const imgPath = path.join(__dirname, leader.image);
-    if (fs.existsSync(imgPath)) {
-      try { fs.unlinkSync(imgPath); } catch { }
+  if (leader.image) {
+    const cleanedImg = leader.image.replace(/^\//, '');
+    if (cleanedImg.startsWith('uploads/')) {
+      const imgPath = path.join(__dirname, cleanedImg);
+      if (fs.existsSync(imgPath)) {
+        try { fs.unlinkSync(imgPath); } catch { }
+      }
     }
   }
 
